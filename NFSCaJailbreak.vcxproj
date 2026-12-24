@@ -1,0 +1,437 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{A1DD9537-A1C6-4A4C-B55B-4ADCD881DB8F}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>NFSCaJailbreak</RootNamespace>
+    <ProjectName>NFSCaJailbreak</ProjectName>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <LinkIncremental>true</LinkIncremental>
+    <TargetExt>.asi</TargetExt>
+    <TargetName>$(ProjectName)</TargetName>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <LinkIncremental>false</LinkIncremental>
+    <TargetExt>.asi</TargetExt>
+    <OutDir>$(SolutionDir)$(Configuration)\</OutDir>
+    <TargetName>$(ProjectName)</TargetName>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_WINDOWS;_USRDLL;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <AdditionalIncludeDirectories>includes</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+    <PostBuildEvent>
+      <Command>if not exist "G:\Oyunlar\Need for Speed Carbon Arcade\scripts" mkdir "G:\Oyunlar\Need for Speed Carbon Arcade\scripts"
+copy "$(TargetDir)*.asi" "G:\Oyunlar\Need for Speed Carbon Arcade\scripts"  /y
+copy "$(TargetDir)*.pdb" "G:\Oyunlar\Need for Speed Carbon Arcade\scripts"  /y</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level4</WarningLevel>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;_USRDLL;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <AdditionalIncludeDirectories>includes</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+    </Link>
+    <PostBuildEvent>
+      <Command>if not exist "G:\Oyunlar\Need for Speed Carbon Arcade\scripts" mkdir "G:\Oyunlar\Need for Speed Carbon Arcade\scripts"
+copy "$(TargetDir)*.asi" "G:\Oyunlar\Need for Speed Carbon Arcade\scripts"  /y</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="IMemcardSavable.h" />
+    <ClInclude Include="UTLCOMIUnknown.h" />
+    <ClInclude Include="AIPerpVehicle.h" />
+    <ClInclude Include="BuildRegion.h" />
+    <ClInclude Include="CAnimChooser.h" />
+    <ClInclude Include="CAnimScene.h" />
+    <ClInclude Include="Camera.h" />
+    <ClInclude Include="ChallengeSlot.h" />
+    <ClInclude Include="CubicCameraMover.h" />
+    <ClInclude Include="DALEvent.h" />
+    <ClInclude Include="DALFeVehicle.h" />
+    <ClInclude Include="DALManager.h" />
+    <ClInclude Include="DALRacer.h" />
+    <ClInclude Include="DebugVehicleSelection.h" />
+    <ClInclude Include="EmitterSystem.h" />
+    <ClInclude Include="FEAnyMovieScreen.h" />
+    <ClInclude Include="FECarRecord.h" />
+    <ClInclude Include="FECarSelectStateManager.h" />
+    <ClInclude Include="FEChallengeStateManager.h" />
+    <ClInclude Include="FECustomizationRecord.h" />
+    <ClInclude Include="FEMainStateManager.h" />
+    <ClInclude Include="FEMemcardStateManager.h" />
+    <ClInclude Include="FEMinList.h" />
+    <ClInclude Include="FEMsgTargetList.h" />
+    <ClInclude Include="FEPackage.h" />
+    <ClInclude Include="FEPackageManager.h" />
+    <ClInclude Include="FEPhotoModeStateManager.h" />
+    <ClInclude Include="FEStateManager.h" />
+    <ClInclude Include="FEString.h" />
+    <ClInclude Include="FEWideString.h" />
+    <ClInclude Include="FEWidget.h" />
+    <ClInclude Include="FEngFont.h" />
+    <ClInclude Include="FEngine.h" />
+    <ClInclude Include="FeCarSelect.h" />
+    <ClInclude Include="FeChallengeSeries.h" />
+    <ClInclude Include="FeChyron.h" />
+    <ClInclude Include="FeControllerConfig.h" />
+    <ClInclude Include="FePhotoModeMenuScreen.h" />
+    <ClInclude Include="GCanyonRaceStatus.h" />
+    <ClInclude Include="GCrewMember.h" />
+    <ClInclude Include="GIcon.h" />
+    <ClInclude Include="GManager.h" />
+    <ClInclude Include="GRaceDatabase.h" />
+    <ClInclude Include="GRuntimeInstance.h" />
+    <ClInclude Include="GTimer.h" />
+    <ClInclude Include="GameFlowManager.h" />
+    <ClInclude Include="GenericMessage.h" />
+    <ClInclude Include="HudElement.h" />
+    <ClInclude Include="ICECameraMover.h" />
+    <ClInclude Include="ICETake.h" />
+    <ClInclude Include="INIS.h" />
+    <ClInclude Include="IPerpetrator.h" />
+    <ClInclude Include="IPlayer.h" />
+    <ClInclude Include="ISimable.h" />
+    <ClInclude Include="ITransmission.h" />
+    <ClInclude Include="IVehicle.h" />
+    <ClInclude Include="IVehicleAI.h" />
+    <ClInclude Include="IWingman.h" />
+    <ClInclude Include="IconOption.h" />
+    <ClInclude Include="LanguageSelectScreen.h" />
+    <ClInclude Include="LeaderBoard.h" />
+    <ClInclude Include="LoadedSolidPack.h" />
+    <ClInclude Include="LocalPlayer.h" />
+    <ClInclude Include="LuaBindery.h" />
+    <ClInclude Include="MenuScreen.h" />
+    <ClInclude Include="Minimap.h" />
+    <ClInclude Include="MovieAudioClock.h" />
+    <ClInclude Include="NISActivity.h" />
+    <ClInclude Include="OnlineXPUnlocks.h" />
+    <ClInclude Include="OptionsSettings.h" />
+    <ClInclude Include="PCBootFlowStateManager.h" />
+    <ClInclude Include="RaceInformation.h" />
+    <ClInclude Include="RaceStarter.h" />
+    <ClInclude Include="RegionLoader.h" />
+    <ClInclude Include="RideInfo.h" />
+    <ClInclude Include="SFXObj_PFEATrax.h" />
+    <ClInclude Include="SelectCarCameraMover.h" />
+    <ClInclude Include="Sim.h" />
+    <ClInclude Include="SndCamera.h" />
+    <ClInclude Include="Speech.h" />
+    <ClInclude Include="SpeedBreakerMeter.h" />
+    <ClInclude Include="SplitTime.h" />
+    <ClInclude Include="SubTitler.h" />
+    <ClInclude Include="Tachometer.h" />
+    <ClInclude Include="TimeExtension.h" />
+    <ClInclude Include="UMath.h" />
+    <ClInclude Include="UTL.h" />
+    <ClInclude Include="VectorScrollerMenu.h" />
+    <ClInclude Include="VehicleRenderConn.h" />
+    <ClInclude Include="WCollisionAssets.h" />
+    <ClInclude Include="WRoadNav.h" />
+    <ClInclude Include="WRoadNetwork.h" />
+    <ClInclude Include="WTrigger.h" />
+    <ClInclude Include="cFEng.h" />
+    <ClInclude Include="cFEngRender.h" />
+    <ClInclude Include="eEffect.h" />
+    <ClInclude Include="eTimeOfDayLighting.h" />
+    <ClInclude Include="eView.h" />
+    <ClInclude Include="AIVehicleHuman.h" />
+    <ClInclude Include="EngineRacer.h" />
+    <ClInclude Include="PVehicle.h" />
+    <ClInclude Include="AIActionRaceBase.h" />
+    <ClInclude Include="SimSystem.h" />
+    <ClInclude Include="Languages.h" />
+    <ClInclude Include="CameraAI.h" />
+    <ClInclude Include="WatchCarHUD.h" />
+    <ClInclude Include="CameraMover.h" />
+    <ClInclude Include="EasterEggs.h" />
+    <ClInclude Include="FERewardCardManager.h" />
+    <ClInclude Include="ResourceFiles.h" />
+    <ClInclude Include="ArgManager.h" />
+    <ClInclude Include="CodeCaves.h" />
+    <ClInclude Include="CrashLogger.h" />
+    <ClInclude Include="ArcadeCareer.h" />
+    <ClInclude Include="PCFNGs.h" />
+    <ClInclude Include="MinimapIcons.h" />
+    <ClInclude Include="ActionQueue.h" />
+    <ClInclude Include="CarRenderInfo.h" />
+    <ClInclude Include="DepthOfField.h" />
+    <ClInclude Include="PhotoMode.h" />
+    <ClInclude Include="HDContentSupport.h" />
+    <ClInclude Include="HDReflections.h" />
+    <ClInclude Include="LightFlares.h" />
+    <ClInclude Include="TrackStreamer.h" />
+    <ClInclude Include="ArcadePresets.h" />
+    <ClInclude Include="CarLoader.h" />
+    <ClInclude Include="CarSelectFilters.h" />
+    <ClInclude Include="CustomStrings.h" />
+    <ClInclude Include="DALOptions.h" />
+    <ClInclude Include="DALVehicle.h" />
+    <ClInclude Include="DebugLog.h" />
+    <ClInclude Include="Defines.h" />
+    <ClInclude Include="DrawCar.h" />
+    <ClInclude Include="EAXS_StreamManager.h" />
+    <ClInclude Include="EAXSound.h" />
+    <ClInclude Include="FEColor.h" />
+    <ClInclude Include="FELayout.h" />
+    <ClInclude Include="FEManager.h" />
+    <ClInclude Include="FEObject.h" />
+    <ClInclude Include="FEOption.h" />
+    <ClInclude Include="FEOptionsStateManager.h" />
+    <ClInclude Include="FEPlayerCarDB.h" />
+    <ClInclude Include="FESplashScreen.h" />
+    <ClInclude Include="eGamma.h" />
+    <ClInclude Include="DALIDs.h" />
+    <ClInclude Include="FEngHud.h" />
+    <ClInclude Include="FeOptionsScreen.h" />
+    <ClInclude Include="GRaceParameters.h" />
+    <ClInclude Include="Attrib.h" />
+    <ClInclude Include="GCareer.h" />
+    <ClInclude Include="GRaceStatus.h" />
+    <ClInclude Include="HookReferences.h" />
+    <ClInclude Include="Interfaces.h" />
+    <ClInclude Include="GRacerInfo.h" />
+    <ClInclude Include="GTrigger.h" />
+    <ClInclude Include="Timer.h" />
+    <ClInclude Include="GVRMinimapRoute.h" />
+    <ClInclude Include="Game.h" />
+    <ClInclude Include="PatchToggle.h" />
+    <ClInclude Include="GameDevice.h" />
+    <ClInclude Include="PCControllerSettings.h" />
+    <ClInclude Include="GameSpeech.h" />
+    <ClInclude Include="GlobalVariables.h" />
+    <ClInclude Include="GvrCheckpointManager.h" />
+    <ClInclude Include="Helpers.h" />
+    <ClInclude Include="InGameFunctions.h" />
+    <ClInclude Include="JailbreakStuff.h" />
+    <ClInclude Include="JoystickBindings.h" />
+    <ClInclude Include="LoadingScreenBase.h" />
+    <ClInclude Include="Screenshot.h" />
+    <ClInclude Include="WorldMap.h" />
+    <ClInclude Include="FEBootFlowStateManager.h" />
+    <ClInclude Include="cFEngGameInterface.h" />
+    <ClInclude Include="RvmPip.h" />
+    <ClInclude Include="MainMenuStateManager.h" />
+    <ClInclude Include="MemcardManager.h" />
+    <ClInclude Include="MoviePlayer.h" />
+    <ClInclude Include="PCMemcardManager.h" />
+    <ClInclude Include="PostRaceResultsScreen.h" />
+    <ClInclude Include="PresetCar.h" />
+    <ClInclude Include="ScreenPrintf.h" />
+    <ClInclude Include="Settings.h" />
+    <ClInclude Include="UcapSpeech.h" />
+    <ClInclude Include="UnlockSystem.h" />
+    <ClInclude Include="UserProfile.h" />
+    <ClInclude Include="VideoSettings.h" />
+    <ClInclude Include="WidescreenHUD.h" />
+    <ClInclude Include="eViewPlatInfo.h" />
+    <ClInclude Include="DriftScoring.h" />
+    <ClInclude Include="resource.h" />
+    <ClInclude Include="stdafx.h" />
+    <ClInclude Include="targetver.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="BuildRegion.cpp" />
+    <ClCompile Include="CAnimChooser.cpp" />
+    <ClCompile Include="CAnimScene.cpp" />
+    <ClCompile Include="Camera.cpp" />
+    <ClCompile Include="ChallengeSlot.cpp" />
+    <ClCompile Include="DALEvent.cpp" />
+    <ClCompile Include="DALFeVehicle.cpp" />
+    <ClCompile Include="DebugVehicleSelection.cpp" />
+    <ClCompile Include="FEAnyMovieScreen.cpp" />
+    <ClCompile Include="FECarRecord.cpp" />
+    <ClCompile Include="FECarSelectStateManager.cpp" />
+    <ClCompile Include="FECustomizationRecord.cpp" />
+    <ClCompile Include="FEMainStateManager.cpp" />
+    <ClCompile Include="FEMemcardStateManager.cpp" />
+    <ClCompile Include="FEPackage.cpp" />
+    <ClCompile Include="FEPhotoModeStateManager.cpp" />
+    <ClCompile Include="FEString.cpp" />
+    <ClCompile Include="FEngFont.cpp" />
+    <ClCompile Include="FeCarSelect.cpp" />
+    <ClCompile Include="FeChallengeSeries.cpp" />
+    <ClCompile Include="FeControllerConfig.cpp" />
+    <ClCompile Include="FePhotoModeMenuScreen.cpp" />
+    <ClCompile Include="GManager.cpp" />
+    <ClCompile Include="GameFlowManager.cpp" />
+    <ClCompile Include="GenericMessage.cpp" />
+    <ClCompile Include="ICECameraMover.cpp" />
+    <ClCompile Include="INIS.cpp" />
+    <ClCompile Include="LanguageSelectScreen.cpp" />
+    <ClCompile Include="LeaderBoard.cpp" />
+    <ClCompile Include="LocalPlayer.cpp" />
+    <ClCompile Include="MenuScreen.cpp" />
+    <ClCompile Include="Minimap.cpp" />
+    <ClCompile Include="MovieAudioClock.cpp" />
+    <ClCompile Include="OnlineXPUnlocks.cpp" />
+    <ClCompile Include="PCBootFlowStateManager.cpp" />
+    <ClCompile Include="RaceInformation.cpp" />
+    <ClCompile Include="RaceStarter.cpp" />
+    <ClCompile Include="RegionLoader.cpp" />
+    <ClCompile Include="SFXObj_PFEATrax.cpp" />
+    <ClCompile Include="SelectCarCameraMover.cpp" />
+    <ClCompile Include="SpeedBreakerMeter.cpp" />
+    <ClCompile Include="SplitTime.cpp" />
+    <ClCompile Include="Tachometer.cpp" />
+    <ClCompile Include="TimeExtension.cpp" />
+    <ClCompile Include="WRoadNav.cpp" />
+    <ClCompile Include="cFEng.cpp" />
+    <ClCompile Include="eEffect.cpp" />
+    <ClCompile Include="eTimeOfDayLighting.cpp" />
+    <ClCompile Include="dllmain.cpp">
+      <CompileAsManaged Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</CompileAsManaged>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </PrecompiledHeader>
+      <CompileAsManaged Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">false</CompileAsManaged>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="stdafx.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Create</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="AIVehicleHuman.cpp" />
+    <ClCompile Include="PVehicle.cpp" />
+    <ClCompile Include="AIActionRaceBase.cpp" />
+    <ClCompile Include="SimSystem.cpp" />
+    <ClCompile Include="Languages.cpp" />
+    <ClCompile Include="CameraAI.cpp" />
+    <ClCompile Include="WatchCarHUD.cpp" />
+    <ClCompile Include="CameraMover.cpp" />
+    <ClCompile Include="CubicCameraMover.cpp" />
+    <ClCompile Include="FERewardCardManager.cpp" />
+    <ClCompile Include="ResourceFiles.cpp" />
+    <ClCompile Include="ArgManager.cpp" />
+    <ClCompile Include="CodeCaves.cpp" />
+    <ClCompile Include="CrashLogger.cpp" />
+    <ClCompile Include="ArcadeCareer.cpp" />
+    <ClCompile Include="ArcadePresets.cpp" />
+    <ClCompile Include="CarLoader.cpp" />
+    <ClCompile Include="CarSelectFilters.cpp" />
+    <ClCompile Include="PCFNGs.cpp" />
+    <ClCompile Include="MinimapIcons.cpp" />
+    <ClCompile Include="CarRenderInfo.cpp" />
+    <ClCompile Include="DepthOfField.cpp" />
+    <ClCompile Include="PhotoMode.cpp" />
+    <ClCompile Include="HDContentSupport.cpp" />
+    <ClCompile Include="HDReflections.cpp" />
+    <ClCompile Include="LightFlares.cpp" />
+    <ClCompile Include="TrackStreamer.cpp" />
+    <ClCompile Include="CustomStrings.cpp" />
+    <ClCompile Include="DALOptions.cpp" />
+    <ClCompile Include="DALVehicle.cpp" />
+    <ClCompile Include="DebugLog.cpp" />
+    <ClCompile Include="DrawCar.cpp" />
+    <ClCompile Include="EAXS_StreamManager.cpp" />
+    <ClCompile Include="EAXSound.cpp" />
+    <ClCompile Include="FELayout.cpp" />
+    <ClCompile Include="FEManager.cpp" />
+    <ClCompile Include="FEObject.cpp" />
+    <ClCompile Include="FEOption.cpp" />
+    <ClCompile Include="FEOptionsStateManager.cpp" />
+    <ClCompile Include="FEPlayerCarDB.cpp" />
+    <ClCompile Include="FESplashScreen.cpp" />
+    <ClCompile Include="eGamma.cpp" />
+    <ClCompile Include="FEngHud.cpp" />
+    <ClCompile Include="FeOptionsScreen.cpp" />
+    <ClCompile Include="GRaceParameters.cpp" />
+    <ClCompile Include="GRaceStatus.cpp" />
+    <ClCompile Include="GRacerInfo.cpp" />
+    <ClCompile Include="GTrigger.cpp" />
+    <ClCompile Include="Timer.cpp" />
+    <ClCompile Include="GVRMinimapRoute.cpp" />
+    <ClCompile Include="Game.cpp" />
+    <ClCompile Include="GameDevice.cpp" />
+    <ClCompile Include="PCControllerSettings.cpp" />
+    <ClCompile Include="GameSpeech.cpp" />
+    <ClCompile Include="GvrCheckpointManager.cpp" />
+    <ClCompile Include="JailbreakStuff.cpp" />
+    <ClCompile Include="LoadingScreenBase.cpp" />
+    <ClCompile Include="Screenshot.cpp" />
+    <ClCompile Include="WorldMap.cpp" />
+    <ClCompile Include="FEBootFlowStateManager.cpp" />
+    <ClCompile Include="GCareer.cpp" />
+    <ClCompile Include="cFEngGameInterface.cpp" />
+    <ClCompile Include="RvmPip.cpp" />
+    <ClCompile Include="MainMenuStateManager.cpp" />
+    <ClCompile Include="MemcardManager.cpp" />
+    <ClCompile Include="MoviePlayer.cpp" />
+    <ClCompile Include="PCMemcardManager.cpp" />
+    <ClCompile Include="PostRaceResultsScreen.cpp" />
+    <ClCompile Include="ScreenPrintf.cpp" />
+    <ClCompile Include="Settings.cpp" />
+    <ClCompile Include="UcapSpeech.cpp" />
+    <ClCompile Include="UnlockSystem.cpp" />
+    <ClCompile Include="UserProfile.cpp" />
+    <ClCompile Include="VideoSettings.cpp" />
+    <ClCompile Include="WidescreenHUD.cpp" />
+    <ClCompile Include="eViewPlatInfo.cpp" />
+    <ClCompile Include="DriftScoring.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="NFSCaJailbreak.rc" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>
