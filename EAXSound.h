@@ -4,7 +4,7 @@
 #include "Settings.h"
 #include "InGameFunctions.h"
 
-#define _SFXCTL_MasterVol_VolumesSet 0xA01678 // bool, GVR: its car and sound effects volumes are set (SFXCTL_MasterVol::UpdateParams)
+#define _SFXCTL_MasterVol_VolumesSet ADDR(0xA01678) // bool, GVR: its car and sound effects volumes are set (SFXCTL_MasterVol::UpdateParams)
 
 // --- Music (SFXObj_PFEATrax): the interactive music projects. CB_Mus_0 = licensed songs and ambience, CB_Mus_3 = crew and canyon score, CB_Mus_1/2 = pursuit (PS3 DoTransition).
 // GVR's RefreshAndSetPFSTATE (0x4F8780) picks licensed music for every race type; PC's (0x53E1E0) picks the score by race type.
@@ -19,7 +19,7 @@ enum ePFSTATE
 };
 #define PFSTATE_BUSY 0x40
 
-#define SFXOBJ_PFEATRAX_REFRESHANDSETPFSTATE 0x4F8780
+#define SFXOBJ_PFEATRAX_REFRESHANDSETPFSTATE ADDR(0x4F8780)
 
 // [Audio] PCRaceMusic = 2: the Composed Music option (on = PC's music for each race type, off = GVR's licensed songs), saved where the video settings go
 #define COMPOSED_MUSIC_SECTION "Audio"
@@ -30,29 +30,29 @@ bool GetComposedMusic();
 // Hitting a cop or traffic car can leave a car's state NaN (Result_MilesDriven 1.#R, AVelocityQuantizer range errors, the HUD's -2147483648).
 // The next EAXSound::Update then gives the positional audio's pan angle lookup (sub_454850, a bASin-like table lookup returning a bAngle)
 // a NaN, which reads its table out of bounds at 0x45491C and the game shuts down.
-#define EAXSOUND_UPDATE_CALL 0x653115 // Main loop (sub_652DB0): call EAXSound::Update(float dt)
-#define EAXSOUND_PANANGLE_CALL 0x4D1BB1 // sub_4D1B40 (a sound's pan from the listener): call sub_454850(float), the angle from the listener to the sound
+#define EAXSOUND_UPDATE_CALL ADDR(0x653115) // Main loop (sub_652DB0): call EAXSound::Update(float dt)
+#define EAXSOUND_PANANGLE_CALL ADDR(0x4D1BB1) // sub_4D1B40 (a sound's pan from the listener): call sub_454850(float), the angle from the listener to the sound
 inline injector::hook_back<short(__cdecl*)(float)> hb_EAXSound_PanAngle;
 short __cdecl EAXSound_PanAngle_Hook(float Value);
 
-#define EAXSOUND_STARTNEWGAMEPLAY 0x4E5AC0
-#define EAXSOUND_INITINGAME 0x4E6490
-#define EAXSOUND_INITFRONTEND 0x4E6100
-#define EAXSOUND_UNLOADINGAME 0x4E5670 // TrackLoader::Unload, through 0x4E5740
-#define EAXSOUND_UNLOADINGAMESOUNDBANKS 0x4E6630 // RegionLoader::Unload
-#define EAXSOUND_UNLOADFRONTENDSOUNDBANKS 0x4E62A0 // BeginGameFlowUnloadingFrontEnd
+#define EAXSOUND_STARTNEWGAMEPLAY ADDR(0x4E5AC0)
+#define EAXSOUND_INITINGAME ADDR(0x4E6490)
+#define EAXSOUND_INITFRONTEND ADDR(0x4E6100)
+#define EAXSOUND_UNLOADINGAME ADDR(0x4E5670) // TrackLoader::Unload, through 0x4E5740
+#define EAXSOUND_UNLOADINGAMESOUNDBANKS ADDR(0x4E6630) // RegionLoader::Unload
+#define EAXSOUND_UNLOADFRONTENDSOUNDBANKS ADDR(0x4E62A0) // BeginGameFlowUnloadingFrontEnd
 
-#define _EAXSound_StateMgrs 0x9FF360 // CSTATEMGR_Base*[13]
-#define _EAXSound_mInstance 0x9FF3B8 // EAXSound*: sound mode at +104, the last one at +108 (1 front end, 5 in game)
+#define _EAXSound_StateMgrs ADDR(0x9FF360) // CSTATEMGR_Base*[13]
+#define _EAXSound_mInstance ADDR(0x9FF3B8) // EAXSound*: sound mode at +104, the last one at +108 (1 front end, 5 in game)
 
 // 0x4D2E10 (1 reference)
-inline const DWORD EAXSound_IsAudioModeAvailable_Calls[] =
+inline const GameAddress EAXSound_IsAudioModeAvailable_Calls[] =
 {
 	0x571114,
 };
 
 // 0x4CBDA0 (EAXSound::PlayUISoundFX, 30 references)
-inline const DWORD EAXSound_PlayUISoundFX_Calls[] =
+inline const GameAddress EAXSound_PlayUISoundFX_Calls[] =
 {
 	0x41228C, // AIWingman_HandleActivateWingmanButtonPressed
 	0x41250A, // AIWingman_UpdateActivationAllowed
@@ -97,7 +97,7 @@ inline injector::hook_back<void(__thiscall*)(void* EAXSound, float DeltaTime)> h
 void __fastcall EAXSound_Update_Hook(void* EAXSound, void*, float DeltaTime);
 void __fastcall EAXSound_StartNewGamePlay_Trace(void* Sound, void*);
 extern int(__thiscall* EAXSound_UnloadFrontEndSoundBanks_Original)(void*);
-inline int(__thiscall* EAXSound_PlayUISoundFX)(void* EAXSound, int Trigger) = (int(__thiscall*)(void*, int))0x4CBDA0; // eMenuSoundTriggers (0x501DC0)
+inline int(__thiscall* EAXSound_PlayUISoundFX)(void* EAXSound, int Trigger) = (int(__thiscall*)(void*, int))ADDR(0x4CBDA0); // eMenuSoundTriggers (0x501DC0)
 inline injector::hook_back<decltype(EAXSound_PlayUISoundFX)> hb_EAXSound_PlayUISoundFX;
 int __fastcall EAXSound_PlayUISoundFX_Hook(void* EAXSound, void*, int Trigger);
 extern void(__thiscall* EAXSound_InitFrontend_Original)(void*, int, int);

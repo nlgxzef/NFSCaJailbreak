@@ -96,16 +96,16 @@ static_assert(offsetof(GRacerInfo, mDNF) == 472);
 static_assert(offsetof(GRacerInfo, mCrewMember) == 480);
 static_assert(sizeof(GRacerInfo) == 4532);
 
-inline void(__thiscall* GRacerInfo_StartRace)(GRacerInfo* RacerInfo) = (void(__thiscall*)(GRacerInfo*))0x5FF510;
-inline void(__thiscall* GRacerInfo_StartCheckpoint)(GRacerInfo* RacerInfo, int Checkpoint) = (void(__thiscall*)(GRacerInfo*, int))0x5FB370;
-inline double(__thiscall* GRacerInfo_GetRaceTime)(GRacerInfo* RacerInfo) = (double(__thiscall*)(GRacerInfo*))0x5D6020; // PC: GTimer::GetTime(RacerInfo + 408)
-inline void(__thiscall* GRacerInfo_ClearAll)(GRacerInfo* RacerInfo) = (void(__thiscall*)(GRacerInfo*))0x5DD0A0; // PC: GRacerInfo::SetIndex
-inline void(__thiscall* GRacerInfo_SetName)(GRacerInfo* RacerInfo, const char* Name) = (void(__thiscall*)(GRacerInfo*, const char*))0x5D1400; // PC: sub_612E40
-inline void(__thiscall* GRacerInfo_SetCrewMemberInfo)(GRacerInfo* RacerInfo, GCrewMember* CrewMember, int Team) = (void(__thiscall*)(GRacerInfo*, GCrewMember*, int))0x5D1530;
+inline void(__thiscall* GRacerInfo_StartRace)(GRacerInfo* RacerInfo) = (void(__thiscall*)(GRacerInfo*))ADDR(0x5FF510);
+inline void(__thiscall* GRacerInfo_StartCheckpoint)(GRacerInfo* RacerInfo, int Checkpoint) = (void(__thiscall*)(GRacerInfo*, int))ADDR(0x5FB370);
+inline double(__thiscall* GRacerInfo_GetRaceTime)(GRacerInfo* RacerInfo) = (double(__thiscall*)(GRacerInfo*))ADDR(0x5D6020); // PC: GTimer::GetTime(RacerInfo + 408)
+inline void(__thiscall* GRacerInfo_ClearAll)(GRacerInfo* RacerInfo) = (void(__thiscall*)(GRacerInfo*))ADDR(0x5DD0A0); // PC: GRacerInfo::SetIndex
+inline void(__thiscall* GRacerInfo_SetName)(GRacerInfo* RacerInfo, const char* Name) = (void(__thiscall*)(GRacerInfo*, const char*))ADDR(0x5D1400); // PC: sub_612E40
+inline void(__thiscall* GRacerInfo_SetCrewMemberInfo)(GRacerInfo* RacerInfo, GCrewMember* CrewMember, int Team) = (void(__thiscall*)(GRacerInfo*, GCrewMember*, int))ADDR(0x5D1530);
 
-inline bool(__thiscall* GRacerInfo_GetIsHuman)(GRacerInfo* RacerInfo) = (bool(__thiscall*)(GRacerInfo*))0x5DF940; // PC: 0x625A50
-inline void(__thiscall* GRacerInfo_FinishRace)(GRacerInfo* RacerInfo) = (void(__thiscall*)(GRacerInfo*))0x5FB440; // PC: 0x6449D0
-inline void(__thiscall* GRacerInfo_AddToPointTotal)(GRacerInfo* RacerInfo, float Points) = (void(__thiscall*)(GRacerInfo*, float))0x5D1420;
+inline bool(__thiscall* GRacerInfo_GetIsHuman)(GRacerInfo* RacerInfo) = (bool(__thiscall*)(GRacerInfo*))ADDR(0x5DF940); // PC: 0x625A50
+inline void(__thiscall* GRacerInfo_FinishRace)(GRacerInfo* RacerInfo) = (void(__thiscall*)(GRacerInfo*))ADDR(0x5FB440); // PC: 0x6449D0
+inline void(__thiscall* GRacerInfo_AddToPointTotal)(GRacerInfo* RacerInfo, float Points) = (void(__thiscall*)(GRacerInfo*, float))ADDR(0x5D1420);
 void GRacerInfo_FinalizeRaceStats(GRacerInfo* RacerInfo);
 bool GRacerInfo_GetIsWingman(GRacerInfo* RacerInfo);
 

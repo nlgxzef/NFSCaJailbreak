@@ -24,7 +24,7 @@ struct IWingman : UTLCOMIUnknown
 	void* GetWingmanTarget() { return VCall<void*>(this, 11); }
 };
 
-#define IWingman_IHandle 0x403270          // PC: IWingman::IHandle
+#define IWingman_IHandle ADDR(0x403270)          // PC: IWingman::IHandle
 
-#define _IWingman_ListBegin 0xA6ABF4       // IWingman** UTL::Collections::Listable<IWingman, 2>::_mTable
-#define _IWingman_ListCount 0xA6ABFC
+#define _IWingman_ListBegin ADDR(0xA6ABF4)       // IWingman** UTL::Collections::Listable<IWingman, 2>::_mTable
+#define _IWingman_ListCount ADDR(0xA6ABFC)

@@ -8,4 +8,4 @@ struct FEColor
 	int a;
 };
 
-inline FEColor*(__thiscall* FEColor_FEColor)(FEColor* Color, unsigned int ARGB) = (FEColor*(__thiscall*)(FEColor*, unsigned int))0x591210; // (0x5EDED0)
+inline FEColor*(__thiscall* FEColor_FEColor)(FEColor* Color, unsigned int ARGB) = (FEColor*(__thiscall*)(FEColor*, unsigned int))ADDR(0x591210); // (0x5EDED0)

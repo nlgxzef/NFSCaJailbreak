@@ -8,7 +8,7 @@ struct GTimer
 	bool mRunning;
 };
 
-inline double(__thiscall* GTimer_GetTime)(GTimer* Timer) = (double(__thiscall*)(GTimer*))0x5D3A00; // PC: GTimer::GetTime
+inline double(__thiscall* GTimer_GetTime)(GTimer* Timer) = (double(__thiscall*)(GTimer*))ADDR(0x5D3A00); // PC: GTimer::GetTime
 
-inline void(__thiscall* GTimer_Stop)(GTimer* Timer) = (void(__thiscall*)(GTimer*))0x5D9F00;
+inline void(__thiscall* GTimer_Stop)(GTimer* Timer) = (void(__thiscall*)(GTimer*))ADDR(0x5D9F00);
 static_assert(sizeof(GTimer) == 0xC);

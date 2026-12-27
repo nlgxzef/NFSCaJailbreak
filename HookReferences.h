@@ -6,28 +6,32 @@
 // HookReferences points them at the replacement instead of jumping from the function's head, so the game function stays intact for hook_back.
 
 // Points each call or jump in Calls and each pointer in Pointers at Hook. One that already leads somewhere else (another hook) is left alone.
-template <typename T, typename H> void HookReferences(injector::hook_back<T>& HookBack, DWORD Function, H Hook, const DWORD* Calls, size_t NumCalls, const DWORD* Pointers = nullptr, size_t NumPointers = 0)
+template <typename T, typename H> void HookReferences(injector::hook_back<T>& HookBack, DWORD Function, H Hook, const GameAddress* Calls, size_t NumCalls, const GameAddress* Pointers = nullptr, size_t NumPointers = 0)
 {
 	HookBack.fun = (T)Function;
 	for (size_t i = 0; i < NumCalls; i++)
 	{
-		if (Calls[i] + 5 + injector::ReadMemory<int>(Calls[i] + 1, true) != Function) continue;
-		injector::MakeRelativeOffset(Calls[i] + 1, (void*)Hook, 4, true);
+		DWORD Call = Calls[i];
+		if (!Call) continue; // Not in the June exe
+		if (Call + 5 + injector::ReadMemory<int>(Call + 1, true) != Function) continue;
+		injector::MakeRelativeOffset(Call + 1, (void*)Hook, 4, true);
 	}
 	for (size_t i = 0; i < NumPointers; i++)
 	{
-		if (injector::ReadMemory<DWORD>(Pointers[i], true) != Function) continue;
-		injector::WriteMemory<void*>(Pointers[i], (void*)Hook, true);
+		DWORD Pointer = Pointers[i];
+		if (!Pointer) continue;
+		if (injector::ReadMemory<DWORD>(Pointer, true) != Function) continue;
+		injector::WriteMemory<void*>(Pointer, (void*)Hook, true);
 	}
 }
 
-template <typename T, typename H, size_t NumCalls> void HookReferences(injector::hook_back<T>& HookBack, DWORD Function, H Hook, const DWORD (&Calls)[NumCalls])
+template <typename T, typename H, size_t NumCalls> void HookReferences(injector::hook_back<T>& HookBack, DWORD Function, H Hook, const GameAddress (&Calls)[NumCalls])
 {
 	HookReferences(HookBack, Function, Hook, Calls, NumCalls);
 }
 
 // 0x459B60 (1489 references)
-inline const DWORD GamePrintf_459B60_Calls[] =
+inline const GameAddress GamePrintf_459B60_Calls[] =
 {
 	0x406DE8, 0x406E03, 0x407819, 0x4084C5, 0x4084DA, 0x4084EE, 0x40A925, 0x40E698, 0x410318, 0x41106B, 0x411570, 0x411595,
 	0x412B67, 0x412C07, 0x41324C, 0x4133C9, 0x41457A, 0x41D846, 0x41E3F4, 0x42CA89, 0x42CAB5, 0x42CADF, 0x43D682, 0x43E6F0,
@@ -157,7 +161,7 @@ inline const DWORD GamePrintf_459B60_Calls[] =
 };
 
 // 0x7954E0 (395 references)
-inline const DWORD GamePrintf_7954E0_Calls[] =
+inline const GameAddress GamePrintf_7954E0_Calls[] =
 {
 	0x4432C5, 0x46B5B9, 0x46B5EC, 0x46B631, 0x479229, 0x479389, 0x4794E9, 0x4D4DBD, 0x502148, 0x5085C7, 0x508661, 0x513E4C,
 	0x513EA4, 0x513F07, 0x513F34, 0x514039, 0x514068, 0x514088, 0x5140A7, 0x515DDB, 0x5166F9, 0x51717A, 0x517258, 0x5172A4,
@@ -195,34 +199,34 @@ inline const DWORD GamePrintf_7954E0_Calls[] =
 };
 
 // 0x60F0C0 (7 references)
-inline const DWORD FE_ShowPostRaceScreen_Calls[] =
+inline const GameAddress FE_ShowPostRaceScreen_Calls[] =
 {
 	0x528315, 0x5E683A, 0x5E69E6, 0x61068F, 0x6106A2, 0x6114EA, 0x6115FD,
 };
 
 // 0x640690 (8 references)
-inline const DWORD GetPostRaceResultsPackageName_Calls[] =
+inline const GameAddress GetPostRaceResultsPackageName_Calls[] =
 {
 	0x5300F8, 0x53D615, 0x54F044, 0x558AB6, 0x558B2F, 0x55B30C, 0x55B3CA, 0x60F116,
 };
 
 // 0x6405B0 (5 references)
-inline const DWORD GetPlayerName_Calls[] =
+inline const GameAddress GetPlayerName_Calls[] =
 {
 	0x5886C4, 0x5886DB, 0x58BCBA, 0x5DEF35, 0x66FA40,
 };
 
 // 0x6C7B80 (7 references)
-inline const DWORD GetScreenSize_Calls[] =
+inline const GameAddress GetScreenSize_Calls[] =
 {
 	0x64058B, 0x6406AB, 0x659E43, 0x6D96CC, 0x6D9736, 0x6DCEC2, 0x6DD943,
 };
 
 // 0x5367B0 (1 pointer)
-inline const DWORD ScreenResOption_UpdateText_Pointers[] = { 0x8BCCD0 };
+inline const GameAddress ScreenResOption_UpdateText_Pointers[] = { 0x8BCCD0 };
 
 // 0x5267B0 (581 references)
-inline const DWORD GetLocalizedString_Calls[] =
+inline const GameAddress GetLocalizedString_Calls[] =
 {
 	0x47B518, 0x47B96C, 0x47ED46, 0x4814D6, 0x4814FD, 0x481524, 0x48161C, 0x481662, 0x4816C9, 0x481782, 0x481AAB, 0x482480,
 	0x482490, 0x4824A0, 0x4887F2, 0x4887FC, 0x48880A, 0x48886B, 0x488875, 0x488883, 0x4889AD, 0x4889B7, 0x4889C5, 0x489557,
@@ -276,19 +280,19 @@ inline const DWORD GetLocalizedString_Calls[] =
 };
 
 // 0x5222C0 (1 reference)
-inline const DWORD Slider_GetPercent_Calls[] =
+inline const GameAddress Slider_GetPercent_Calls[] =
 {
 	0x53C9B0,
 };
 
 // 0x6DDC00 (3 references)
-inline const DWORD Mouse_UpdatePosition_Calls[] =
+inline const GameAddress Mouse_UpdatePosition_Calls[] =
 {
 	0x6DDD43, 0x89F575, 0x89F57F,
 };
 
 // 0x514FA0 GetTextureInfo (126 references)
-inline const DWORD GetTextureInfo_Calls[] =
+inline const GameAddress GetTextureInfo_Calls[] =
 {
 	0x44C984, 0x44C9A3, 0x48D931, 0x491388, 0x4913B1, 0x49A5DB, 0x515128, 0x51513B, 0x51514E, 0x515161, 0x515174, 0x5156C0,
 	0x51571F, 0x51579F, 0x515994, 0x515A75, 0x515C1F, 0x515DA9, 0x520D39, 0x520DA9, 0x520E30, 0x520F00, 0x52B8C4, 0x52D3B2,
@@ -304,13 +308,13 @@ inline const DWORD GetTextureInfo_Calls[] =
 };
 
 // 0x526550 SearchStringTable (10 references)
-inline const DWORD SearchStringTable_Calls[] =
+inline const GameAddress SearchStringTable_Calls[] =
 {
 	0x5265DA, 0x526614, 0x5267D9, 0x53313A, 0x56A659, 0x56A68D, 0x56ADB6, 0x56ADEB, 0x56AE56, 0x56AE8B
 };
 
 // 0x526290 LoadLanguageResources (5 references)
-inline const DWORD LoadLanguageResources_Calls[] =
+inline const GameAddress LoadLanguageResources_Calls[] =
 {
 	0x532F63, 0x65335A, 0x65385D, 0x6567A9, 0x657052
 };

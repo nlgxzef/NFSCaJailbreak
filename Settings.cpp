@@ -498,7 +498,7 @@ void ReadSettings()
 	WindowPositionX = mINI_ReadInteger(Settings, "Display", "WindowPositionX", INT_MIN);
 	WindowPositionY = mINI_ReadInteger(Settings, "Display", "WindowPositionY", INT_MIN);
 	WindowPositionSet = WindowPositionX != INT_MIN && WindowPositionY != INT_MIN;
-	FixFOV = ReadBool(Settings, "Display", "FixFOV", false);
+	FixFOV = ReadBool(Settings, "Display", "FixFOV", true);
 	FOVScaling = mINI_ReadInteger(Settings, "Display", "FOVScaling", FOVSCALING_ORIGINAL);
 	HeadlightViews = mINI_ReadInteger(Settings, "Display", "HeadlightViews", HEADLIGHTVIEWS_PLAYER);
 	if (HeadlightViews < HEADLIGHTVIEWS_OFF || HeadlightViews >= HEADLIGHTVIEWS_COUNT) HeadlightViews = HEADLIGHTVIEWS_PLAYER;

@@ -8,8 +8,8 @@
 // Each time the player enters another zone, PC's TrackStreamer::SwitchZones (0x7A7F10) unloads the sections the new zone doesn't need.
 // GVR skips that while its section preloading is on (the default), so every section driven through stays in memory. Its races are short enough for that,
 // but free roam fills the pool: the next section that doesn't fit closes the game ("gTrackStreamPoolSize not big enough for track PRELOADING!", 0x7368FC).
-#define TRACKSTREAMER_SWITCHZONES_DETERMINESECTIONS_CALL 0x73A926 // Marks the needed sections, right before the unloading
-#define TRACKSTREAMER_SWITCHZONES_KEEPSECTIONS 0x73A931 // cmp byte_9D6590 (GVR's preloading is on), bl: the variable's address
+#define TRACKSTREAMER_SWITCHZONES_DETERMINESECTIONS_CALL ADDR(0x73A926) // Marks the needed sections, right before the unloading
+#define TRACKSTREAMER_SWITCHZONES_KEEPSECTIONS ADDR(0x73A931) // cmp byte_9D6590 (GVR's preloading is on), bl: the variable's address
 #define TRACKSTREAMER_POOL 7 // bMalloc pool of the sections
 #define TRACKSTREAMER_KEEP_MIN_FREE 0x2000000 // 32 MB in one piece: several times the biggest section, which needs a second block while it's activated
 
@@ -45,7 +45,7 @@ struct TrackStreamer // Only the fields used here (PS3 symbols; PC moves the fie
 	BYTE Unknown8[0x290];
 	bool SkipNextHandleLoad; // 0x298, set by SwitchZones after it unloads sections
 };
-inline void(__thiscall* TrackStreamer_DetermineStreamingSections)(void* TrackStreamer) = (void(__thiscall*)(void*))0x738550; // (0x7A4680)
+inline void(__thiscall* TrackStreamer_DetermineStreamingSections)(void* TrackStreamer) = (void(__thiscall*)(void*))ADDR(0x738550); // (0x7A4680)
 static_assert(offsetof(TrackStreamer, SkipNextHandleLoad) == 0x298);
 
 struct WGridMaker // WGridMaker::SetIslandGroup (0x7914C0)
@@ -59,16 +59,16 @@ struct WGridMaker // WGridMaker::SetIslandGroup (0x7914C0)
 #define TRACKSTREAMINGSECTION_ACTIVATED 4
 #define TRACKSTREAMER_ISLAND_FIRST 2590 // Y90, the city
 #define TRACKSTREAMER_ISLAND_LAST 2598
-#define _TheWGridMaker 0xB40CB8 // WGridMaker*
-#define _PostLoadFixupDisabled 0xA22148 // bool, SwitchZones sets it while unloading
+#define _TheWGridMaker ADDR(0xB40CB8) // WGridMaker*
+#define _PostLoadFixupDisabled ADDR(0xA22148) // bool, SwitchZones sets it while unloading
 
-inline void(__thiscall* TrackStreamer_UnactivateSection)(TrackStreamer* Streamer, TrackStreamingSection* Section) = (void(__thiscall*)(TrackStreamer*, TrackStreamingSection*))0x736F60; // (0x7A2A20)
-inline void(__cdecl* PostLoadFixup)() = (void(__cdecl*)())0x640920;
+inline void(__thiscall* TrackStreamer_UnactivateSection)(TrackStreamer* Streamer, TrackStreamingSection* Section) = (void(__thiscall*)(TrackStreamer*, TrackStreamingSection*))ADDR(0x736F60); // (0x7A2A20)
+inline void(__cdecl* PostLoadFixup)() = (void(__cdecl*)())ADDR(0x640920);
 
 extern bool TrackStreamer_KeepUnneededSections;
 void __fastcall TrackStreamer_DetermineStreamingSections_Hook(void* TrackStreamer, void*);
 
-inline int(__thiscall* TrackStreamer_GetMemoryPoolSize)(void* TrackStreamer) = (int(__thiscall*)(void*))0x738290; // (0x7A43A0)
+inline int(__thiscall* TrackStreamer_GetMemoryPoolSize)(void* TrackStreamer) = (int(__thiscall*)(void*))ADDR(0x738290); // (0x7A43A0)
 
 // TrackStreamer (PS3 symbols; PC and PS3 0x1F4..0x1FC, arcade 0x90 less)
 #define TRACKSTREAMER_LOADING_BACKLOG 0x164             // float

@@ -21,7 +21,7 @@ enum EVIEW_ID
 	EVIEW_CUBEMAP_LAST = 0x1B,
 };
 
-inline void(__thiscall* eViewPlatInfo_Update)(void* ViewPlatInfo, eView* View, float NearZ, float FarZ, int Arg4, char Arg5) = (void(__thiscall*)(void*, eView*, float, float, int, char))0x6CBFC0; // PC: 0x71B780
+inline void(__thiscall* eViewPlatInfo_Update)(void* ViewPlatInfo, eView* View, float NearZ, float FarZ, int Arg4, char Arg5) = (void(__thiscall*)(void*, eView*, float, float, int, char))ADDR(0x6CBFC0); // PC: 0x71B780
 
 extern eView* CurrentProjectionView;
 inline injector::hook_back<decltype(eViewPlatInfo_Update)> hb_eViewPlatInfo_Update;
@@ -32,17 +32,17 @@ void __fastcall eViewPlatInfo_Update_Hook(void* ViewPlatInfo, void*, eView* View
 // It scales the angle instead of its tangent, so the image is a bit stretched horizontally.
 // FixFOV: keep the vertical FOV the game has on 4:3 and get the horizontal one from the aspect ratio (Hor+), 4:3 looks the same as without it.
 // FOVScaling: keep the game's stretch (from 4:3 with FixFOV), or get the horizontal FOV from the vertical one and the aspect ratio (pixel perfect).
-#define _PlayerViewVerticalFOVScale 0x9D7E60 // float, 0.8696
+#define _PlayerViewVerticalFOVScale ADDR(0x9D7E60) // float, 0.8696
 
 inline injector::hook_back<decltype(UpdateProjMatrix)> hb_UpdateProjMatrix;
 void __stdcall UpdateProjMatrix_Hook(float* Matrix, float ProjW, float ProjH, float NearZ, float FarZ);
 
-inline void(__cdecl* eCreateLookAtMatrix)(float* Matrix, const float* Eye, const float* Target, const float* Up) = (void(__cdecl*)(float*, const float*, const float*, const float*))0x6CBC60; // bMatrix4, bVector3 (PC: 0x71B430)
+inline void(__cdecl* eCreateLookAtMatrix)(float* Matrix, const float* Eye, const float* Target, const float* Up) = (void(__cdecl*)(float*, const float*, const float*, const float*))ADDR(0x6CBC60); // bMatrix4, bVector3 (PC: 0x71B430)
 
-#define _VehicleRenderConnTable 0xB40BB4    // VehicleRenderConn**, UTL::Collections::Listable<VehicleRenderConn, 10>::mTable (PC: 0xB77DB4)
-#define _VehicleRenderConnCount 0xB40BBC    // int (PC: 0xB77DBC)
-#define _Player1HeadlightView 0xB11460      // eView, EVIEW_HEADLIGHT_P1 (PC: 0xB4B390)
-#define _Player2HeadlightView 0xB114E0      // eView, EVIEW_HEADLIGHT_P2 (PC: 0xB4B410)
+#define _VehicleRenderConnTable ADDR(0xB40BB4)    // VehicleRenderConn**, UTL::Collections::Listable<VehicleRenderConn, 10>::mTable (PC: 0xB77DB4)
+#define _VehicleRenderConnCount ADDR(0xB40BBC)    // int (PC: 0xB77DBC)
+#define _Player1HeadlightView ADDR(0xB11460)      // eView, EVIEW_HEADLIGHT_P1 (PC: 0xB4B390)
+#define _Player2HeadlightView ADDR(0xB114E0)      // eView, EVIEW_HEADLIGHT_P2 (PC: 0xB4B410)
 
 #define CARRENDERUSAGE_PLAYER 0
 #define CARRENDERUSAGE_AI_RACER 2

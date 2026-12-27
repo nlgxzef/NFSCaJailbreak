@@ -22,13 +22,13 @@ struct FEngFontHD : FEngFont
 	bool GameGlyphs; // The glyphs are the game's (GameFontGlyphs), so the size above is the original texture's
 };
 
-#define LOADERFENGFONT_SIZE (0x53BAA2 + 1) // BYTE
-#define LOADERFENGFONT_CONSTRUCT 0x53BABF // Only call to the constructor, 0x530430
+#define LOADERFENGFONT_SIZE (ADDR(0x53BAA2) + 1) // BYTE
+#define LOADERFENGFONT_CONSTRUCT ADDR(0x53BABF) // Only call to the constructor, 0x530430
 
-#define RENDERSTRING_PRINTCHARACTER 0x5436DD // FEngFont::RenderString, only call to 0x530610
+#define RENDERSTRING_PRINTCHARACTER ADDR(0x5436DD) // FEngFont::RenderString, only call to 0x530610
 
-#define DRAWFEPOLYNOMASK_DRAWFEPOLY 0x6C525F
-#define DRAWFEPOLYMASKED_DRAWFEPOLY 0x6D235A
+#define DRAWFEPOLYNOMASK_DRAWFEPOLY ADDR(0x6C525F)
+#define DRAWFEPOLYMASKED_DRAWFEPOLY ADDR(0x6D235A)
 inline injector::hook_back<int(__cdecl*)(float* Poly, void* Texture, int Flags)> hb_DrawFEPoly_Font;
 inline injector::hook_back<int(__cdecl*)(float* Poly, void* Texture, int Flags)> hb_DrawFEPoly_FontMasked;
 int __cdecl DrawFEPoly_Font_Hook(float* Poly, void* Texture, int Flags);
@@ -36,10 +36,10 @@ int __cdecl DrawFEPoly_FontMasked_Hook(float* Poly, void* Texture, int Flags);
 
 // FEDrawMouseCursor (0x52FC60): the cursor is drawn as big as its texture (PC_CURSOR, 16x16)
 #define HDCONTENT_CURSOR_SIZE 16
-#define FEDRAWMOUSECURSOR_WIDTH1 0x52FD77 // movsx eax, [esi+28h] (TextureInfo::Width)
-#define FEDRAWMOUSECURSOR_WIDTH2 0x52FD8D // movsx ecx, [esi+28h]
-#define FEDRAWMOUSECURSOR_HEIGHT1 0x52FDA4 // movsx edx, [esi+2Ah] (TextureInfo::Height)
-#define FEDRAWMOUSECURSOR_HEIGHT2 0x52FDBF // movsx eax, [esi+2Ah]
+#define FEDRAWMOUSECURSOR_WIDTH1 ADDR(0x52FD77) // movsx eax, [esi+28h] (TextureInfo::Width)
+#define FEDRAWMOUSECURSOR_WIDTH2 ADDR(0x52FD8D) // movsx ecx, [esi+28h]
+#define FEDRAWMOUSECURSOR_HEIGHT1 ADDR(0x52FDA4) // movsx edx, [esi+2Ah] (TextureInfo::Height)
+#define FEDRAWMOUSECURSOR_HEIGHT2 ADDR(0x52FDBF) // movsx eax, [esi+2Ah]
 
 void HDContentSupport_Install(); // After the FE layout's DrawFEPoly hooks
 

@@ -104,7 +104,7 @@ void MemcardManager_AddBinarySavable_Hook(DWORD* BinarySavable)
 std::filesystem::path GetSaveFolder()
 {
 	char Documents[MAX_PATH] = {};
-	auto GameSHGetFolderPathA = *(decltype(&SHGetFolderPathA)*)0x8A83E8; // The game's import, so CustomUserFilesDirectoryInGameDir applies
+	auto GameSHGetFolderPathA = *(decltype(&SHGetFolderPathA)*)ADDR(0x8A83E8); // The game's import, so CustomUserFilesDirectoryInGameDir applies
 	if (FAILED(GameSHGetFolderPathA(nullptr, CSIDL_PERSONAL, nullptr, 0, Documents))) return {};
 	return std::filesystem::path(Documents) / SaveFolderName;
 }

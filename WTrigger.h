@@ -10,6 +10,6 @@ struct WTrigger
 	BYTE Unknown3C[4];
 };
 
-inline void(__thiscall* WTrigger_Disable)(WTrigger* Trigger) = (void(__thiscall*)(WTrigger*))0x775510; // Clears the enabled flag
+inline void(__thiscall* WTrigger_Disable)(WTrigger* Trigger) = (void(__thiscall*)(WTrigger*))ADDR(0x775510); // Clears the enabled flag
 
-inline void(__thiscall* WTrigger_Enable)(WTrigger* Trigger) = (void(__thiscall*)(WTrigger*))0x775500; // Sets the enabled flag
+inline void(__thiscall* WTrigger_Enable)(WTrigger* Trigger) = (void(__thiscall*)(WTrigger*))ADDR(0x775500); // Sets the enabled flag

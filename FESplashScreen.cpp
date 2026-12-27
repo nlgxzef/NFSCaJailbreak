@@ -8,7 +8,7 @@
 #include "Settings.h"
 #include "BuildRegion.h"
 
-// "1.0.0.400" from the ASI's version resource
+// "1.0.0.401" from the ASI's version resource
 void GetJailbreakVersionString(char* Buffer, size_t Size)
 {
 	int Parts[4] = { 0, 0, 0, 0 };

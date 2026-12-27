@@ -12,8 +12,8 @@
 
 #define FEPACKAGEDATA_NODE 4 // FEPackageData: list node (next, prev)
 #define FEPACKAGEDATA_CHUNK 0x18 // FEPackageData: bChunk*
-#define _LoaderFEngPackage_Slot 0x9D5F68 // bChunk loader list: LoaderFEngPackage (0x53BA40)
-#define _UnloaderFEngPackage_Slot 0x9D5FC8 // bChunk unloader list: UnloaderFEngPackage (0x559090)
+#define _LoaderFEngPackage_Slot ADDR(0x9D5F68) // bChunk loader list: LoaderFEngPackage (0x53BA40)
+#define _UnloaderFEngPackage_Slot ADDR(0x9D5FC8) // bChunk unloader list: UnloaderFEngPackage (0x559090)
 #define BCHUNK_FENG_PACKAGE 0x30203 // Uncompressed: the FEng package chunk after the bChunk header, its name at +0x28
 #define BCHUNK_FENG_COMPRESSED_PACKAGE 0x30210 // Compressed: the name hash after the bChunk header
 #define FENG_PACKAGE_NAME 0x28 // Name in an uncompressed package (after FEng package, PkHd and the PkHd fields)
@@ -22,9 +22,9 @@
 #define FENG_TAG_OBJECT_HASH 0x0004684F // "Oh", 4 bytes: its name hash
 
 // Call sites of FEPackage::FindObjectByHash (0x5945A0) in FEngFindObject, FEngFindGroup and FEngFindImage
-#define FENGFINDOBJECT_FINDOBJECTBYHASH 0x5495BF
-#define FENGFINDGROUP_FINDOBJECTBYHASH 0x5495EF
-#define FENGFINDIMAGE_FINDOBJECTBYHASH 0x54974F
+#define FENGFINDOBJECT_FINDOBJECTBYHASH ADDR(0x5495BF)
+#define FENGFINDGROUP_FINDOBJECTBYHASH ADDR(0x5495EF)
+#define FENGFINDIMAGE_FINDOBJECTBYHASH ADDR(0x54974F)
 
 bool PCFNGs_IsPCPackage(FEPackage* Package); // A PC package took the place of GVR's under this name
 bool PCFNGs_IsPCHUD(); // HUD_SingleRace.fng is loaded and the PC package
@@ -51,11 +51,11 @@ bool PCFNGs_IsGVRHUD(); // GVR's HUD_SingleRace.fng is (or will be, outside race
 
 #define LANGHASH_SPEEDO_KMH 0x6127965B // KM/H
 
-inline int(__thiscall* FEPackageData_GetNameHash)(void* PackageData) = (int(__thiscall*)(void*))0x5301A0;
+inline int(__thiscall* FEPackageData_GetNameHash)(void* PackageData) = (int(__thiscall*)(void*))ADDR(0x5301A0);
 
-inline int(__cdecl* LoaderFEngPackage)(DWORD* Chunk) = (int(__cdecl*)(DWORD*))0x53BA40;
+inline int(__cdecl* LoaderFEngPackage)(DWORD* Chunk) = (int(__cdecl*)(DWORD*))ADDR(0x53BA40);
 int __cdecl LoaderFEngPackage_Hook(DWORD* Chunk);
-inline int(__cdecl* UnloaderFEngPackage)(DWORD* Chunk) = (int(__cdecl*)(DWORD*))0x559090;
+inline int(__cdecl* UnloaderFEngPackage)(DWORD* Chunk) = (int(__cdecl*)(DWORD*))ADDR(0x559090);
 int __cdecl UnloaderFEngPackage_Hook(DWORD* Chunk);
 void PCFNGs_ApplyPackageChoice(); // After Arcade Career's race rules change
 

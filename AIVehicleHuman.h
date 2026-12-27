@@ -13,13 +13,13 @@ inline injector::hook_back<void(__thiscall*)(AIVehicleHuman* Human, float Gas, f
 void __fastcall AIVehicleHuman_DoAutoReverse(AIVehicleHuman* Human, void*, float Gas, float Brake);
 
 // 0x410E40 (1 reference)
-inline const DWORD AIVehicleHuman_DoAutoReverse_Calls[] =
+inline const GameAddress AIVehicleHuman_DoAutoReverse_Calls[] =
 {
 	0x42629B,
 };
 
-#define AIVEHICLEHUMAN_FETCHINPUT_ENABLE_CALL 0x4258A2              // ActionQueue::Enable(true), PC: Enable(!paused)
-#define _AIVehicleHuman_IInputPlayer_vtable_FetchInput 0x8ABEE4
+#define AIVEHICLEHUMAN_FETCHINPUT_ENABLE_CALL ADDR(0x4258A2)              // ActionQueue::Enable(true), PC: Enable(!paused)
+#define _AIVehicleHuman_IInputPlayer_vtable_FetchInput ADDR(0x8ABEE4)
 
 void __fastcall AIVehicleHuman_FetchInput_Enable_Hook(ActionQueue* Queue, void*, bool);
 

@@ -219,7 +219,7 @@ void RvmPip_InstallGVRHUDLock()
 {
 	hb_RvmPip_GetRearviewOn.fun = injector::MakeCALL(RVMPIP_GETREARVIEWON_CALL, RvmPip_GetRearviewOn_Hook, true).get();
 	hb_RvmPip_GetPipOn.fun = injector::MakeCALL(RVMPIP_GETPIPON_CALL, RvmPip_GetPipOn_Hook, true).get();
-	if (!hb_AddDalOption_AddOption.fun) hb_AddDalOption_AddOption.fun = injector::MakeCALL(0x5687B1, AddDalOption_AddOption_Hook, true).get(); // Remembers the option AddDalOption made
+	if (!hb_AddDalOption_AddOption.fun) hb_AddDalOption_AddOption.fun = injector::MakeCALL(ADDR(0x5687B1), AddDalOption_AddOption_Hook, true).get(); // Remembers the option AddDalOption made
 	hb_RvmPip_AddRearviewOption.fun = injector::MakeCALL(RVMPIP_ADDREARVIEWOPTION_CALL, RvmPip_AddRearviewOption_Hook, true).get();
 	hb_RvmPip_AddPipOption.fun = injector::MakeCALL(RVMPIP_ADDPIPOPTION_CALL, RvmPip_AddPipOption_Hook, true).get();
 }

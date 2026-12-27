@@ -6,7 +6,7 @@
 // AIActionRaceBase::GetHeadingCurvatureModifier (0x40E4D0). On GVR the cookie trail kinks a few meters sideways inside a road segment,
 // so every AI racer braked hard for curves that aren't there. Not PC behavior: PC has the same limit, its trail may not kink (being compared).
 // Both GetSpeedLimit calls get a curvature of 0, so the limit is the straight road one.
-#define _AIActionRaceBase_GetPotentialSpeedForSkill_GetSpeedLimit1 0x40EA7C
-#define _AIActionRaceBase_GetPotentialSpeedForSkill_GetSpeedLimit2 0x40EB0D
+#define _AIActionRaceBase_GetPotentialSpeedForSkill_GetSpeedLimit1 ADDR(0x40EA7C)
+#define _AIActionRaceBase_GetPotentialSpeedForSkill_GetSpeedLimit2 ADDR(0x40EB0D)
 
 void AIActionRaceBase_NoCurveBraking_Install();

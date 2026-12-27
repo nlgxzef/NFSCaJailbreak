@@ -27,28 +27,28 @@ static_assert(sizeof(ScreenPrintItem) == 12);
 #define SCREENPRINTF_COLOR 0xFFFFFFFF
 #define SCREENPRINTF_SHADOW_COLOR 0x80000000
 
-inline FEString*(__cdecl* FE_String_FindString)(const char* PackageName, Hash NameHash) = (FEString*(__cdecl*)(const char*, Hash))0x549780; // (0x5A07F0)
-inline void(__cdecl* FE_Object_SetTopLeft)(FEObject* Object, float X, float Y) = (void(__cdecl*)(FEObject*, float, float))0x540C00; // (0x597580)
-inline unsigned int(*bGetTicker)() = (unsigned int(*)())0x4541E0;
-inline float(__cdecl* bGetTickerDifference)(unsigned int Start, unsigned int End) = (float(__cdecl*)(unsigned int, unsigned int))0x454210; // Milliseconds (0x46CEF0)
-inline int(__cdecl* bCountFreeMemory)(int Pool) = (int(__cdecl*)(int))0x459580; // Free bytes in a pool; PC and arcade grow pool 0 ("Main Pool") with malloc'd chunks, so it only counts what's left in them (0x4750C0)
-inline void(*UnloadFrontEndVault)() = (void(*)())0x64C310; // (0x6AFDC0)
-inline void(__thiscall* AnimDirectory_GetSceneName)(void* AnimDirectory, unsigned int SceneHash, char* Name) = (void(__thiscall*)(void*, unsigned int, char*))0x43E730; // (0x44C150)
+inline FEString*(__cdecl* FE_String_FindString)(const char* PackageName, Hash NameHash) = (FEString*(__cdecl*)(const char*, Hash))ADDR(0x549780); // (0x5A07F0)
+inline void(__cdecl* FE_Object_SetTopLeft)(FEObject* Object, float X, float Y) = (void(__cdecl*)(FEObject*, float, float))ADDR(0x540C00); // (0x597580)
+inline unsigned int(*bGetTicker)() = (unsigned int(*)())ADDR(0x4541E0);
+inline float(__cdecl* bGetTickerDifference)(unsigned int Start, unsigned int End) = (float(__cdecl*)(unsigned int, unsigned int))ADDR(0x454210); // Milliseconds (0x46CEF0)
+inline int(__cdecl* bCountFreeMemory)(int Pool) = (int(__cdecl*)(int))ADDR(0x459580); // Free bytes in a pool; PC and arcade grow pool 0 ("Main Pool") with malloc'd chunks, so it only counts what's left in them (0x4750C0)
+inline void(*UnloadFrontEndVault)() = (void(*)())ADDR(0x64C310); // (0x6AFDC0)
+inline void(__thiscall* AnimDirectory_GetSceneName)(void* AnimDirectory, unsigned int SceneHash, char* Name) = (void(__thiscall*)(void*, unsigned int, char*))ADDR(0x43E730); // (0x44C150)
 
-#define _cFEng 0xA0B218                     // cFEng* cFEng::mInstance (PC: 0xA97A78)
-#define _FEPackageManager 0xA0B39C          // FEPackageManager* FEPackageManager::mInstance
-#define _FrameTimingStartTime 0xA220F0      // unsigned int (PC: 0xA995B0)
-#define _FrameTimingEndTime 0xA220F4        // unsigned int (PC: 0xA995B4)
-#define _RenderTimingStart 0xA220E8         // unsigned int (PC: 0xA995A8)
-#define _RenderTimingEnd 0xA220EC           // unsigned int (PC: 0xA995AC)
-#define _BuildVersionChangelistName 0xA217D8 // char[128], from BuildVersion.moo (not shipped)
-#define _BuildVersionFullName 0xA20F2C      // char[32], from BuildVersion.moo (not shipped)
-#define _TheTrackStreamer 0xB38B90          // TrackStreamer (PC: 0xB70650)
-#define _gFastMem 0xA223D8                  // FastMem (PC: 0xA99720)
-#define _gMoviePlayer 0xA0B3F8              // MoviePlayer* (PC: 0xA97BB4)
-#define _TheAnimDirectory 0x9F785C          // AnimDirectory*
-#define _SubTitler 0xA0B404                 // SubTitler* (PC: 0xA97BC0)
-#define _View1_CameraMoverList 0xB110A4     // View::sViews[1].CameraMoverList head, bTList<CameraMover> (PC: 0xB4AFD4)
+#define _cFEng ADDR(0xA0B218)                     // cFEng* cFEng::mInstance (PC: 0xA97A78)
+#define _FEPackageManager ADDR(0xA0B39C)          // FEPackageManager* FEPackageManager::mInstance
+#define _FrameTimingStartTime ADDR(0xA220F0)      // unsigned int (PC: 0xA995B0)
+#define _FrameTimingEndTime ADDR(0xA220F4)        // unsigned int (PC: 0xA995B4)
+#define _RenderTimingStart ADDR(0xA220E8)         // unsigned int (PC: 0xA995A8)
+#define _RenderTimingEnd ADDR(0xA220EC)           // unsigned int (PC: 0xA995AC)
+#define _BuildVersionChangelistName ADDR(0xA217D8) // char[128], from BuildVersion.moo (not shipped)
+#define _BuildVersionFullName ADDR(0xA20F2C)      // char[32], from BuildVersion.moo (not shipped)
+#define _TheTrackStreamer ADDR(0xB38B90)          // TrackStreamer (PC: 0xB70650)
+#define _gFastMem ADDR(0xA223D8)                  // FastMem (PC: 0xA99720)
+#define _gMoviePlayer ADDR(0xA0B3F8)              // MoviePlayer* (PC: 0xA97BB4)
+#define _TheAnimDirectory ADDR(0x9F785C)          // AnimDirectory*
+#define _SubTitler ADDR(0xA0B404)                 // SubTitler* (PC: 0xA97BC0)
+#define _View1_CameraMoverList ADDR(0xB110A4)     // View::sViews[1].CameraMoverList head, bTList<CameraMover> (PC: 0xB4AFD4)
 
 // FastMem (PS3 symbols, same on PC and arcade)
 #define FASTMEM_BYTES 0x114 // mBytes
@@ -122,16 +122,16 @@ struct RealFontOldGlyph
 	short AdvanceX;
 };
 
-#define _FEngFonts 0xA0B498 // FEngFont list head (Next, Prev)
-inline void*(__cdecl* GetTextureInfo)(unsigned int TextureHash, int ReturnDefault, int IncludeUnloaded) = (void*(__cdecl*)(unsigned int, int, int))0x514FA0;
+#define _FEngFonts ADDR(0xA0B498) // FEngFont list head (Next, Prev)
+inline void*(__cdecl* GetTextureInfo)(unsigned int TextureHash, int ReturnDefault, int IncludeUnloaded) = (void*(__cdecl*)(unsigned int, int, int))ADDR(0x514FA0);
 #define FERENDEROBJECT_TEXTURE_INFO 0x14    // TextureInfo*, set when the render object is made (0x53B110) and kept when the string is rebuilt
 
 struct AttribInstance;
 
 // Vehicle, surface and collision (ProStreet DebugVehicleSelection::DebugDisplay; PS3 Carbon has the function without its prints)
-inline bool(__cdecl* DynamicSurface_Query)(const float* Position, AttribInstance* Surface) = (bool(__cdecl*)(const float*, AttribInstance*))0x78C120; // UMath::Vector3, SimSurface (PS3 symbols)
-#define _LocalPlayer2_CollisionListener_vtable 0x94C300 // The same listener in a player class derived from LocalPlayer (PC: 0x9EC8B8)
-#define _OnlineLocalPlayer_CollisionListener_vtable 0x94C4A8 // OnlineLocalPlayer's (PC: 0x9ECA58)
+inline bool(__cdecl* DynamicSurface_Query)(const float* Position, AttribInstance* Surface) = (bool(__cdecl*)(const float*, AttribInstance*))ADDR(0x78C120); // UMath::Vector3, SimSurface (PS3 symbols)
+#define _LocalPlayer2_CollisionListener_vtable ADDR(0x94C300) // The same listener in a player class derived from LocalPlayer (PC: 0x9EC8B8)
+#define _OnlineLocalPlayer_CollisionListener_vtable ADDR(0x94C4A8) // OnlineLocalPlayer's (PC: 0x9ECA58)
 #define SIMSURFACE_COLLECTION_NAME 0xCC     // Text, Attrib::Gen::simsurface layout (PS3 symbols; STICK at 0xF8 is read at 0x67DE53 like PS3)
 
 // Sim::Collision::Info (PS3 symbols, 0x80 bytes)

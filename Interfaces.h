@@ -95,7 +95,7 @@ struct VehicleList
 
 static_assert(sizeof(VehicleList) == 0x88);
 
-#define _VehicleLists 0xA676E0 // VehicleList[VEHICLE_MAX]
+#define _VehicleLists ADDR(0xA676E0) // VehicleList[VEHICLE_MAX]
 inline VehicleList& GetVehicleList(eVehicleList List) { return ((VehicleList*)_VehicleLists)[List]; }
 
 struct IInput : UTLCOMIUnknown

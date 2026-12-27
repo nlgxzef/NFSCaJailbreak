@@ -5,9 +5,9 @@
 
 struct SelectCarCameraMover;
 
-#define FEPHOTOMODEMENUSCREEN_DTOR_CALL 0x56B943 // scalar deleting destructor: call 0x563B40
+#define FEPHOTOMODEMENUSCREEN_DTOR_CALL ADDR(0x56B943) // scalar deleting destructor: call 0x563B40
 
-#define _FePhotoModeMenuScreen_sInstance 0xA0B2B0 // FePhotoModeMenuScreen*
+#define _FePhotoModeMenuScreen_sInstance ADDR(0xA0B2B0) // FePhotoModeMenuScreen*
 
 // PS3 symbols, Arcade layout (PS3 has mActionQ before mpCameraMover)
 struct FePhotoModeMenuScreen

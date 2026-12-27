@@ -33,11 +33,11 @@ struct ICETakeData // Only the start
 
 #define ICE_SHAKE_TYPE 48 // ICETake::GetValueInt: 0 = noise, 1 - 5 = recorded shake takes, which GVR kept
 
-#define _WorldTimer 0xA22284 // Timer, 4000 a second (PC: 0xA99C3C)
+#define _WorldTimer ADDR(0xA22284) // Timer, 4000 a second (PC: 0xA99C3C)
 
-inline void(__cdecl* eRotateX)(CameraMatrix* Dest, const CameraMatrix* Src, unsigned short Angle) = (void(__cdecl*)(CameraMatrix*, const CameraMatrix*, unsigned short))0x6C4700; // PC: 0x70E2F0
-inline void(__cdecl* eRotateY)(CameraMatrix* Dest, const CameraMatrix* Src, unsigned short Angle) = (void(__cdecl*)(CameraMatrix*, const CameraMatrix*, unsigned short))0x6C47B0; // PC: 0x70E3A0
-inline void(__cdecl* eMulMatrix)(CameraMatrix* Dest, const CameraMatrix* A, const CameraMatrix* B) = (void(__cdecl*)(CameraMatrix*, const CameraMatrix*, const CameraMatrix*))0x6C4550;
+inline void(__cdecl* eRotateX)(CameraMatrix* Dest, const CameraMatrix* Src, unsigned short Angle) = (void(__cdecl*)(CameraMatrix*, const CameraMatrix*, unsigned short))ADDR(0x6C4700); // PC: 0x70E2F0
+inline void(__cdecl* eRotateY)(CameraMatrix* Dest, const CameraMatrix* Src, unsigned short Angle) = (void(__cdecl*)(CameraMatrix*, const CameraMatrix*, unsigned short))ADDR(0x6C47B0); // PC: 0x70E3A0
+inline void(__cdecl* eMulMatrix)(CameraMatrix* Dest, const CameraMatrix* A, const CameraMatrix* B) = (void(__cdecl*)(CameraMatrix*, const CameraMatrix*, const CameraMatrix*))ADDR(0x6C4550);
 
 inline injector::hook_back<void(__thiscall*)(CameraMover* Mover, CameraMatrix* Matrix, float Strength, bool UseWorldTimer)> hb_CameraMover_ChopperNoise;
 void __fastcall CameraMover_ChopperNoise_Hook(CameraMover* Mover, void*, CameraMatrix* Matrix, float Strength, bool UseWorldTimer);

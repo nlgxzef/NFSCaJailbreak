@@ -98,6 +98,7 @@ void __stdcall GameDevice_SetJoystickDefaultBindings(int JoystickIndex)
 	SetJoystickDebugBindings(JoystickIndex);
 }
 
+enum : DWORD { ASM_632125 = ADDR(0x632125) };
 // 0x63211C (GameDevice init, joystick loop): PC calls sub_689550 for each joystick here, GVR removed the call
 void __declspec(naked) GameDevice_InitJoystickCodeCave()
 {
@@ -107,7 +108,7 @@ void __declspec(naked) GameDevice_InitJoystickCodeCave()
 		call GameDevice_SetJoystickDefaultBindings
 		add ebx, 1
 		add ebp, 0x230
-		push 0x632125
+		push ASM_632125
 		retn
 	}
 }

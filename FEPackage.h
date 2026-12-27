@@ -39,9 +39,9 @@ struct FEPackage : FENode
 	int NumMouseObjects;
 };
 
-inline void(__thiscall* FEPackage_BuildMouseObjectStateList)(FEPackage* Package) = (void(__thiscall*)(FEPackage*))0x594930; // Frees the old one
+inline void(__thiscall* FEPackage_BuildMouseObjectStateList)(FEPackage* Package) = (void(__thiscall*)(FEPackage*))ADDR(0x594930); // Frees the old one
 
-inline FEObject*(__thiscall* FEPackage_FindObjectByHash)(FEPackage* Package, Hash NameHash) = (FEObject*(__thiscall*)(FEPackage*, Hash))0x5945A0;
+inline FEObject*(__thiscall* FEPackage_FindObjectByHash)(FEPackage* Package, Hash NameHash) = (FEObject*(__thiscall*)(FEPackage*, Hash))ADDR(0x5945A0);
 inline injector::hook_back<decltype(FEPackage_FindObjectByHash)> hb_FEPackage_FindObjectByHash;
 FEObject* __fastcall FEPackage_FindObjectByHash_Hook(FEPackage* Package, void*, Hash NameHash);
 

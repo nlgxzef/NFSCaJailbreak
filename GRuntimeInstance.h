@@ -17,7 +17,7 @@ struct GRuntimeInstance
 
 #define GRUNTIMEINSTANCE_FLAG_SPEEDTRAP 0x100
 
-inline bool(__thiscall* GRuntimeInstance_IsDerivedFromTemplate)(GRuntimeInstance* Instance, Hash TemplateKey) = (bool(__thiscall*)(GRuntimeInstance*, Hash))0x5D63C0;
+inline bool(__thiscall* GRuntimeInstance_IsDerivedFromTemplate)(GRuntimeInstance* Instance, Hash TemplateKey) = (bool(__thiscall*)(GRuntimeInstance*, Hash))ADDR(0x5D63C0);
 
 #define GRUNTIMEINSTANCE_FLAG_ACTIVITY_TRIGGER 0x400 // GObjectIterator<GTrigger>(0x400), triggers RefreshRandomEncounterIcons looks at
 

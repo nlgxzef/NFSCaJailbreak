@@ -19,7 +19,7 @@ struct IStateManager : UTLCOMIUnknown // Sim::IStateManager
 	bool ShouldPauseInput() { return VCall<bool>(this, 2); }
 };
 
-#define IStateManager_IHandle 0x61C840
+#define IStateManager_IHandle ADDR(0x61C840)
 
 // SimSystem, same layout on PC
 struct SimSystem
@@ -36,11 +36,11 @@ static_assert(offsetof(SimSystem, mState) == 36);
 static_assert(offsetof(SimSystem, mActivity) == 40);
 static_assert(offsetof(SimSystem, mInputPaused) == 44);
 
-#define _SimSystem_mSystem 0xB15508     // SimSystem* Sim::Internal::mSystem
+#define _SimSystem_mSystem ADDR(0xB15508)     // SimSystem* Sim::Internal::mSystem
 
-#define SIMSYSTEM_UPDATESTATE_CALL 0x70AF2E
-#define SIMSYSTEM_PAUSEINPUT_CALLS { 0x7056CC, 0x705745 }           // Sim::Suspend, Sim::SetStream
+#define SIMSYSTEM_UPDATESTATE_CALL ADDR(0x70AF2E)
+#define SIMSYSTEM_PAUSEINPUT_CALLS { ADDR(0x7056CC), ADDR(0x705745) }           // Sim::Suspend, Sim::SetStream
 
-inline void(__thiscall* SimSystem_PauseInput)(SimSystem* System, bool Paused) = (void(__thiscall*)(SimSystem*, bool))0x7055C0;
+inline void(__thiscall* SimSystem_PauseInput)(SimSystem* System, bool Paused) = (void(__thiscall*)(SimSystem*, bool))ADDR(0x7055C0);
 
 void SimSystem_InputPausing_Install();

@@ -40,7 +40,7 @@ struct OptionsSettings
 	// PC and Arcade have more after this (PS3 ends here)
 };
 
-inline void(__thiscall* OptionsSettings_Default)(OptionsSettings* Settings) = (void(__thiscall*)(OptionsSettings*))0x487880; // Video, gameplay, audio and player settings
+inline void(__thiscall* OptionsSettings_Default)(OptionsSettings* Settings) = (void(__thiscall*)(OptionsSettings*))ADDR(0x487880); // Video, gameplay, audio and player settings
 static_assert(offsetof(OptionsSettings, ThePlayerSettings) == 0x90);
 static_assert(sizeof(PlayerSettings) == 0x2C);
 static_assert(sizeof(VideoSettings) == 0x20);

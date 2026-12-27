@@ -106,7 +106,7 @@ static_assert(offsetof(ArrayScroller, currentDatum) == 0x18);
 #define FETRACK_COLOR (offsetof(FEObjData, Col) / 4)
 #define FEOBJECT_CAR_LINE 0x224CF4EC // Car line: GROUP_CAR header and GROUP_DYNAMIC_3 (FEOBJECT_CAR)
 #define FEOBJECT_CAR_LINE_BACKGROUND 0x9FDE7E5D // MAP_UNDERLAY_ARROW3: the car line's background stripe
-inline void(__cdecl* FEImage_SetTextureHash)(FEObject* Image, Hash TextureHash) = (void(__cdecl*)(FEObject*, Hash))0x5211E0;
+inline void(__cdecl* FEImage_SetTextureHash)(FEObject* Image, Hash TextureHash) = (void(__cdecl*)(FEObject*, Hash))ADDR(0x5211E0);
 #define LANGHASH_STAGE 0xEAE3819D // "Stage %d"
 #define LANGHASH_COMPLETED 0x02C87BD3 // "Completed"
 #define LANGHASH_TIME 0x34F3C8DD // "Time"
@@ -118,10 +118,10 @@ inline void(__cdecl* FEImage_SetTextureHash)(FEObject* Image, Hash TextureHash) 
 #define ARCADECAREER_STATE_CARSELECT 102 // FEChallengeStateManager state while its car select child runs (CarSelection), HandleChildFlowDone gets its exit point there
 #define ARCADECAREER_GAMEMODE_YEARS 100 // FEStateManager::HandleIsGameMode mode the FeMainMenu_Sub factory checks for the Year sub menu
 #define FEOBJECT_SUBMENU_TITLE 0xB71B576D // FeMainMenu_Sub.fng TITLE
-#define _FeMainMenuSubScreenName 0x8BAA84 // "FeMainMenu_Sub.fng"
-#define _ChallengeSeriesScreenName 0x9D3640 // const char* "FeChallengeSeries.fng"
-#define _FeMainMenuSub_Factory 0x9D07D4 // Screen factory of FeMainMenu_Sub.fng
-#define _FeMainMenuSub_Mode2_vtable 0x8C7E9C // FeMainMenu_Sub class (size 0x164); its subclasses only differ by the options their constructors add
+#define _FeMainMenuSubScreenName ADDR(0x8BAA84) // "FeMainMenu_Sub.fng"
+#define _ChallengeSeriesScreenName ADDR(0x9D3640) // const char* "FeChallengeSeries.fng"
+#define _FeMainMenuSub_Factory ADDR(0x9D07D4) // Screen factory of FeMainMenu_Sub.fng
+#define _FeMainMenuSub_Mode2_vtable ADDR(0x8C7E9C) // FeMainMenu_Sub class (size 0x164); its subclasses only differ by the options their constructors add
 #define FEMAINMENUSUB_SIZE 0x164
 #define FECHALLENGESTATE_STARTRACE 13 // HandleStateChange (0x5A5C70): RaceStarter::StartRace(mRaceHash, 17), after the transmission dialog (12)
 #define CARSELECT_EXIT_ACCEPTED 6 // FECarSelectStateManager exit point: car accepted (mode 1 sets DAL_FEVEHICLE_QUICK_RACE_CAR_HANDLE and asks for the transmission first)
@@ -129,55 +129,55 @@ inline void(__cdecl* FEImage_SetTextureHash)(FEObject* Image, Hash TextureHash) 
 
 // Locked year dialog
 #define LANGHASH_COMPLETE_TO_UNLOCK 0x37872F52 // "Complete %s %s to unlock this challenge."
-#define _FEIconOption_vtable 0x8BC020 // FEIconOption (12 slots)
+#define _FEIconOption_vtable ADDR(0x8BC020) // FEIconOption (12 slots)
 #define FEICONOPTION_VTABLE_SLOTS 12
 #define FEICONOPTION_REACT 2 // IconOption::React(pkg, msg, obj, param1, param2): selects the option on accept, only when it's enabled
 #define FEMESSAGE_ACCEPT 0x0C407210 // FE message IconOption::React selects on
 #define PAD_BUTTON_PRESSED 14 // FEStateManager::ePadButton React passes
-inline void(__cdecl* FEDialogScreen_ShowOk)(const char* Message) = (void(__cdecl*)(const char*))0x574350; // FeDialog.fng with an OK button
+inline void(__cdecl* FEDialogScreen_ShowOk)(const char* Message) = (void(__cdecl*)(const char*))ADDR(0x574350); // FeDialog.fng with an OK button
 
-inline void*(__thiscall* IconScrollerMenu_Construct)(void* Screen, void* ConstructData, const int* Width, const float* Spacing) = (void*(__thiscall*)(void*, void*, const int*, const float*))0x562C30;
-inline bool(__cdecl* FEngIsMouseActive)(const char* PackageName) = (bool(__cdecl*)(const char*))0x5213E0; // Argument of the screen's vtable +0xC after AddOptions
+inline void*(__thiscall* IconScrollerMenu_Construct)(void* Screen, void* ConstructData, const int* Width, const float* Spacing) = (void*(__thiscall*)(void*, void*, const int*, const float*))ADDR(0x562C30);
+inline bool(__cdecl* FEngIsMouseActive)(const char* PackageName) = (bool(__cdecl*)(const char*))ADDR(0x5213E0); // Argument of the screen's vtable +0xC after AddOptions
 
-inline void(__cdecl* FEngSetLanguageHash)(const char* PackageName, Hash Object, Hash LanguageHash) = (void(__cdecl*)(const char*, Hash, Hash))0x5497D0;
+inline void(__cdecl* FEngSetLanguageHash)(const char* PackageName, Hash Object, Hash LanguageHash) = (void(__cdecl*)(const char*, Hash, Hash))ADDR(0x5497D0);
 
-inline PresetCar*(__cdecl* FindFEPresetCar)(Hash PresetNameHash) = (PresetCar*(__cdecl*)(Hash))0x74E470;
+inline PresetCar*(__cdecl* FindFEPresetCar)(Hash PresetNameHash) = (PresetCar*(__cdecl*)(Hash))ADDR(0x74E470);
 
 // Game functions and data
-inline void(__cdecl* GvrLoadCarbonCareer)() = (void(__cdecl*)())0x5D54A0; // GvrTuning\CarbonCareer.txt -> GVR's career table
-inline Hash(__cdecl* GRaceEventIDToKey)(const char* EventID) = (Hash(__cdecl*)(const char*))0x44E4E0;
-inline void(__thiscall* GRaceCustom_SetNumLaps)(GRaceParameters* CustomRace, int NumLaps) = (void(__thiscall*)(GRaceParameters*, int))0x5E01F0;
-inline void(__thiscall* GRaceCustom_SetTrafficDensity)(GRaceParameters* CustomRace, int Density) = (void(__thiscall*)(GRaceParameters*, int))0x5E0240; // 0-100
-inline void(__thiscall* GRaceCustom_SetDifficulty)(GRaceParameters* CustomRace, int Difficulty) = (void(__thiscall*)(GRaceParameters*, int))0x5E0350; // GRace::Difficulty: 0 easy, 1 medium, 2 hard
-inline void(__thiscall* GRaceCustom_SetCatchUp)(GRaceParameters* CustomRace, bool CatchUp) = (void(__thiscall*)(GRaceParameters*, bool))0x5E03E0;
-inline void(__thiscall* GRaceCustom_SetNumOpponents)(GRaceParameters* CustomRace, int NumOpponents) = (void(__thiscall*)(GRaceParameters*, int))0x7F9B80;
-inline void*(__thiscall* FEIconOption_Construct)(void* Option, Hash Name, int ID, bool* Enabled, bool* Arg4) = (void*(__thiscall*)(void*, Hash, int, bool*, bool*))0x531000;
-inline void(__thiscall* IconScroller_AddOption)(void* Scroller, void* Option) = (void(__thiscall*)(void*, void*))0x55A400;
-inline int(__thiscall* MainStateManager_HandleOptionSelected)(void* StateManager, int Option, int Button) = (int(__thiscall*)(void*, int, int))0x5C7920;
-inline bool(__thiscall* DALChallenge_GetInt)(void* DAL, int ValueID, int* Value, int Arg1, int Arg2, int Arg3) = (bool(__thiscall*)(void*, int, int*, int, int, int))0x499B50;
-inline bool(__thiscall* DALChallenge_GetFloat)(void* DAL, int ValueID, float* Value, int Arg1, int Arg2, int Arg3) = (bool(__thiscall*)(void*, int, float*, int, int, int))0x48DF20;
-inline bool(__thiscall* DALChallenge_GetString)(void* DAL, int ValueID, char* Buffer, int BufferSize, int Arg1, int Arg2, int Arg3) = (bool(__thiscall*)(void*, int, char*, int, int, int, int))0x499D70;
-inline void*(__cdecl* GetPlayerRacer)(int Arg) = (void*(__cdecl*)(int))0x41F330; // Used by GVR's career goal check (sub_5E5B20)
+inline void(__cdecl* GvrLoadCarbonCareer)() = (void(__cdecl*)())ADDR(0x5D54A0); // GvrTuning\CarbonCareer.txt -> GVR's career table
+inline Hash(__cdecl* GRaceEventIDToKey)(const char* EventID) = (Hash(__cdecl*)(const char*))ADDR(0x44E4E0);
+inline void(__thiscall* GRaceCustom_SetNumLaps)(GRaceParameters* CustomRace, int NumLaps) = (void(__thiscall*)(GRaceParameters*, int))ADDR(0x5E01F0);
+inline void(__thiscall* GRaceCustom_SetTrafficDensity)(GRaceParameters* CustomRace, int Density) = (void(__thiscall*)(GRaceParameters*, int))ADDR(0x5E0240); // 0-100
+inline void(__thiscall* GRaceCustom_SetDifficulty)(GRaceParameters* CustomRace, int Difficulty) = (void(__thiscall*)(GRaceParameters*, int))ADDR(0x5E0350); // GRace::Difficulty: 0 easy, 1 medium, 2 hard
+inline void(__thiscall* GRaceCustom_SetCatchUp)(GRaceParameters* CustomRace, bool CatchUp) = (void(__thiscall*)(GRaceParameters*, bool))ADDR(0x5E03E0);
+inline void(__thiscall* GRaceCustom_SetNumOpponents)(GRaceParameters* CustomRace, int NumOpponents) = (void(__thiscall*)(GRaceParameters*, int))ADDR(0x7F9B80);
+inline void*(__thiscall* FEIconOption_Construct)(void* Option, Hash Name, int ID, bool* Enabled, bool* Arg4) = (void*(__thiscall*)(void*, Hash, int, bool*, bool*))ADDR(0x531000);
+inline void(__thiscall* IconScroller_AddOption)(void* Scroller, void* Option) = (void(__thiscall*)(void*, void*))ADDR(0x55A400);
+inline int(__thiscall* MainStateManager_HandleOptionSelected)(void* StateManager, int Option, int Button) = (int(__thiscall*)(void*, int, int))ADDR(0x5C7920);
+inline bool(__thiscall* DALChallenge_GetInt)(void* DAL, int ValueID, int* Value, int Arg1, int Arg2, int Arg3) = (bool(__thiscall*)(void*, int, int*, int, int, int))ADDR(0x499B50);
+inline bool(__thiscall* DALChallenge_GetFloat)(void* DAL, int ValueID, float* Value, int Arg1, int Arg2, int Arg3) = (bool(__thiscall*)(void*, int, float*, int, int, int))ADDR(0x48DF20);
+inline bool(__thiscall* DALChallenge_GetString)(void* DAL, int ValueID, char* Buffer, int BufferSize, int Arg1, int Arg2, int Arg3) = (bool(__thiscall*)(void*, int, char*, int, int, int, int))ADDR(0x499D70);
+inline void*(__cdecl* GetPlayerRacer)(int Arg) = (void*(__cdecl*)(int))ADDR(0x41F330); // Used by GVR's career goal check (sub_5E5B20)
 
-#define _GvrCareerMode 0xA0C11C // bool: GVR career race (-career)
-#define _GvrCareerArea 0xA0C10C // int
-#define _GvrCareerYear 0xA0C124 // int, 1 or 2
-#define _GvrCareerStage 0xA0C318 // int, 0-4
-#define _GvrCareerRace 0xA0C32C // int, 0-4
-#define _GvrRaceName 0x9D6518 // const char*, -race / -career event ID
-#define _GvrCachedRaceName 0xA1E9C8 // const char*, GVR's race name (sub_5CF9B0) keeps the last one it built: after an Arcade Career race, free roam still got that race's name (GVR preloaded its sections on every load, the road under a later career race was missing)
-#define GVRSECTIONLIST_UPDATE_CALL 0x736EC3 // RegionLoader unload: GvrUpdateCalculatedSectionList writes the sections driven since the last preload into PreloadSections.bin
+#define _GvrCareerMode ADDR(0xA0C11C) // bool: GVR career race (-career)
+#define _GvrCareerArea ADDR(0xA0C10C) // int
+#define _GvrCareerYear ADDR(0xA0C124) // int, 1 or 2
+#define _GvrCareerStage ADDR(0xA0C318) // int, 0-4
+#define _GvrCareerRace ADDR(0xA0C32C) // int, 0-4
+#define _GvrRaceName ADDR(0x9D6518) // const char*, -race / -career event ID
+#define _GvrCachedRaceName ADDR(0xA1E9C8) // const char*, GVR's race name (sub_5CF9B0) keeps the last one it built: after an Arcade Career race, free roam still got that race's name (GVR preloaded its sections on every load, the road under a later career race was missing)
+#define GVRSECTIONLIST_UPDATE_CALL ADDR(0x736EC3) // RegionLoader unload: GvrUpdateCalculatedSectionList writes the sections driven since the last preload into PreloadSections.bin
 #define GVRSECTIONLIST_RACEHASH 0x978 // bStringHash of the race name the list was preloaded for (GvrPreloadCalculatedSectionList 0x732390)
-inline void(__thiscall* GvrSectionList_Update)(void* SectionList) = (void(__thiscall*)(void*))0x736AB0;
-inline const char*(__cdecl* GVR_GetRaceName)() = (const char*(__cdecl*)())0x5CF9B0;
+inline void(__thiscall* GvrSectionList_Update)(void* SectionList) = (void(__thiscall*)(void*))ADDR(0x736AB0);
+inline const char*(__cdecl* GVR_GetRaceName)() = (const char*(__cdecl*)())ADDR(0x5CF9B0);
 void __fastcall GvrSectionList_Update_Hook(void* SectionList);
-#define _GvrCareerArg 0xB483B7 // bool: -career on the command line. GVR's race name (checkpoint group, triggers, lap handling) reads its career table only when it's set.
-#define _GvrRaceTime_Limit 0xA0C310 // int, seconds
+#define _GvrCareerArg ADDR(0xB483B7) // bool: -career on the command line. GVR's race name (checkpoint group, triggers, lap handling) reads its career table only when it's set.
+#define _GvrRaceTime_Limit ADDR(0xA0C310) // int, seconds
 #define MEMCARD_PROFILE_PREFIX 0x193548EC // Language string the profile folder and file names start with ("A"), MemcardManager::GetSaveTypePrefix (0x52C7A0)
-#define _GvrBannerModel 0xA1E734 // GVR checkpoint banner model (sub_5DD160 keeps the first banner's, never cleared): GVR ran one race per boot, a later Arcade Career race read the freed model of an earlier track and crashed (0x5DD403)
-#define _GvrBannerAnim 0xA1E738 // int, banner animation the model plays (sub_5D0140: 1 start, 2 checkpoint, 3 finish), set with the model
+#define _GvrBannerModel ADDR(0xA1E734) // GVR checkpoint banner model (sub_5DD160 keeps the first banner's, never cleared): GVR ran one race per boot, a later Arcade Career race read the freed model of an earlier track and crashed (0x5DD403)
+#define _GvrBannerAnim ADDR(0xA1E738) // int, banner animation the model plays (sub_5D0140: 1 start, 2 checkpoint, 3 finish), set with the model
 #define GVR_NO_CHECKPOINTS_TIME 666 // GvrCheckpoints_SetupTrack's race time when it finds no checkpoint group (checkpoints off)
-#define _FeChallengeSeries 0xA0BA3C // FeChallengeSeries::sInstance
+#define _FeChallengeSeries ADDR(0xA0BA3C) // FeChallengeSeries::sInstance
 #define FEMESSAGE_PAD_LTRIGGER 0x5073EF13
 #define FEMESSAGE_PAD_RTRIGGER 0xD9FEEC59
 #define FEOBJECT_TITLE 0x03C458C1 // FeChallengeSeries.fng
@@ -247,7 +247,7 @@ void __fastcall ChallengeStateManager_HandleChildFlowDone_Hook(FEChallengeStateM
 inline injector::hook_back<decltype(IconScroller_AddOption)> hb_MainMenu_AddOption;
 void __fastcall MainMenu_AddOption_Hook(void* Scroller, void*, void* Option);
 inline injector::hook_back<decltype(MainStateManager_HandleOptionSelected)> hb_MainStateManager_HandleOptionSelected;
-#define MAINSTATEMANAGER_START_CHALLENGERETURN_ADDOPTION 0x5C77C1 // FEMainStateManager::Start, back from a Challenge Series race: highlight Challenge Series (2)
+#define MAINSTATEMANAGER_START_CHALLENGERETURN_ADDOPTION ADDR(0x5C77C1) // FEMainStateManager::Start, back from a Challenge Series race: highlight Challenge Series (2)
 void __fastcall MainStateManager_AddChallengeReturnOption_Hook(FEStateManager* StateManager, void*, FEStateOption* StateOption);
 int __fastcall MainStateManager_HandleOptionSelected_Hook(void* StateManager, void*, int Option, int Button);
 inline injector::hook_back<decltype(RaceStarter_StartRace)> hb_ChallengeStateManager_StartRace;

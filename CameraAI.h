@@ -45,12 +45,12 @@ struct CameraAIDirector // CameraAI::Director (PS3 symbols). The arcade's is 4 b
 static_assert(offsetof(CameraAIDirector, mAction) == 24);
 static_assert(offsetof(CameraAIDirector, mInputQ) == 28);
 
-#define _CameraDebugWatchCar 0x9FC121     // bool, CDActionDebugWatchCar::GetNext goes back to the previous camera without it
-#define _WatchCar_ToggleCar 0x9FC144      // int, car index in the vehicle list, the game takes it modulo the number of cars
-#define _WatchCar_ToggleCarList 0x9FC148  // int, eVehicleList
-#define _DebugCamera_TurboSpeed 0x9C1944  // float, 0.075 (PC 0xA4F74C: 3.06)
+#define _CameraDebugWatchCar ADDR(0x9FC121)     // bool, CDActionDebugWatchCar::GetNext goes back to the previous camera without it
+#define _WatchCar_ToggleCar ADDR(0x9FC144)      // int, car index in the vehicle list, the game takes it modulo the number of cars
+#define _WatchCar_ToggleCarList ADDR(0x9FC148)  // int, eVehicleList
+#define _DebugCamera_TurboSpeed ADDR(0x9C1944)  // float, 0.075 (PC 0xA4F74C: 3.06)
 #define DEBUGCAMERA_TURBOSPEED_PC 3.06f
-#define CAMERAAI_DIRECTOR_SELECTACTION_CALL 0x46CF45 // CameraAI::Director::Update
+#define CAMERAAI_DIRECTOR_SELECTACTION_CALL ADDR(0x46CF45) // CameraAI::Director::Update
 
 #define CAMERA_ACTION_DRIVE "CDActionDrive"
 #define CAMERA_ACTION_DEBUG "CDActionDebug"

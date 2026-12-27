@@ -17,9 +17,9 @@ struct PathFinderTrail
 	FEObject* Art; // mPathFinderElementArt
 };
 static_assert(sizeof(PathFinderTrail) == 20);
-inline void(__cdecl* GetVehicleVectors)(float* Position, float* Direction, ISimable* Simable) = (void(__cdecl*)(float*, float*, ISimable*))0x57C9A0; // (0x5D89B0) bVector2s
+inline void(__cdecl* GetVehicleVectors)(float* Position, float* Direction, ISimable* Simable) = (void(__cdecl*)(float*, float*, ISimable*))ADDR(0x57C9A0); // (0x5D89B0) bVector2s
 
-inline int(*GvrCheckpoints_GetNumBanners)() = (int(*)())0x5CF9A0;
+inline int(*GvrCheckpoints_GetNumBanners)() = (int(*)())ADDR(0x5CF9A0);
 
 #define PURSUITBREAKER_ICON_COLOR 0xFFFF795F
 

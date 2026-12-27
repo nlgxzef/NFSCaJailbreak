@@ -48,9 +48,9 @@ struct Camera // PS3 symbols, same layout on PC and Arcade
 
 static_assert(offsetof(Camera, NoiseIntensity) == 0x2E4);
 
-inline void(__thiscall* Camera_SetCameraMatrix)(void* Camera, const float* Matrix, float Time) = (void(__thiscall*)(void*, const float*, float))0x460550; // bMatrix4 (PC: 0x4822F0)
+inline void(__thiscall* Camera_SetCameraMatrix)(void* Camera, const float* Matrix, float Time) = (void(__thiscall*)(void*, const float*, float))ADDR(0x460550); // bMatrix4 (PC: 0x4822F0)
 
-#define _Camera_StopUpdating 0x9FC108       // bool Camera::StopUpdating (PC: 0xA888D8)
+#define _Camera_StopUpdating ADDR(0x9FC108)       // bool Camera::StopUpdating (PC: 0xA888D8)
 
 #define CAMERA_POSITION_X 0x40              // float, world position
 #define CAMERA_NEAR_Z 0xD4                  // float
@@ -62,7 +62,7 @@ inline void(__thiscall* Camera_SetCameraMatrix)(void* Camera, const float* Matri
 void Camera_ApplyNoise(Camera* Cam, CameraMatrix* Matrix, float Time, float Intensity);
 
 // [Race] HoodCamera: IsPlayerCameraSelectable (0x49A130) "cmp ebp, 1 (POV hood); jnz selectable; xor bl, bl": GVR makes the hood camera unselectable
-#define HOODCAMERA_SELECTABLE_CHECK 0x49A308 // 5 bytes
-#define HOODCAMERA_SELECTABLE 0x49A30F
-#define HOODCAMERA_UNSELECTABLE 0x49A30D
+#define HOODCAMERA_SELECTABLE_CHECK ADDR(0x49A308) // 5 bytes
+enum : DWORD { HOODCAMERA_SELECTABLE = ADDR(0x49A30F) };
+enum : DWORD { HOODCAMERA_UNSELECTABLE = ADDR(0x49A30D) };
 void HoodCamera_SelectableCodeCave();

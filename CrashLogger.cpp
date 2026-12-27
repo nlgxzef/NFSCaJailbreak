@@ -7,20 +7,21 @@
 static FEObject* LastCachedFEObject;
 static bool InCrashLogger;
 
+enum : DWORD { ASM_52F520 = ADDR(0x52F520) };
 // 0x558BFE (cFEngRender::RenderObject, call cFEngRender::RenderPolyBatch): EDI is the FE object
 __declspec(naked) void cFEngRender_RenderObject_RenderPolyBatch_Stub()
 {
 	__asm
 	{
 		mov LastCachedFEObject, edi
-		mov eax, 0x52F520 // cFEngRender::RenderPolyBatch
+		mov eax, ASM_52F520 // cFEngRender::RenderPolyBatch
 		jmp eax
 	}
 }
 
 static void CrashLogger_WriteFE(FILE* f)
 {
-	FEPackage* Package = *(FEPackage**)0xA0B2CC; // Set by cFEngGameInterface::BeginPackageRendering
+	FEPackage* Package = *(FEPackage**)ADDR(0xA0B2CC); // Set by cFEngGameInterface::BeginPackageRendering
 	if (Package && !IsBadReadPtr(Package, sizeof(FEPackage)))
 		fprintf(f, "\nFE package drawn: %08X %s", Package->nameHash, Package->name && !IsBadStringPtrA(Package->name, 64) ? Package->name : "?");
 	FEObject* Object = LastCachedFEObject;

@@ -100,8 +100,8 @@ __declspec(naked) void GvrCheckpointAward_Stub()
 // the flasher group (GENERICMESSAGEPRIMARY1) moves down off the SPEED BONUS meter (their icon overlaps it, drift's text-only messages don't),
 // and drift's score and drift messages (no icon) wait: DriftScoring re-requests its looping score text every frame and FinalizeLastDrift's messages
 // took NEXT CHECKPOINT's queued slot, so it never showed.
-const Hash TimeBonusIcon = bStringHash("FLASHER_BONUS_TIME_ICON");
-const Hash CheckpointIcon = bStringHash("FLASHER_CHECKPOINT_ICON");
+const Hash TimeBonusIcon = bStringHashConst("FLASHER_BONUS_TIME_ICON");
+const Hash CheckpointIcon = bStringHashConst("FLASHER_CHECKPOINT_ICON");
 
 bool IsTimeExtensionFlasher(const GenericMessageData& Message) { return Message.Icon == TimeBonusIcon || Message.Icon == CheckpointIcon; }
 

@@ -9,4 +9,4 @@ struct IPerpetrator : UTLCOMIUnknown
 	void SetRacerInfo(GRacerInfo* RacerInfo) { VCall<void, GRacerInfo*>(this, 20, RacerInfo); }
 };
 
-#define IPerpetrator_IHandle 0x403190      // PC: IPerpetrator::IHandle
+#define IPerpetrator_IHandle ADDR(0x403190)      // PC: IPerpetrator::IHandle

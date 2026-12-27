@@ -208,7 +208,7 @@ static_assert(offsetof(FEObject, Scripts) == 0x44);
 static_assert(sizeof(FEGroup) == 0x6C);
 static_assert(sizeof(FEObjectMouseState) == 0x10);
 
-inline void(__thiscall* FEObject_SetName)(FEObject* Object, const char* Name) = (void(__thiscall*)(FEObject*, const char*))0x5905F0; // With its hash
+inline void(__thiscall* FEObject_SetName)(FEObject* Object, const char* Name) = (void(__thiscall*)(FEObject*, const char*))ADDR(0x5905F0); // With its hash
 
 // --- Widescreen HUD ---
 
@@ -224,17 +224,17 @@ void MoveFEObjectY(FEObject* Object, float Amount); // With its scripts' positio
 void SetFEStringBufferLength(FEString* String, int Length);
 FEString* FindFEStringByLabel(FEMinList& List, Hash Label);
 
-inline void(__thiscall* FEObject_SetPosition)(FEObject* Object, const FEVector3* Position, bool Relative) = (void(__thiscall*)(FEObject*, const FEVector3*, bool))0x594240;
+inline void(__thiscall* FEObject_SetPosition)(FEObject* Object, const FEVector3* Position, bool Relative) = (void(__thiscall*)(FEObject*, const FEVector3*, bool))ADDR(0x594240);
 
-inline void(__cdecl* FEObject_SetVisible)(FEObject* Object, bool Visible) = (void(__cdecl*)(FEObject*, bool))0x520AB0;
+inline void(__cdecl* FEObject_SetVisible)(FEObject* Object, bool Visible) = (void(__cdecl*)(FEObject*, bool))ADDR(0x520AB0);
 
-inline void(__cdecl* FEObject_SetSize)(FEObject* Object, float X, float Y) = (void(__cdecl*)(FEObject*, float, float))0x520F90; // FE::Object::SetSize (PC 0x570A90)
+inline void(__cdecl* FEObject_SetSize)(FEObject* Object, float X, float Y) = (void(__cdecl*)(FEObject*, float, float))ADDR(0x520F90); // FE::Object::SetSize (PC 0x570A90)
 
-inline void(__cdecl* FEObject_SetColorValue)(FEObject* Object, unsigned int Color) = (void(__cdecl*)(FEObject*, unsigned int))0x521090; // (0x570C90)
-inline void(__cdecl* FEObject_SetRotationZ)(FEObject* Object, float Angle) = (void(__cdecl*)(FEObject*, float))0x520B70; // (0x5705A0)
+inline void(__cdecl* FEObject_SetColorValue)(FEObject* Object, unsigned int Color) = (void(__cdecl*)(FEObject*, unsigned int))ADDR(0x521090); // (0x570C90)
+inline void(__cdecl* FEObject_SetRotationZ)(FEObject* Object, float Angle) = (void(__cdecl*)(FEObject*, float))ADDR(0x520B70); // (0x5705A0)
 
-inline void(__cdecl* FEObject_SetScript)(FEObject* Object, Hash Script, bool Start) = (void(__cdecl*)(FEObject*, Hash, bool))0x520AE0;
-inline bool(__cdecl* FEObject_IsScriptSet)(FEObject* Object, Hash Script) = (bool(__cdecl*)(FEObject*, Hash))0x520B20;
-inline void(__cdecl* FEObject_SetVisibility)(FEObject* Object, bool Visible) = (void(__cdecl*)(FEObject*, bool))0x520AB0;
+inline void(__cdecl* FEObject_SetScript)(FEObject* Object, Hash Script, bool Start) = (void(__cdecl*)(FEObject*, Hash, bool))ADDR(0x520AE0);
+inline bool(__cdecl* FEObject_IsScriptSet)(FEObject* Object, Hash Script) = (bool(__cdecl*)(FEObject*, Hash))ADDR(0x520B20);
+inline void(__cdecl* FEObject_SetVisibility)(FEObject* Object, bool Visible) = (void(__cdecl*)(FEObject*, bool))ADDR(0x520AB0);
 
-inline void(__thiscall* FEObject_SetColor)(FEObject* Object, const FEColor* Color, bool Relative) = (void(__thiscall*)(FEObject*, const FEColor*, bool))0x594450; // (0x5F35A0)
+inline void(__thiscall* FEObject_SetColor)(FEObject* Object, const FEColor* Color, bool Relative) = (void(__thiscall*)(FEObject*, const FEColor*, bool))ADDR(0x594450); // (0x5F35A0)

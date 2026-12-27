@@ -55,7 +55,7 @@ static_assert(offsetof(Pkt_Car_Service, mDraftValue) == 0xAC);
 static_assert(offsetof(Pkt_Car_Service, mIcon) == 0xE4);
 static_assert(sizeof(Pkt_Car_Service) == 0xF0);
 
-inline void(__thiscall* DrawCar_OnService)(DrawCar* Car, Pkt_Car_Service* Packet) = (void(__thiscall*)(DrawCar*, Pkt_Car_Service*))0x6B9DF0;
+inline void(__thiscall* DrawCar_OnService)(DrawCar* Car, Pkt_Car_Service* Packet) = (void(__thiscall*)(DrawCar*, Pkt_Car_Service*))ADDR(0x6B9DF0);
 
 inline GManager* GetGManager() { return *(GManager**)_GManager; }
 

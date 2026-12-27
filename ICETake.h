@@ -8,4 +8,4 @@ struct ICETake // Only the start
 	float fParameter;
 };
 
-inline int(__thiscall* ICETake_GetValueInt)(const ICETake* Take, int Index) = (int(__thiscall*)(const ICETake*, int))0x45EB60;
+inline int(__thiscall* ICETake_GetValueInt)(const ICETake* Take, int Index) = (int(__thiscall*)(const ICETake*, int))ADDR(0x45EB60);

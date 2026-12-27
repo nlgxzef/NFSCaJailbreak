@@ -10,7 +10,7 @@ DWORD* EAXS_StreamManager_CreateStream(DWORD* StreamManager, int Voices, int Buf
 	if (!Stream) return nullptr;
 	Stream[6] = (DWORD)-1;
 	Stream[1] = 0;
-	Stream[0] = 0x8B518C; // vtable
+	Stream[0] = ADDR(0x8B518C); // vtable
 	EAXS_Stream_Init(Stream, StreamManager);
 	EAXS_Stream_Create(Stream, Voices, 32, BufferSize, Index);
 	return Stream;

@@ -50,7 +50,7 @@ DWORD DebugLog_RaceStartTime = 0;
 // TEMPORARY: track streamer loading state (loading count, loaded, needed)
 void DebugLog_TrackStreamer(const char* When)
 {
-	DWORD* TrackStreamer = (DWORD*)0xB38B90;
+	DWORD* TrackStreamer = (DWORD*)ADDR(0xB38B90);
 	DebugLog("TrackStreamer %s: loading=%d loaded=%d needed=%d", When, TrackStreamer[88], TrackStreamer[9] + TrackStreamer[10], TrackStreamer[167]);
 }
 
@@ -246,7 +246,7 @@ void DebugLog_AudioState(const char* When)
 	std::string StateMgrs;
 	for (int i = 0; i < 13; i++) StateMgrs += ((void**)_EAXSound_StateMgrs)[i] ? '1' : '0';
 	DebugLog("Audio state %s: sound flags %X, EAXSound %p, sound mode %d (last %d), state managers %s, mix map %p, mix master %p", When, *(int*)_SoundFlags, Sound,
-		Sound ? *(int*)(Sound + 104) : -1, Sound ? *(int*)(Sound + 108) : -1, StateMgrs.c_str(), *(void**)0x9FF3A4, *(void**)0xA01BB0);
+		Sound ? *(int*)(Sound + 104) : -1, Sound ? *(int*)(Sound + 108) : -1, StateMgrs.c_str(), *(void**)ADDR(0x9FF3A4), *(void**)ADDR(0xA01BB0));
 
 	int NumInterfaces = 0;
 	for (BYTE* Node = *(BYTE**)_CsisInterfaces; Node && NumInterfaces < 32; Node = *(BYTE**)Node, NumInterfaces++)
@@ -368,7 +368,7 @@ void DebugLog_Packages()
 	static std::string Last;
 	static DWORD LastTime = 0;
 	if (GetTickCount() - LastTime < 2000) return;
-	BYTE* FEng = *(BYTE**)0xA0B218;
+	BYTE* FEng = *(BYTE**)ADDR(0xA0B218);
 	if (!FEng || !*(BYTE**)FEng) return;
 	FEPackage* Package = *(FEPackage**)(*(BYTE**)FEng + 216 + 8);
 	std::string Text;
@@ -412,7 +412,7 @@ void DebugLog_Hud(FEngHud* Hud, unsigned int Features)
 	static int Last[7] = { -2, -2, -2, -2, -2, -2, -2 };
 	int Dal5054 = -1;
 	DALManager_GetInt((void*)_gTheDALManager, DAL_OPTIONS_WIDESCREEN, &Dal5054, -1, -1, -1);
-	int Now[7] = { *(int*)0x9D31C0, *(int*)0x9D31CC, Hud->mPlayerHudType, Dal5054, Hud->mCurrentWidescreenSetting, *(int*)_INIS_mInstance != 0, (int)Features };
+	int Now[7] = { *(int*)ADDR(0x9D31C0), *(int*)ADDR(0x9D31CC), Hud->mPlayerHudType, Dal5054, Hud->mCurrentWidescreenSetting, *(int*)_INIS_mInstance != 0, (int)Features };
 	if (memcmp(Now, Last, sizeof(Now)))
 	{
 		DebugLog("HUD flow=%d view=%d hudview=%d dal5054=%d hudflag=%d nis=%d features=%08X", Now[0], Now[1], Now[2], Now[3], Now[4], Now[5], Now[6]);

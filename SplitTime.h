@@ -10,10 +10,10 @@ struct SplitTime : HudElement
 	int mLastSplit; // Index of the last split shown, -1 = none
 };
 
-#define SPLITTIME_VTABLE_UPDATE (0x8C3E08 + 4)
+#define SPLITTIME_VTABLE_UPDATE (ADDR(0x8C3E08) + 4)
 
 void __fastcall SplitTime_Update(SplitTime* Element, void*, IPlayer* Player);
 
 // FEngHud::SetHudFeatures (0x580F40, PC 0x5DC960) toggles each element whose feature changed; GVR's skips SplitTime (0x10, per player in 0xA0B65C),
 // so the element never got the feature and FEngHud::Update (0x58D8E0) never updated it. Calls: HideAll 0x58D8D4, Update 0x58D902, ctor 0x58EBC4, 0x58EBCD.
-#define SPLITTIME_ELEMENTS 0xA0B65C // SplitTime*[2]
+#define SPLITTIME_ELEMENTS ADDR(0xA0B65C) // SplitTime*[2]

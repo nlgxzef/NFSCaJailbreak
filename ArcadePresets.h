@@ -20,14 +20,14 @@
 #define ARCADEPRESETS_MAX (0xFF - ARCADEPRESETS_CUSTOMIZATION_FIRST)
 #define VEHICLECUSTOMIZATIONS_SIZE 0x42C // The ride's customization (FECUSTOMIZATIONRECORD_SIZE)
 
-#define GETCUSTOMIZATIONRECORD_CALLS { 0x4800E2, 0x48C852, 0x4AC597 } // 0x480060: the profile's record by handle
-inline FECustomizationRecord*(__stdcall* GetCustomizationRecord)(unsigned int Handle) = (FECustomizationRecord*(__stdcall*)(unsigned int))0x480060;
+#define GETCUSTOMIZATIONRECORD_CALLS { ADDR(0x4800E2), ADDR(0x48C852), ADDR(0x4AC597) } // 0x480060: the profile's record by handle
+inline FECustomizationRecord*(__stdcall* GetCustomizationRecord)(unsigned int Handle) = (FECustomizationRecord*(__stdcall*)(unsigned int))ADDR(0x480060);
 
 // Preset upgrade levels (FEPlayerCarDB::CreateNewPresetCar 0x4A7C93): a collection per preset name in class 0x27E73952
-inline Hash(__cdecl* PresetPhysics_GetKey)(const char* PresetName) = (Hash(__cdecl*)(const char*))0x44E5E0;
-inline void(__thiscall* PresetPhysics_Construct)(void* Instance, Hash Key, int Arg) = (void(__thiscall*)(void*, Hash, int))0x4844C0;
-inline void(__thiscall* PresetPhysics_Destruct)(void* Instance) = (void(__thiscall*)(void*))0x475600;
-inline void(__thiscall* VehicleCustomizations_ReadPhysics)(void* Customizations, void* PVehicle) = (void(__thiscall*)(void*, void*))0x741890;
+inline Hash(__cdecl* PresetPhysics_GetKey)(const char* PresetName) = (Hash(__cdecl*)(const char*))ADDR(0x44E5E0);
+inline void(__thiscall* PresetPhysics_Construct)(void* Instance, Hash Key, int Arg) = (void(__thiscall*)(void*, Hash, int))ADDR(0x4844C0);
+inline void(__thiscall* PresetPhysics_Destruct)(void* Instance) = (void(__thiscall*)(void*))ADDR(0x475600);
+inline void(__thiscall* VehicleCustomizations_ReadPhysics)(void* Customizations, void* PVehicle) = (void(__thiscall*)(void*, void*))ADDR(0x741890);
 
 #define CARSELECT_FILTER_DEBUG 0x20 // Debug category: FeCarSelect::RefreshFilterInfo has its title and icon, GVR's category steps skip it
 #define STRING_COMMON_LOCATION_CARLOT 0x95CF3244 // "Car Lot" (GLOBAL): the Mazda car lot category's title (RefreshFilterInfo has none for CARSELECT_FILTER_CARLOT)

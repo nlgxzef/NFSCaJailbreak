@@ -14,11 +14,11 @@ struct eGamma
 
 static_assert(sizeof(eGamma) == 0x602);
 
-#define _eGamma 0xB0B44C // eGamma* (PC: 0xB42F2C)
+#define _eGamma ADDR(0xB0B44C) // eGamma* (PC: 0xB42F2C)
 #define BRIGHTNESS_SCALE 0.01f // g_Brightness (0-100) to SetBrightness (0-1), PC: flt_9C2938
 
-inline void(__thiscall* eGamma_SetBrightness)(eGamma* Gamma, float Brightness) = (void(__thiscall*)(eGamma*, float))0x6EF400; // PC: sub_748650
-inline void(__thiscall* eGamma_Apply)(eGamma* Gamma) = (void(__thiscall*)(eGamma*))0x6E57F0; // Rebuilds the ramp and sets it on the device if dirty (PC: sub_73BC80)
+inline void(__thiscall* eGamma_SetBrightness)(eGamma* Gamma, float Brightness) = (void(__thiscall*)(eGamma*, float))ADDR(0x6EF400); // PC: sub_748650
+inline void(__thiscall* eGamma_Apply)(eGamma* Gamma) = (void(__thiscall*)(eGamma*))ADDR(0x6E57F0); // Rebuilds the ramp and sets it on the device if dirty (PC: sub_73BC80)
 
 inline injector::hook_back<int(__thiscall*)(void* Cursor)> hb_eRenderFrame_MouseUpdate;
 int __fastcall eRenderFrame_MouseUpdate_Hook(void* Cursor);

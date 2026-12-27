@@ -302,7 +302,7 @@ void* __cdecl GetTextureInfo_Hook(unsigned int TextureHash, int ReturnDefault, i
 
 void GetTextureInfo_Install()
 {
-	if (!hb_GetTextureInfo.fun) HookReferences(hb_GetTextureInfo, 0x514FA0, GetTextureInfo_Hook, GetTextureInfo_Calls);
+	if (!hb_GetTextureInfo.fun) HookReferences(hb_GetTextureInfo, ADDR(0x514FA0), GetTextureInfo_Hook, GetTextureInfo_Calls);
 }
 
 void ExtraResources_Install()
@@ -470,7 +470,7 @@ void JailbreakLanguageFile_Install()
 	injector::WriteMemory<void*>(CHUNKLOADER_LANGUAGE, LoaderLanguage_Hook, true);
 	hb_UnloaderLanguage = injector::ReadMemory<int(__cdecl*)(BYTE*)>(CHUNKUNLOADER_LANGUAGE, true);
 	injector::WriteMemory<void*>(CHUNKUNLOADER_LANGUAGE, UnloaderLanguage_Hook, true);
-	HookReferences(hb_LoadLanguageResources, 0x526290, LoadLanguageResources_Hook, LoadLanguageResources_Calls);
+	HookReferences(hb_LoadLanguageResources, ADDR(0x526290), LoadLanguageResources_Hook, LoadLanguageResources_Calls);
 }
 
 void StringTable_Install()
@@ -490,9 +490,9 @@ static const char* const TimeTemplates[][2] =
 };
 static const DWORD TimeTemplateMovs[][2] = // mov esi, offset Template: imm32 at +1
 {
-	{ 0x64663C, 0x646643 },
-	{ 0x646653, 0x64665A },
-	{ 0x64666A, 0x646671 },
+	{ ADDR(0x64663C), ADDR(0x646643) },
+	{ ADDR(0x646653), ADDR(0x64665A) },
+	{ ADDR(0x64666A), ADDR(0x646671) },
 };
 
 static const float LanguageSelectTimeout = FLT_MAX; // Waits for a choice

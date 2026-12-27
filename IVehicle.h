@@ -34,4 +34,4 @@ struct IVehicle : UTLCOMIUnknown
 	DraftState* GetDraftState() { return VCall<DraftState*>(this, 61); }
 };
 
-#define IVehicle_IHandle 0x402160
+#define IVehicle_IHandle ADDR(0x402160)

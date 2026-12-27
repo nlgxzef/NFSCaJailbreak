@@ -13,8 +13,8 @@
 //   UseConsoleBootSequence: 5, 6 (720 pixels high or more), 9, 0, 10, 3, 1 (PC's profile list stays, the PC profiles and aliases need it)
 // PS3 draws it before GLOBALB loads. The arcade can't: eRenderFrame's front end path reads attributes (Attrib::FindCollection from sub_6C5910),
 // which only exist once LoadGlobalChunks ran, so it's drawn once right after it.
-#define BOOTLOADINGSCREEN_CALL 0x652AD8 // InitializeEverything: call LoadGlobalChunks (GLOBALB and the extra GLOBAL files), right after the event system setup
-#define BOOTFLOW_ADDPLATFORMSTATES_VTABLE 0x8E81FC // PCBootFlowStateManager vtable: AddPlatformStates (0x6C9D40), FEBootFlowStateManager vtable +324
+#define BOOTLOADINGSCREEN_CALL ADDR(0x652AD8) // InitializeEverything: call LoadGlobalChunks (GLOBALB and the extra GLOBAL files), right after the event system setup
+#define BOOTFLOW_ADDPLATFORMSTATES_VTABLE ADDR(0x8E81FC) // PCBootFlowStateManager vtable: AddPlatformStates (0x6C9D40), FEBootFlowStateManager vtable +324
 #define BOOTFLOW_VTABLE_ADDSTATE 71 // +284: AddState(int State)
 #define LOADING_BOOT_PACKAGE "loading_boot.fng"
 #define LOADING_BOOT_LOGO 0x1F53AAFD // bStringHash("NFS07_LOGO"): the logo object
@@ -34,8 +34,8 @@ enum FEBootFlowStates
 	BOOTFLOW_SPLASH = 10
 };
 
-inline void(__cdecl* LoadGlobalChunks)() = (void(__cdecl*)())0x6520F0; // PC: 0x6B6E00
-inline void(__cdecl* eRenderFrame)() = (void(__cdecl*)())0x6DD820; // PS3: eDisplayFrame
-inline int(__cdecl* GetCurrentLanguage)() = (int(__cdecl*)())0x5264D0;
+inline void(__cdecl* LoadGlobalChunks)() = (void(__cdecl*)())ADDR(0x6520F0); // PC: 0x6B6E00
+inline void(__cdecl* eRenderFrame)() = (void(__cdecl*)())ADDR(0x6DD820); // PS3: eDisplayFrame
+inline int(__cdecl* GetCurrentLanguage)() = (int(__cdecl*)())ADDR(0x5264D0);
 
 void __cdecl BootLoadingScreen_Hook();

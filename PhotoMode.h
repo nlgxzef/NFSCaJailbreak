@@ -2,7 +2,7 @@
 
 #include "InGameFunctions.h"
 
-#define _PhotoModeMouseDragging 0xAE7B70 // bool
+#define _PhotoModeMouseDragging ADDR(0xAE7B70) // bool
 
 // GameActionID (PS3 names unknown), as FeGarageMain and PS3's photo mode use them. 41-44 are the same directions on the second stick or the keys
 #define ACTION_FE_CAMERA_ALT_FIRST 41

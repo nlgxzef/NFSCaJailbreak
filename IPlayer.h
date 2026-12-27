@@ -14,9 +14,9 @@ struct IPlayer : UTLCOMIUnknown
 	float GetGameBreakerCharge() { return VCall<float>(this, 21); } // Speedbreaker charge, 0 to 1 (PS3 LocalPlayer vtable, PC DALVehicle::GetSpeedBreaker)
 };
 
-#define _IPlayer_ListStart 0xA684E4        // IPlayer** ListableSet<IPlayer>::_ListStart
-#define _IPlayer_Count 0xA684EC            // int ListableSet<IPlayer>::_CurrElements
+#define _IPlayer_ListStart ADDR(0xA684E4)        // IPlayer** ListableSet<IPlayer>::_ListStart
+#define _IPlayer_Count ADDR(0xA684EC)            // int ListableSet<IPlayer>::_CurrElements
 
-#define IPlayer_IHandle 0x402B00           // PC: sub_405490
+#define IPlayer_IHandle ADDR(0x402B00)           // PC: sub_405490
 
 #define IPLAYER_VTABLE_GETSETTINGSINDEX 7 // DAL player index

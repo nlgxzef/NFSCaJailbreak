@@ -41,8 +41,8 @@ static_assert(offsetof(GTrigger, mEnabled) == 0xB0);
 #define TEMPLATE_AREAUNLOCKTRIGGER 0x98217DBF
 #define TEMPLATE_CREW_DEFECTOR_TRIGGER 0x0ADCBD4B
 
-#define _WCollisionAssets 0xB40CA0 // WCollisionAssets* WCollisionAssets::sWCollisionAssets
-inline void(__thiscall* GTrigger_ClearParticleEffects)(GTrigger* Trigger) = (void(__thiscall*)(GTrigger*))0x5D0400;
+#define _WCollisionAssets ADDR(0xB40CA0) // WCollisionAssets* WCollisionAssets::sWCollisionAssets
+inline void(__thiscall* GTrigger_ClearParticleEffects)(GTrigger* Trigger) = (void(__thiscall*)(GTrigger*))ADDR(0x5D0400);
 
 bool __stdcall GTrigger_SetupTemplate(GTrigger* Trigger);
 void GTrigger_SetupTemplateCodeCave();
@@ -50,9 +50,9 @@ void GTrigger_SetupTemplateCodeCave();
 void __stdcall GTrigger_SendEnterMessage(GTrigger* Trigger, struct ISimable* Simable);
 void GTrigger_SendEnterMessageCodeCave();
 
-inline void(__thiscall* GTrigger_CreateAllParticleEffects)(GTrigger* Trigger) = (void(__thiscall*)(GTrigger*))0x5D6750;
-inline void(__thiscall* GTrigger_RefreshIconColor)(GTrigger* Trigger) = (void(__thiscall*)(GTrigger*))0x5DDB70; // The event icon's color from DALWorldMap
-inline bool(__thiscall* GCareerTrack_GetIsAvailable)(void* Track) = (bool(__thiscall*)(void*))0x5FCCB0;
+inline void(__thiscall* GTrigger_CreateAllParticleEffects)(GTrigger* Trigger) = (void(__thiscall*)(GTrigger*))ADDR(0x5D6750);
+inline void(__thiscall* GTrigger_RefreshIconColor)(GTrigger* Trigger) = (void(__thiscall*)(GTrigger*))ADDR(0x5DDB70); // The event icon's color from DALWorldMap
+inline bool(__thiscall* GCareerTrack_GetIsAvailable)(void* Track) = (bool(__thiscall*)(void*))ADDR(0x5FCCB0);
 
 // --- Tollbooth icons (TollboothIconFix) --- commented out: the icons show up without it
 // // Tollbooths (Most Wanted's name) are the triggers that add time, time_bonus_checkpoint in the game's data. Checkpoints are the race's own goals.

@@ -14,7 +14,7 @@ struct FEChallengeStateManager : FEStateManager
 static_assert(offsetof(FEChallengeStateManager, mStartDatumNum) == 0xC4);
 static_assert(offsetof(FEChallengeStateManager, mRaceHash) == 0xC8);
 
-#define _FEChallengeStateManager_vtable 0x8C54B0
+#define _FEChallengeStateManager_vtable ADDR(0x8C54B0)
 #define FECHALLENGESTATEMANAGER_START (_FEChallengeStateManager_vtable + 7 * 4)
 #define FECHALLENGESTATEMANAGER_HANDLEISGAMEMODE (_FEChallengeStateManager_vtable + 20 * 4)
 #define FECHALLENGESTATEMANAGER_HANDLEOPTIONSELECTED (_FEChallengeStateManager_vtable + 29 * 4)

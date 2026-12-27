@@ -9,4 +9,4 @@ struct ITransmission : UTLCOMIUnknown
 	bool Shift(int Gear) { return VCall<bool, int>(this, 3, Gear); }
 };
 
-#define ITransmission_IHandle 0x4020E0     // PC: ITransmission::IHandle
+#define ITransmission_IHandle ADDR(0x4020E0)     // PC: ITransmission::IHandle

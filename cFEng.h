@@ -5,11 +5,11 @@
 
 void __fastcall cFEng_QueuePackageMessage_LogHook(void* cFEng, void*, Hash Message, void* Object, struct FEPackage* Package, int Arg4, int Arg5);
 
-inline bool(__thiscall* cFEng_IsPackagePushed)(void* cFEng, const char* Package) = (bool(__thiscall*)(void*, const char*))0x541BD0;
-inline void(__thiscall* cFEng_QueuePackagePush)(void* cFEng, const char* Package, int Arg) = (void(__thiscall*)(void*, const char*, int))0x53AF20;
+inline bool(__thiscall* cFEng_IsPackagePushed)(void* cFEng, const char* Package) = (bool(__thiscall*)(void*, const char*))ADDR(0x541BD0);
+inline void(__thiscall* cFEng_QueuePackagePush)(void* cFEng, const char* Package, int Arg) = (void(__thiscall*)(void*, const char*, int))ADDR(0x53AF20);
 
 // 0x5938E0 (66 references)
-inline const DWORD cFEng_QueuePackageMessage_Calls[] =
+inline const GameAddress cFEng_QueuePackageMessage_Calls[] =
 {
 	0x541C49, 0x541C79, 0x541CFF, 0x543855, 0x546AA3, 0x548FB3, 0x548FDA, 0x5493B2, 0x549432, 0x552DB2, 0x552DEE, 0x552E2E,
 	0x552E61, 0x5542E1, 0x556EF4, 0x55E4FE, 0x55E54A, 0x55F84C, 0x561515, 0x569928, 0x5718E6, 0x5731FA, 0x594726, 0x59473F,
@@ -19,10 +19,10 @@ inline const DWORD cFEng_QueuePackageMessage_Calls[] =
 	0x59C220, 0x59C233, 0x59C289, 0x59C297, 0x59E3E6, 0x59E432,
 };
 
-inline void(__thiscall* cFEng_QueuePackageMessage)(void* cFEng, Hash Message, void* Object, void* Package, int Arg4, int Arg5) = (void(__thiscall*)(void*, Hash, void*, void*, int, int))0x5938E0;
+inline void(__thiscall* cFEng_QueuePackageMessage)(void* cFEng, Hash Message, void* Object, void* Package, int Arg4, int Arg5) = (void(__thiscall*)(void*, Hash, void*, void*, int, int))ADDR(0x5938E0);
 inline injector::hook_back<decltype(cFEng_QueuePackageMessage)> hb_cFEng_QueuePackageMessage;
 
 // Game functions (arcade, PC in parentheses)
-inline void(__thiscall* cFEng_PushNoControlPackage)(void* cFEng, const char* PackageName, int Priority) = (void(__thiscall*)(void*, const char*, int))0x521A00; // (0x572260)
+inline void(__thiscall* cFEng_PushNoControlPackage)(void* cFEng, const char* PackageName, int Priority) = (void(__thiscall*)(void*, const char*, int))ADDR(0x521A00); // (0x572260)
 
-inline void*(__thiscall* cFEng_FindPackageWithControl)(void* cFEng) = (void*(__thiscall*)(void*))0x521AA0; // FEPackage* (0x5722F0)
+inline void*(__thiscall* cFEng_FindPackageWithControl)(void* cFEng) = (void*(__thiscall*)(void*))ADDR(0x521AA0); // FEPackage* (0x5722F0)

@@ -64,6 +64,7 @@ void __stdcall RouteNode_SetRaceDistance_Args(float* Args, float SegmentLength)
 	}
 }
 
+enum : DWORD { ASM_5ED960 = ADDR(0x5ED960) };
 void __declspec(naked) RouteNode_SetRaceDistanceCodeCave()
 {
 	_asm
@@ -74,11 +75,12 @@ void __declspec(naked) RouteNode_SetRaceDistanceCodeCave()
 		push eax
 		call RouteNode_SetRaceDistance_Args
 		pop ecx
-		push 0x5ED960 // Set route node race distance
+		push ASM_5ED960 // Set route node race distance
 		retn
 	}
 }
 
+enum : DWORD { ASM_5F2752 = ADDR(0x5F2752), ASM_5F2774 = ADDR(0x5F2774) };
 // 0x5F2748 (GRaceStatus::DetermineSegmentLength, GVR's copy of the segment's road segments)
 // GVR copies every road segment of the race segment into a 140 entry array without a limit. Only GVR's DetermineRaceLength reads it.
 // EA's segments are longer than GVR's: ex.4.3 (checkpoint race) overflowed it into mSegmentLengths and mRaceDistanceMap and crashed (0x5ECBF0).
@@ -93,10 +95,10 @@ void __declspec(naked) GRaceStatus_DetermineSegmentLength_RouteCountCodeCave()
 		mov [esi + 0x265F4], ecx
 		cmp ecx, ebx
 		jle NoCopy
-		push 0x5F2752 // Copy
+		push ASM_5F2752 // Copy
 		retn
 	NoCopy:
-		push 0x5F2774
+		push ASM_5F2774
 		retn
 	}
 }

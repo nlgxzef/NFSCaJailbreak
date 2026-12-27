@@ -21,7 +21,7 @@ inline injector::hook_back<decltype(GetLocalizedWideString)> hb_FEString_GetUnlo
 bool FEString_GetUnlocalizedString_Hook(wchar_t* Buffer, int BufferSize, Hash StringHash);
 
 // Fonts: the string render looks the font up by the string's handle and draws with the font's texture
-inline void(__stdcall* FEString_Render)(FEString* String, void* Cached) = (void(__stdcall*)(FEString*, void*))0x54A6D0; // Called at 0x558C49 (cFEngRender::RenderObject)
+inline void(__stdcall* FEString_Render)(FEString* String, void* Cached) = (void(__stdcall*)(FEString*, void*))ADDR(0x54A6D0); // Called at 0x558C49 (cFEngRender::RenderObject)
 
 inline injector::hook_back<decltype(FEString_Render)> hb_FEString_Render;
 void __stdcall FEString_Render_Hook(FEString* String, void* Cached);

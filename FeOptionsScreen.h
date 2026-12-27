@@ -46,8 +46,8 @@ struct FeOptionsScreen
 static_assert(offsetof(FeOptionsScreen, Options.pCurrentNode) == 0x34);
 static_assert(offsetof(FeOptionsScreen, NumOptions) == 0x164);
 
-inline void(__thiscall* FeOptionsScreen_AddDalOption)(FeOptionsScreen* OptionsScreen, int ValueID) = (void(__thiscall*)(FeOptionsScreen*, int))0x568370;
-inline ScrollOption*(__thiscall* FeOptionsScreen_AddOption)(FeOptionsScreen* OptionsScreen, Hash OptionName, FEWidget* Option) = (ScrollOption*(__thiscall*)(FeOptionsScreen*, Hash, FEWidget*))0x564640; // Returns the WidgetOption
+inline void(__thiscall* FeOptionsScreen_AddDalOption)(FeOptionsScreen* OptionsScreen, int ValueID) = (void(__thiscall*)(FeOptionsScreen*, int))ADDR(0x568370);
+inline ScrollOption*(__thiscall* FeOptionsScreen_AddOption)(FeOptionsScreen* OptionsScreen, Hash OptionName, FEWidget* Option) = (ScrollOption*(__thiscall*)(FeOptionsScreen*, Hash, FEWidget*))ADDR(0x564640); // Returns the WidgetOption
 
 void AddFloatDalOption(FeOptionsScreen* OptionsScreen, int ValueID, const char* LabelKey, float Min, float Max, float Step);
 FEFloatOption* AddFloatDalOption(FeOptionsScreen* OptionsScreen, int ValueID, Hash* Label, float Min, float Max, float Step, ScrollOption** Scroll); // Label must stay valid

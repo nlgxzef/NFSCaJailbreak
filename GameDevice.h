@@ -162,10 +162,10 @@ static_assert(offsetof(GameDevice, AssignDevice) == 6208);
 static_assert(offsetof(GameDevice, AssignAction) == 6220);
 static_assert(offsetof(GameDevice, CanTakeScreenshot) == 6224);
 
-#define _InputManager 0xA1F0F4 // InputManager*
-#define _JoystickRestStates 0xA1F0FC // JoystickState* [NumJoysticks], read at startup
-#define _IsGameWindowActive 0xA79068 // int (PC: 0xAB0AD0)
-#define GAMEDEVICE_VTABLE_POLLDEVICE 0x8D6C28 // GameDevice::PollDevice, 0x639E30 (PC: 0x692240)
+#define _InputManager ADDR(0xA1F0F4) // InputManager*
+#define _JoystickRestStates ADDR(0xA1F0FC) // JoystickState* [NumJoysticks], read at startup
+#define _IsGameWindowActive ADDR(0xA79068) // int (PC: 0xAB0AD0)
+#define GAMEDEVICE_VTABLE_POLLDEVICE ADDR(0x8D6C28) // GameDevice::PollDevice, 0x639E30 (PC: 0x692240)
 
 inline InputDevice* GetJoystickDevice(int Index) { return ((InputDevice**)_JoystickDevices)[Index]; }
 

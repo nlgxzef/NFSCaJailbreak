@@ -39,6 +39,7 @@ static bool __cdecl IsFinishCameraForResult(bool CameraForWin)
 	return CameraForWin == CAnimChooser_PlayerWon();
 }
 
+enum : DWORD { ASM_448692 = ADDR(0x448692), ASM_44876B = ADDR(0x44876B) };
 // 0x448688
 void __declspec(naked) CompareFinishCamNIS_WonCodeCave()
 {
@@ -51,11 +52,11 @@ void __declspec(naked) CompareFinishCamNIS_WonCodeCave()
 		test al, al
 		jz WrongCamera
 
-		push 0x448692
+		push ASM_448692
 		retn
 
 	WrongCamera:
-		push 0x44876B
+		push ASM_44876B
 		retn
 	}
 }
@@ -75,10 +76,10 @@ void Game_NotifyCheckpointReached(ISimable* Simable, int Checkpoint)
 }
 
 // GVR's Game.NotifyCheckpointReached (0x60E290) takes the trigger, and reads it without a null check
-#define GAME_NOTIFYCHECKPOINTREACHED_GVR 0x60E290
-#define LUABIND_GAMEFUNCTION_ISIMABLE_GRUNTIMEINSTANCE 0x6165A0 // usercall: ebx = name, esi = lua_State, stack: function, table name
-#define LUABIND_GAMEFUNCTION_ISIMABLE_INT 0x616650 // Same, the binder of Game.NotifyLapFinished
-#define _GameplayLuaManager 0xA1EAF0 // +4: the lua_State GameplayActivity binds the Game functions to (GameplayActivity::GameplayActivity, 0x70DD20)
+#define GAME_NOTIFYCHECKPOINTREACHED_GVR ADDR(0x60E290)
+#define LUABIND_GAMEFUNCTION_ISIMABLE_GRUNTIMEINSTANCE ADDR(0x6165A0) // usercall: ebx = name, esi = lua_State, stack: function, table name
+#define LUABIND_GAMEFUNCTION_ISIMABLE_INT ADDR(0x616650) // Same, the binder of Game.NotifyLapFinished
+#define _GameplayLuaManager ADDR(0xA1EAF0) // +4: the lua_State GameplayActivity binds the Game functions to (GameplayActivity::GameplayActivity, 0x70DD20)
 
 static void Game_NotifyCheckpointReached_GVR(ISimable* Simable, void* Trigger)
 {
@@ -313,7 +314,7 @@ void __cdecl Game_PrecalculateDriftOpponentScores_Hook()
 }
 
 // 0x6091D0 (Game_SetAllStaging, PC: 0x656430)
-static int(__cdecl* Game_SetAllStaging)(int) = (int(__cdecl*)(int))0x6091D0;
+static int(__cdecl* Game_SetAllStaging)(int) = (int(__cdecl*)(int))ADDR(0x6091D0);
 int __cdecl Game_SetAllStaging_Hook(int Staging)
 {
 	GRaceStatus* RaceStatus = GetRaceStatus();

@@ -4,9 +4,9 @@
 #include "GRaceDatabase.h"
 #include "GRaceParameters.h"
 
-inline void(__cdecl* RaceStarter_SetPlayerCar)(DWORD* RideInfo) = (void(__cdecl*)(DWORD*))0x706050; // Player car from the startup race (preset ride or car type)
+inline void(__cdecl* RaceStarter_SetPlayerCar)(DWORD* RideInfo) = (void(__cdecl*)(DWORD*))ADDR(0x706050); // Player car from the startup race (preset ride or car type)
 
-inline void(__cdecl* RaceStarter_StartRace)(Hash EventHash, int EntryPoint) = (void(__cdecl*)(Hash, int))0x7477D0;
+inline void(__cdecl* RaceStarter_StartRace)(Hash EventHash, int EntryPoint) = (void(__cdecl*)(Hash, int))ADDR(0x7477D0);
 
 inline injector::hook_back<decltype(RaceStarter_SetPlayerCar)> hb_RaceStarter_SetPlayerCar;
 

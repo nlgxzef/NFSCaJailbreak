@@ -25,3 +25,5 @@
 #include "includes\injector\injector.hpp"
 #include "includes\injector\utility.hpp"
 #include "includes\ini.h"
+
+#include "ExeVersion.h"

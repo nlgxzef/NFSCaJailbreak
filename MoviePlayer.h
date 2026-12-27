@@ -6,7 +6,7 @@
 
 int __fastcall MovieRenderableOperations_ReleaseBuffers(DWORD* RenderableOperations, void*, DWORD* Renderable);
 
-inline void*(*GetSoundSystem)() = (void*(*)())0x796220; // rw::audio::core::System (gSoundSystem), made by RWAudioCoreWrapper::Initialize when the sound is on
+inline void*(*GetSoundSystem)() = (void*(*)())ADDR(0x796220); // rw::audio::core::System (gSoundSystem), made by RWAudioCoreWrapper::Initialize when the sound is on
 
 // rw::movie::MoviePlayer (PS3 symbols, PC and Arcade layout: PS3 has 0x14 more bytes of preload resources before mState)
 struct RWMoviePlayer
@@ -66,13 +66,13 @@ inline bool MoviePlayer_IsPlaying(MoviePlayer* Player) { return Player && Player
 #define FEMESSAGE_MOVIE_DONE 0xC3960EB9 // MenuScreen::NotificationMessage: stops the movie, the state manager moves on (FEngMovieStarter sends it for a missing movie)
 #define SNDCTLSTATE_MOVIE 1
 #define MOVIE_STALL_TIME 3000 // Milliseconds without a new movie frame while the clock runs
-inline void(__cdecl* SetSoundControlState)(bool On, int State, const char* Reason) = (void(__cdecl*)(bool, int, const char*))0x4D2E20;
+inline void(__cdecl* SetSoundControlState)(bool On, int State, const char* Reason) = (void(__cdecl*)(bool, int, const char*))ADDR(0x4D2E20);
 
 // GetMovieFileName (0x52E960): MOVIES\<Movie>_<Language>_<ntsc or pal>.vp6
-#define GETMOVIEFILENAME_SNPRINTF 0x52E9C3
+#define GETMOVIEFILENAME_SNPRINTF ADDR(0x52E9C3)
 int __cdecl GetMovieFileName_SNPrintf_Hook(char* Buffer, int Size, const char* Format, const char* Folder, const char* Prefix, const char* Movie, const char* Language, const char* Region, const char* Extension);
 
-inline int(__thiscall* MoviePlayer_Play)(void* MoviePlayer) = (int(__thiscall*)(void*))0x53EB20; // (0x595210)
+inline int(__thiscall* MoviePlayer_Play)(void* MoviePlayer) = (int(__thiscall*)(void*))ADDR(0x53EB20); // (0x595210)
 
 // MoviePlayer (PS3 symbols, same on PC and arcade)
 #define MOVIEPLAYER_FILENAME 0x1C   // mSettings.filename, char[256]
@@ -82,7 +82,7 @@ inline injector::hook_back<decltype(MoviePlayer_Play)> hb_MoviePlayer_Play;
 int __fastcall MoviePlayer_Play_Hook(void* MoviePlayer, void*);
 
 // 0x562B00 (MoviePlayer::Play, 1 reference)
-inline const DWORD MoviePlayer_Play_Calls[] =
+inline const GameAddress MoviePlayer_Play_Calls[] =
 {
 	0x562B00,
 };

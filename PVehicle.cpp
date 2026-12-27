@@ -58,7 +58,7 @@ void PVehicle_PerfectLaunch_Install()
 bool SetAllStagingAtGo; // Game_SetAllStaging(false) of a race without a rolling start is running
 
 // 0x68C130 (PVehicle::SetVehicleOnGround, PC: 0x6D1100)
-static void(__thiscall* PVehicle_SetVehicleOnGround)(IVehicle*, const float*, const float*) = (void(__thiscall*)(IVehicle*, const float*, const float*))0x68C130;
+static void(__thiscall* PVehicle_SetVehicleOnGround)(IVehicle*, const float*, const float*) = (void(__thiscall*)(IVehicle*, const float*, const float*))ADDR(0x68C130);
 static void __fastcall PVehicle_SetVehicleOnGround_Hook(IVehicle* Vehicle, void*, const float* Position, const float* Direction)
 {
 	if (SetAllStagingAtGo) return;

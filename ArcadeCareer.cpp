@@ -77,8 +77,8 @@ namespace ArcadeCareer
 		}
 	};
 
-	static RulePatch AIPresetPatch = { 0x5E2BD8, 0x5E2C6A }; // DisableAIPresetIni (GRacerInfo::CreateVehicle)
-	static RulePatch CarOverridePatches[2] = { { 0x6965FC, 0x69663E }, { 0x696D85, 0x696DEB } }; // DisableCarOverrideIni (PVehicle::Construct)
+	static RulePatch AIPresetPatch = { ADDR(0x5E2BD8), ADDR(0x5E2C6A) }; // DisableAIPresetIni (GRacerInfo::CreateVehicle)
+	static RulePatch CarOverridePatches[2] = { { ADDR(0x6965FC), ADDR(0x69663E) }, { ADDR(0x696D85), ADDR(0x696DEB) } }; // DisableCarOverrideIni (PVehicle::Construct)
 
 	static Hash StringHash(const char* Key) { return GetCustomStringHash(Key); }
 
@@ -1292,6 +1292,7 @@ bool __fastcall DALChallenge_GetString_Hook(void* DAL, void*, int ValueID, char*
 	return hb_DALChallenge_GetString.fun(DAL, ValueID, Buffer, BufferSize, Arg1, Arg2, Arg3);
 }
 
+enum : DWORD { ASM_72CDA9 = ADDR(0x72CDA9) };
 // 0x72CD19 (SoundAI update): the player got a wingman whose crew member has no voice, so the wingman sound lookup (sub_71BB10) gives null; skip it instead of calling through null
 void __declspec(naked) SoundAI_WingmanNullCheckCodeCave()
 {
@@ -1305,7 +1306,7 @@ void __declspec(naked) SoundAI_WingmanNullCheckCodeCave()
 		call dword ptr[edx + 0x4C]
 
 		caveexit :
-		push 0x72CDA9
+		push ASM_72CDA9
 		retn
 	}
 }

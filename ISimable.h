@@ -21,6 +21,6 @@ struct ISimable : UTLCOMIUnknown
 	unsigned int GetWorldID() { return VCall<unsigned int>(this, 29); } // WUID (PC: 28)
 };
 
-#define _ISimable_mList 0xA6AC0C           // UTL::Collections::Instanceable<HSIMABLE__*, ISimable>::mList
-#define _ISimable_mListCount 0xA6AC14
+#define _ISimable_mList ADDR(0xA6AC0C)           // UTL::Collections::Instanceable<HSIMABLE__*, ISimable>::mList
+#define _ISimable_mListCount ADDR(0xA6AC14)
 static_assert(offsetof(ISimable, mHandle) == 8);

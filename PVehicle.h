@@ -46,26 +46,26 @@ static_assert(offsetof(PVehicle_IVehicle, mStaging) == 0xAD);
 static_assert(offsetof(PVehicle_IVehicle, mPerfectLaunch) == 0xB0);
 
 #define PVEHICLE_LAUNCH_TIME 4.5f
-#define _PVehicle_IVehicle_vtable_Launch 0x8E3B20 // PVehicle::Launch 0x680820, PC: 0x6C60C0
+#define _PVehicle_IVehicle_vtable_Launch ADDR(0x8E3B20) // PVehicle::Launch 0x680820, PC: 0x6C60C0
 
 void PVehicle_PerfectLaunch_Install();
 
-#define _PVehicle_IVehicle_vtable_SetVehicleOnGround 0x8E3B74 // PVehicle::SetVehicleOnGround 0x68C130, PC: 0x6D1100
+#define _PVehicle_IVehicle_vtable_SetVehicleOnGround ADDR(0x8E3B74) // PVehicle::SetVehicleOnGround 0x68C130, PC: 0x6D1100
 
 void PVehicle_NoResetAtGo_Install();
 
-inline void(__thiscall* PVehicle_Construct)(void* Instance, Hash VehicleKey, int Arg) = (void(__thiscall*)(void*, Hash, int))0x40A310;
-inline void(__thiscall* PVehicle_Copy)(void* Instance, void* Source) = (void(__thiscall*)(void*, void*))0x402590;
-inline void(__thiscall* PVehicle_Destruct)(void* Instance) = (void(__thiscall*)(void*))0x402D50;
-inline bool(__cdecl* PVehicle_ApplyPresetPhysics)(void* PVehicle, void* PresetPhysics) = (bool(__cdecl*)(void*, void*))0x68CDF0;
-inline void(__cdecl* PVehicle_GetUpgradePackage)(void* PVehicle, void* Package) = (void(__cdecl*)(void*, void*))0x683220;
-inline bool(__cdecl* PVehicle_ApplyUpgradePackage)(void* PVehicle, void* Package) = (bool(__cdecl*)(void*, void*))0x689480;
-inline void(__cdecl* PVehicle_ReleaseUpgrades)(void* PVehicle) = (void(__cdecl*)(void*))0x67E500;
+inline void(__thiscall* PVehicle_Construct)(void* Instance, Hash VehicleKey, int Arg) = (void(__thiscall*)(void*, Hash, int))ADDR(0x40A310);
+inline void(__thiscall* PVehicle_Copy)(void* Instance, void* Source) = (void(__thiscall*)(void*, void*))ADDR(0x402590);
+inline void(__thiscall* PVehicle_Destruct)(void* Instance) = (void(__thiscall*)(void*))ADDR(0x402D50);
+inline bool(__cdecl* PVehicle_ApplyPresetPhysics)(void* PVehicle, void* PresetPhysics) = (bool(__cdecl*)(void*, void*))ADDR(0x68CDF0);
+inline void(__cdecl* PVehicle_GetUpgradePackage)(void* PVehicle, void* Package) = (void(__cdecl*)(void*, void*))ADDR(0x683220);
+inline bool(__cdecl* PVehicle_ApplyUpgradePackage)(void* PVehicle, void* Package) = (bool(__cdecl*)(void*, void*))ADDR(0x689480);
+inline void(__cdecl* PVehicle_ReleaseUpgrades)(void* PVehicle) = (void(__cdecl*)(void*))ADDR(0x67E500);
 
 // GvrLoadCarOverrides (0x686F90, cdecl CarType, IsPlayer, UseCarType, a4) picks the player's caroverride ini from GVRGetPlayersCarClass (0x6402D0),
 // which only knows the -car / preset command line car: without one (front end races, Arcade Career) it logs "could not determine player's car class"
 // and the player's car gets no GVR override. [Fixes] GVRPlayerCarClass: the class comes from the car type then, as for remote players.
-#define PVEHICLE_LOADCAROVERRIDES_CALL 0x696634 // PVehicle_Construct
+#define PVEHICLE_LOADCAROVERRIDES_CALL ADDR(0x696634) // PVehicle_Construct
 
 inline injector::hook_back<int(__thiscall*)(BYTE*, int)> hb_PVehicle_SetDriverStyle;
 int __fastcall PVehicle_SetDriverStyle_Log(BYTE* Vehicle, void*, int Style);

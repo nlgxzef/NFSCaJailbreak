@@ -106,6 +106,7 @@
 #include "GameFlowManager.h"
 #include "LocalPlayer.h"
 #include "eEffect.h"
+#include "ExeVersion.h"
 
 int Init()
 {
@@ -123,7 +124,7 @@ int Init()
 	if (CrashHandler)
 	{
 		AddVectoredExceptionHandler(0, CrashLogger_Handler);
-		injector::MakeCALL(0x558BFE, cFEngRender_RenderObject_RenderPolyBatch_Stub, true); // Logs the FE object of crashes in FE drawing
+		injector::MakeCALL(ADDR(0x558BFE), cFEngRender_RenderObject_RenderPolyBatch_Stub, true); // Logs the FE object of crashes in FE drawing
 	}
 
 	// Arcade Career switches some race patches per race, keep their original bytes before they get patched
@@ -132,28 +133,36 @@ int Init()
 	// --- Boot ---
 
 	// Skip dongle check (InitializeEverything)
-	if (SkipDongleCheck) injector::MakeJMP(0x652BF2, 0x652C90, true);
+#ifndef CARBONRELEASE_JUNE
+	if (SkipDongleCheck) injector::MakeJMP(ADDR(0x652BF2), ADDR(0x652C90), true);
+#else
+	if (SkipDongleCheck)
+	{
+		injector::WriteMemory<BYTE>(JUNE_INITIALIZEEVERYTHING_DONGLEERROR_VALUE, 0, true);
+		injector::MakeJMP(JUNE_INITIALIZEEVERYTHING_DONGLECHECK, JUNE_INITIALIZEEVERYTHING_DONGLECHECK_END, true);
+	}
+#endif
 
 	if (BootToFrontEnd)
 	{
 		// Don't run GVR command line setup (same as -forceFE): it forces SkipFE and quits if -race is missing (InitializeEverything)
-		injector::WriteMemory<BYTE>(0x652A49, 0xEB, true);
+		injector::WriteMemory<BYTE>(ADDR(0x652A49), 0xEB, true);
 
 		// Boot into the front end instead of the GVR race starter (main)
 		injector::WriteMemory<int>(_SkipFE, 0, true);
 
 		// Don't read GVR checkpoint data without a race name (GvrCheckpointManager::Init)
-		hb_GvrCheckpointManager_LoadCheckpointData.fun = injector::MakeJMP(0x5D61C3, GvrCheckpointManager_LoadCheckpointData_Hook, true).get(); // GvrCheckpointManager::Init
-		injector::MakeCALL(0x5E1E65, GvrCheckpointManager_LoadCheckpointData_Hook, true); // GVR checkpoint setup on track load
+		hb_GvrCheckpointManager_LoadCheckpointData.fun = injector::MakeJMP(ADDR(0x5D61C3), GvrCheckpointManager_LoadCheckpointData_Hook, true).get(); // GvrCheckpointManager::Init
+		injector::MakeCALL(ADDR(0x5E1E65), GvrCheckpointManager_LoadCheckpointData_Hook, true); // GVR checkpoint setup on track load
 
 		// Racers that start past GVR's start banner (the game's grids): count their start line
 		if (GVRStartLineFix) injector::MakeCALL(GVRCHECKPOINT_TRIGGERED_CALL, GvrCheckpoint_Triggered_Hook, true);
 
 		// Fix crash when FE environment map faces are loaded (cube texture is NULL)
-		injector::MakeJMP(0x6C5B9A, FEEnvMapFaceLoadedCodeCave, true);
+		injector::MakeJMP(ADDR(0x6C5B9A), FEEnvMapFaceLoadedCodeCave, true);
 
 		// Don't render the GVR loading screen instead of the front end (eRenderFrame: GameFlowState < IN_FRONTEND)
-		injector::WriteMemory<BYTE>(0x6DD83D, 3, true);
+		injector::WriteMemory<BYTE>(ADDR(0x6DD83D), 3, true);
 	}
 
 	// --- Audio ---
@@ -207,16 +216,16 @@ int Init()
 	if (RestoreSpeech)
 	{
 		injector::WriteMemory<int>(_gSoundEnableFlags, *(int*)_gSoundEnableFlags | 0xA0, true); // copspeech (0x20) and ucap speech (0x80)
-		injector::WriteMemory<BYTE>(0x4E61E3, 0x28, true); // Stream manager size: 4 stream slots (Main)
-		injector::WriteMemory<BYTE>(0x4E64CE, 0x28, true); // Stream manager size: 4 stream slots (In-game)
-		injector::WriteMemory<BYTE>(0x4CE926, 4, true); // EAXS_StreamManager_GetStream: Allow indices 2 and 3
-		hb_EAXS_StreamManager_Setup.fun = injector::MakeCALL(0x4E6219, EAXS_StreamManager_Setup_Hook, true).get();
-		injector::MakeCALL(0x4E652E, EAXS_StreamManager_Setup_Hook, true);
-		injector::MakeCALL(0x4E653D, EAXS_StreamManager_Setup_Hook, true);
-		hb_GameSpeech_Init.fun = injector::ReadMemory<decltype(hb_GameSpeech_Init.fun)>(0x94E5A4, true);
-		injector::WriteMemory(0x94E5A4, GameSpeech_Init_Hook, true);
-		hb_UcapSpeech_Init.fun = injector::ReadMemory<decltype(hb_UcapSpeech_Init.fun)>(0x94E054, true);
-		injector::WriteMemory(0x94E054, UcapSpeech_Init_Hook, true);
+		injector::WriteMemory<BYTE>(ADDR(0x4E61E3), 0x28, true); // Stream manager size: 4 stream slots (Main)
+		injector::WriteMemory<BYTE>(ADDR(0x4E64CE), 0x28, true); // Stream manager size: 4 stream slots (In-game)
+		injector::WriteMemory<BYTE>(ADDR(0x4CE926), 4, true); // EAXS_StreamManager_GetStream: Allow indices 2 and 3
+		hb_EAXS_StreamManager_Setup.fun = injector::MakeCALL(ADDR(0x4E6219), EAXS_StreamManager_Setup_Hook, true).get();
+		injector::MakeCALL(ADDR(0x4E652E), EAXS_StreamManager_Setup_Hook, true);
+		injector::MakeCALL(ADDR(0x4E653D), EAXS_StreamManager_Setup_Hook, true);
+		hb_GameSpeech_Init.fun = injector::ReadMemory<decltype(hb_GameSpeech_Init.fun)>(ADDR(0x94E5A4), true);
+		injector::WriteMemory(ADDR(0x94E5A4), GameSpeech_Init_Hook, true);
+		hb_UcapSpeech_Init.fun = injector::ReadMemory<decltype(hb_UcapSpeech_Init.fun)>(ADDR(0x94E054), true);
+		injector::WriteMemory(ADDR(0x94E054), UcapSpeech_Init_Hook, true);
 	}
 
 	// Speech cache shutdown: close its memory pool before freeing the pool's memory (crash on exit with speech samples cached)
@@ -230,7 +239,7 @@ int Init()
 	// --- Front End ---
 
 	// Splash screen: NFSCa Jailbreak version under the game version, credits after the copyright (FESplashScreen::FESplashScreen)
-	if (!DisableTakeover) injector::MakeCALL(0x5B8337, FESplashScreen_PrintVersion_Hook, true);
+	if (!DisableTakeover) injector::MakeCALL(ADDR(0x5B8337), FESplashScreen_PrintVersion_Hook, true);
 
 	// Splash screen: bring the logo in when its texture is loaded and show the American version's ESRB notice, like PC; PS3's start prompt
 	if (PCSplashScreen)
@@ -245,15 +254,15 @@ int Init()
 	if (SplashScreenHDBlurb) injector::MakeCALL(FESPLASHSCREEN_HIDE_HD_GROUP, FESplashScreen_SetHDGroupVisibility_Hook, true);
 
 	// Window title: "Need for Speed(TM) Carbon Arcade" instead of "Need for Speed(TM) Carbon" (InitializeEverything)
-	if (!DisableTakeover) injector::WriteMemory<const char*>(0x652A55 + 1, WINDOW_TITLE, true);
+	if (!DisableTakeover) injector::WriteMemory<const char*>(ADDR(0x652A55) + 1, WINDOW_TITLE, true);
 
 	// Fix alt+tab: release the GVR loading bar vertex buffer before resetting the D3D device, Reset fails forever otherwise (D3D device reset)
-	if (AltTabFix) hb_D3DReset_ReleaseResources.fun = injector::MakeCALL(0x6D9633, D3DReset_ReleaseResources_Hook, true).get();
+	if (AltTabFix) hb_D3DReset_ReleaseResources.fun = injector::MakeCALL(ADDR(0x6D9633), D3DReset_ReleaseResources_Hook, true).get();
 
 	// Fix crash when a movie ends: free the movie's video buffers through the allocator that allocated them like PC (MoviePlayer renderable operations vtable)
 	if (MovieCrashFix)
 	{
-		injector::WriteMemory(0x8B82F0, MovieRenderableOperations_ReleaseBuffers, true);
+		injector::WriteMemory(ADDR(0x8B82F0), MovieRenderableOperations_ReleaseBuffers, true);
 		// No audio clock without the sound system (MovieAudioClock::GetTime locks it unchecked)
 		hb_MovieAudioClock_GetTime = injector::ReadMemory<decltype(hb_MovieAudioClock_GetTime)>(MOVIEAUDIOCLOCK_GETTIME_SLOT, true);
 		injector::WriteMemory(MOVIEAUDIOCLOCK_GETTIME_SLOT, MovieAudioClock_GetTime_Hook, true);
@@ -267,45 +276,45 @@ int Init()
 	}
 
 	// Fix crash in audio options (EAXSound+0x74 is NULL with GVR audio driver)
-	if (AudioOptionsCrashFix) HookReferences(hb_EAXSound_IsAudioModeAvailable, 0x4D2E10, EAXSound_IsAudioModeAvailableCodeCave, EAXSound_IsAudioModeAvailable_Calls);
+	if (AudioOptionsCrashFix) HookReferences(hb_EAXSound_IsAudioModeAvailable, ADDR(0x4D2E10), EAXSound_IsAudioModeAvailableCodeCave, EAXSound_IsAudioModeAvailable_Calls);
 
 	// --- Race ---
 
 	// Force GVR options after the command line is parsed (-noautoreset: player car can never start moving otherwise, -eaforcefeedback, -beacons)
-	if (NoAutoReset || WheelForceFeedback || RoofBeacon != ROOFBEACON_GVR) hb_ArgManager_Parse.fun = injector::MakeCALL(0x6528AD, ArgManager_Parse_Hook, true).get();
+	if (NoAutoReset || WheelForceFeedback || RoofBeacon != ROOFBEACON_GVR) hb_ArgManager_Parse.fun = injector::MakeCALL(ADDR(0x6528AD), ArgManager_Parse_Hook, true).get();
 
 	// The race patches below are recorded in GVRRaceLogicPatches, so Arcade Career races can switch them back to GVR's race logic (ArcadeCareer::ApplyRaceRules)
 	if (PCRaceLogic)
 	{
 		// Racers never cross the GVR starting line banner (Game_StartRaceTimers)
-		GVRRaceLogicPatches.Record(0x60E62E, 5, [] { hb_GRacerInfo_StartRace.fun = injector::MakeCALL(0x60E62E, GRacerInfo_StartRace_Hook, true).get(); });
+		GVRRaceLogicPatches.Record(ADDR(0x60E62E), 5, [] { hb_GRacerInfo_StartRace.fun = injector::MakeCALL(ADDR(0x60E62E), GRacerInfo_StartRace_Hook, true).get(); });
 
 		// Run EA's race script trigger handler (checkpoints, finish line, laps) instead of sending every trigger to GVR's checkpoint system (luaU_undump)
-		GVRRaceLogicPatches.Record(0x612405, 5, [] { hb_Lua_LoadFunction.fun = injector::MakeCALL(0x612405, Lua_LoadFunction_Hook, true).get(); }); // LoadConstants
-		GVRRaceLogicPatches.Record(0x61362A, 5, [] { injector::MakeCALL(0x61362A, Lua_LoadFunction_Hook, true); }); // luaU_undump
+		GVRRaceLogicPatches.Record(ADDR(0x612405), 5, [] { hb_Lua_LoadFunction.fun = injector::MakeCALL(ADDR(0x612405), Lua_LoadFunction_Hook, true).get(); }); // LoadConstants
+		GVRRaceLogicPatches.Record(ADDR(0x61362A), 5, [] { injector::MakeCALL(ADDR(0x61362A), Lua_LoadFunction_Hook, true); }); // luaU_undump
 
 		// Let race finish line triggers be enabled like PC. GVR keeps triggers with flag 0x2000 (finish lines) disabled and ends races with its own banners.
-		GVRRaceLogicPatches.Record(0x5D68AC, 1, [] { injector::WriteMemory<BYTE>(0x5D68AC, 0xEB, true); }); // GTrigger::Enable
-		GVRRaceLogicPatches.Record(0x5DDCBC, 1, [] { injector::WriteMemory<BYTE>(0x5DDCBC, 0xEB, true); }); // GTrigger::AddActivationRef
+		GVRRaceLogicPatches.Record(ADDR(0x5D68AC), 1, [] { injector::WriteMemory<BYTE>(ADDR(0x5D68AC), 0xEB, true); }); // GTrigger::Enable
+		GVRRaceLogicPatches.Record(ADDR(0x5DDCBC), 1, [] { injector::WriteMemory<BYTE>(ADDR(0x5DDCBC), 0xEB, true); }); // GTrigger::AddActivationRef
 
 		// Send trigger enter messages like PC (race script trigger handlers) instead of handling race checkpoints with GVR's checkpoint system (GTrigger::HandleEvent)
-		GVRRaceLogicPatches.Record(0x5FFE60, 5, [] { injector::MakeJMP(0x5FFE60, GTrigger_SendEnterMessageCodeCave, true); });
-		GVRRaceLogicPatches.Record(0x5FFCB5, 18, [] { injector::MakeNOP(0x5FFCB5, 18, true); }); // Handle trigger events outside races too, like PC
-		GVRRaceLogicPatches.Record(0x5FFDDB, 5, [] { injector::MakeJMP(0x5FFDDB, 0x5FFE0A, true); }); // Don't look up the GRacerInfo of the simable (GRaceStatus may not exist, PC doesn't)
+		GVRRaceLogicPatches.Record(ADDR(0x5FFE60), 5, [] { injector::MakeJMP(ADDR(0x5FFE60), GTrigger_SendEnterMessageCodeCave, true); });
+		GVRRaceLogicPatches.Record(ADDR(0x5FFCB5), 18, [] { injector::MakeNOP(ADDR(0x5FFCB5), 18, true); }); // Handle trigger events outside races too, like PC
+		GVRRaceLogicPatches.Record(ADDR(0x5FFDDB), 5, [] { injector::MakeJMP(ADDR(0x5FFDDB), ADDR(0x5FFE0A), true); }); // Don't look up the GRacerInfo of the simable (GRaceStatus may not exist, PC doesn't)
 
 		// Game.NotifyCheckpointReached: take the checkpoint index like PC, not the trigger (LuaBindery::BindCustomMethods)
-		GVRRaceLogicPatches.Record(0x61AFD7, 4, [] { injector::WriteMemory(0x61AFD7, Game_NotifyCheckpointReached, true); });
-		GVRRaceLogicPatches.Record(0x61AFE0, 5, [] { injector::MakeCALL(0x61AFE0, 0x616650, true); }); // Bind with (ISimable*, int) arguments like Game.NotifyLapFinished
+		GVRRaceLogicPatches.Record(ADDR(0x61AFD7), 4, [] { injector::WriteMemory(ADDR(0x61AFD7), Game_NotifyCheckpointReached, true); });
+		GVRRaceLogicPatches.Record(ADDR(0x61AFE0), 5, [] { injector::MakeCALL(ADDR(0x61AFE0), ADDR(0x616650), true); }); // Bind with (ISimable*, int) arguments like Game.NotifyLapFinished
 
 		// Disable the GVR race timer (InitialTime + checkpoint TimeAward from GvrCheckpointData.hoo), it ends races on its own on top of the race's own time limit (GRaceStatus update)
-		GVRRaceLogicPatches.Record(0x5FEA47, 5, [] { injector::MakeNOP(0x5FEA47, 5, true); });
+		GVRRaceLogicPatches.Record(ADDR(0x5FEA47), 5, [] { injector::MakeNOP(ADDR(0x5FEA47), 5, true); });
 
 		// Don't show GVR's "You did not finish" sign after a finished race, GVR only counts its own finish checkpoint banner (PostRaceResultsScreen)
-		GVRRaceLogicPatches.Record(0x586778, 5, [] { injector::MakeCALL(0x586778, GVRPostRaceResults_PlayerFinished_Hook, true); });
+		GVRRaceLogicPatches.Record(ADDR(0x586778), 5, [] { injector::MakeCALL(ADDR(0x586778), GVRPostRaceResults_PlayerFinished_Hook, true); });
 	}
 
 	// Set up car lots, shops, safehouses, speedtraps, finish lines, encounter targets and other world triggers like PC (GTrigger::GTrigger)
-	if (PCTriggers) GVRRaceLogicPatches.Record(0x5ED6CB, 5, [] { injector::MakeJMP(0x5ED6CB, GTrigger_SetupTemplateCodeCave, true); });
+	if (PCTriggers) GVRRaceLogicPatches.Record(ADDR(0x5ED6CB), 5, [] { injector::MakeJMP(ADDR(0x5ED6CB), GTrigger_SetupTemplateCodeCave, true); });
 
 	// Show every tollbooth's icon in the loaded part of the map. Commented out: the icons show up without it
 //	if (TollboothIconFix)
@@ -346,29 +355,29 @@ int Init()
 	if (PCRaceProgress)
 	{
 		// Use EA's race route metrics instead of GVR's (lap count and looping flag from the race parameters, circuit segments, lap offsets)
-		injector::MakeCALL(0x608DFB, GRaceStatus_DetermineRaceLength_Hook, true); // Game_StartRace
-		injector::MakeCALL(0x5FBEFA, GRaceParameters_GenerateIndex_NumLapsCodeCave, true); // GRaceParameters::GenerateIndex: number of laps from the race parameters like PC, not the GVR checkpoint data
-		injector::MakeCALL(0x5FC062, GRaceParameters_GenerateIndex_IsLoopingRaceCodeCave, true); injector::MakeNOP(0x5FC067, 1, true); // and the looping race flag
-		HookReferences(hb_GRaceStatus_DetermineRaceLength, 0x5F8EF0, GRaceStatus_DetermineRaceLength, GRaceStatus_DetermineRaceLength_Calls);
-		injector::MakeCALL(0x5F2C1A, RouteNode_SetRaceDistanceCodeCave, true); // GRaceStatus::DetermineSegmentLength
-		injector::MakeJMP(0x5F2748, GRaceStatus_DetermineSegmentLength_RouteCountCodeCave, true); // and its road segment copy (overflowed with EA's segments)
-		HookReferences(hb_GRaceStatus_GetSegmentLength, 0x5F9B10, GRaceStatus_GetSegmentLength, GRaceStatus_GetSegmentLength_Calls);
-		HookReferences(hb_GRaceStatus_GetLapLength, 0x5F9B90, GRaceStatus_GetLapLength, GRaceStatus_GetLapLength_Calls);
+		injector::MakeCALL(ADDR(0x608DFB), GRaceStatus_DetermineRaceLength_Hook, true); // Game_StartRace
+		injector::MakeCALL(ADDR(0x5FBEFA), GRaceParameters_GenerateIndex_NumLapsCodeCave, true); // GRaceParameters::GenerateIndex: number of laps from the race parameters like PC, not the GVR checkpoint data
+		injector::MakeCALL(ADDR(0x5FC062), GRaceParameters_GenerateIndex_IsLoopingRaceCodeCave, true); injector::MakeNOP(ADDR(0x5FC067), 1, true); // and the looping race flag
+		HookReferences(hb_GRaceStatus_DetermineRaceLength, ADDR(0x5F8EF0), GRaceStatus_DetermineRaceLength, GRaceStatus_DetermineRaceLength_Calls);
+		injector::MakeCALL(ADDR(0x5F2C1A), RouteNode_SetRaceDistanceCodeCave, true); // GRaceStatus::DetermineSegmentLength
+		injector::MakeJMP(ADDR(0x5F2748), GRaceStatus_DetermineSegmentLength_RouteCountCodeCave, true); // and its road segment copy (overflowed with EA's segments)
+		HookReferences(hb_GRaceStatus_GetSegmentLength, ADDR(0x5F9B10), GRaceStatus_GetSegmentLength, GRaceStatus_GetSegmentLength_Calls);
+		HookReferences(hb_GRaceStatus_GetLapLength, ADDR(0x5F9B90), GRaceStatus_GetLapLength, GRaceStatus_GetLapLength_Calls);
 
 		// Compute the race completion percentage like PC: from the route distance, not from GVR banners and the last triggered checkpoint (GRacerInfo::Update)
-		injector::MakeCALL(0x5FAEA0, GRaceStatus_GetRouteLapLength, true);
-		injector::MakeCALL(0x5FB06E, GRacerInfo_GetDistToNextCheckpoint_Hook, true);
-		injector::MakeCALL(0x5FB096, GRaceStatus_UpdatePctRaceComplete_Hook, true);
+		injector::MakeCALL(ADDR(0x5FAEA0), GRaceStatus_GetRouteLapLength, true);
+		injector::MakeCALL(ADDR(0x5FB06E), GRacerInfo_GetDistToNextCheckpoint_Hook, true);
+		injector::MakeCALL(ADDR(0x5FB096), GRaceStatus_UpdatePctRaceComplete_Hook, true);
 	}
 
 	// Spawn the player's crew wingman in crew races and the crew tutorial (GVR removed it from Game_InitRacers)
-	if (SpawnWingmen) injector::MakeCALL(0x619EB0, Game_InitRacers_SpawnWingmen, true);
+	if (SpawnWingmen) injector::MakeCALL(ADDR(0x619EB0), Game_InitRacers_SpawnWingmen, true);
 
 	// Restore Lua Game.SetRacerGoal (GVR bound it to a nullsub), racers need it to count as racing (crew blocker targets)
-	if (RacerGoals) injector::WriteMemory(0x61AF5C, Game_SetRacerGoal, true);
+	if (RacerGoals) injector::WriteMemory(ADDR(0x61AF5C), Game_SetRacerGoal, true);
 
 	// Restore Lua bindings GVR replaced with an empty function (LuaBindery::BindCustomMethods)
-	if (FinishCamera) injector::WriteMemory(0x61B07A, Game_PlayFinishCamera, true); // Game.PlayFinishCamera
+	if (FinishCamera) injector::WriteMemory(ADDR(0x61B07A), Game_PlayFinishCamera, true); // Game.PlayFinishCamera
 	if (FinishCamera) injector::MakeJMP(CANIMCHOOSER_COMPAREFINISHCAMNIS_WON, CompareFinishCamNIS_WonCodeCave, true); // Pick winning cameras when the player's crew won (CAnimChooser::CompareFinishCamNIS)
 	if (FinalizeRaceStats)
 	{
@@ -396,115 +405,121 @@ int Init()
 	if (CrewVehicleLoadedFix) injector::WriteMemory(LUABINDERY_ISCREWVEHICLELOADED_PUSH, Game_IsCrewVehicleLoaded, true); // Game.IsCrewVehicleLoaded
 
 	// Don't replace the race intro NIS with a GVR one picked by car count (INTRO12, INTRO01NG02...), use the one the race asks for like PC (CAnimChooser::ChooseAnim)
-	if (PCIntroNIS) injector::MakeNOP(0x44A8E5, 13, true);
+	if (PCIntroNIS) injector::MakeNOP(ADDR(0x44A8E5), 13, true);
 
 	if (ReturnToFrontEnd)
 	{
+#ifndef CARBONRELEASE_JUNE // The June exe does these like PC
 		// EAXSound::UnloadInGame: only reset the sound state managers like PC, GVR deletes them too.
 		// They're only created on boot (the arcade never goes back in game after unloading), so the next in-game load crashed (StartNewGamePlay, NULL player car state manager).
-		injector::MakeJMP(0x4E568B, 0x4E569D, true);
+		injector::MakeJMP(ADDR(0x4E568B), ADDR(0x4E569D), true);
 
 		// Fix crash loading the frontend after a race: GVR's IDynamicMixer::DestroyInstance (track unload) also frees the mix master (dword_A01BB0), only the boot init creates it again
 		// PC (sub_54D450) only destroys the mix map, keep the master
-		injector::MakeNOP(0x507A50, 10, true); // dword_A01BB0 = 0
-		injector::MakeJMP(0x507A6C, 0x507A7A, true); // Free
+		injector::MakeNOP(ADDR(0x507A50), 10, true); // dword_A01BB0 = 0
+		injector::MakeJMP(ADDR(0x507A6C), ADDR(0x507A7A), true); // Free
+#endif
 
 		// Keep the visual treatment (vignette) object after a race like PC, GVR frees it on track unload because the cabinet quits after a race. The front end renderer crashes without it (TrackLoader::Unload)
-		injector::MakeNOP(0x650FDE, 5, true);
+		injector::MakeNOP(ADDR(0x650FDE), 5, true);
 
 		// Go back to the front end after quitting a race like PC, GVR only unloads the track and region and stays on a black screen (FEManager quit to FE)
-		hb_UnloadTrackAndRegion.fun = injector::MakeCALL(0x549F4C, UnloadTrackAndRegion_Hook, true).get();
+		hb_UnloadTrackAndRegion.fun = injector::MakeCALL(ADDR(0x549F4C), UnloadTrackAndRegion_Hook, true).get();
 
 		// Keep the track streaming memory pool after a race like PC, GVR deletes it on region unload and it's only created at boot. The front end loads into it (RegionLoader::Unload)
-		injector::MakeNOP(0x653351, 5, true);
+		injector::MakeNOP(ADDR(0x653351), 5, true);
 
+#ifndef CARBONRELEASE_JUNE
 		// Keep the sound interfaces (.csi files: engines, skids, sirens, turbo...) registered after a race like PC, GVR frees them (EAXSound::UnloadInGame -> sub_4E3C40).
 		// Only the boot load (0x4E68F0) reads them, so every sound that uses them was gone after the first return to the front end
-		injector::MakeNOP(0x4E5727, 5, true);
+		injector::MakeNOP(ADDR(0x4E5727), 5, true);
+#endif
 
 		// Keep DYNTEX.BIN open after a race like PC (0x6B7CB8) and only unload its textures. GVR closes it and only the boot opens it,
 		// so loading tips had no picture after the first return to the front end (RegionLoader::Unload)
-		injector::MakeCALL(0x653278, 0x514F70, true); // eUnloadStreamingTexturePack -> eUnloadAllStreamingTextures
+		injector::MakeCALL(ADDR(0x653278), ADDR(0x514F70), true); // eUnloadStreamingTexturePack -> eUnloadAllStreamingTextures
 
+#ifndef CARBONRELEASE_JUNE
 		// Keep the front end's language file on region unload like PC: LoadLanguageResources(true, false, false, false), GVR passes false (RegionLoader::Unload)
-		injector::WriteMemory<DWORD>(0x653355, 0x6A535353, true); // push ebx x3, push 1
-		injector::WriteMemory<BYTE>(0x653359, 1, true);
+		injector::WriteMemory<DWORD>(ADDR(0x653355), 0x6A535353, true); // push ebx x3, push 1
+		injector::WriteMemory<BYTE>(ADDR(0x653359), 1, true);
+#endif
 	}
 
 	// Clear GVR's player finished flag when a race or free roam starts, it holds the brakes after a race (GRaceStatus::SetRacing)
 	// Remove the GVR loading bar when going to free roam, GVR only removes it when an NIS starts (GRaceStatus::SetRoaming)
-	if (ReleaseBrakesAfterRace || DebugLogEnabled) hb_GRaceStatus_SetRacing.fun = injector::MakeCALL(0x608CA4, GRaceStatus_SetRacing_Hook, true).get();
-	if (ReleaseBrakesAfterRace || FreeRoamLoadingFix || DebugLogEnabled) hb_SetRoaming_ELoadingScreenOff.fun = injector::MakeCALL(0x5F8934, SetRoaming_ELoadingScreenOff_Hook, true).get();
+	if (ReleaseBrakesAfterRace || DebugLogEnabled) hb_GRaceStatus_SetRacing.fun = injector::MakeCALL(ADDR(0x608CA4), GRaceStatus_SetRacing_Hook, true).get();
+	if (ReleaseBrakesAfterRace || FreeRoamLoadingFix || DebugLogEnabled) hb_SetRoaming_ELoadingScreenOff.fun = injector::MakeCALL(ADDR(0x5F8934), SetRoaming_ELoadingScreenOff_Hook, true).get();
 
 	if (DebugLogEnabled && AudioTrace) AudioTrace_Install(); // TEMPORARY: audio files opened, files missing
 	if (DebugLogEnabled)
 	{
-		hb_PVehicle_SetDriverStyle.fun = injector::ReadMemory<decltype(hb_PVehicle_SetDriverStyle.fun)>(0x8E3B28, true);
-		injector::WriteMemory(0x8E3B28, PVehicle_SetDriverStyle_Log, true); // TEMPORARY: drift driver style log
-		hb_INIS_Construct.fun = injector::MakeCALL(0x70D61E, INIS_Construct_Log, true).get(); // TEMPORARY: NIS creation log
-		HookReferences(hb_cFEng_QueuePackageMessage, 0x5938E0, cFEng_QueuePackageMessage_LogHook, cFEng_QueuePackageMessage_Calls); // TEMPORARY: package message log
-		HookReferences(hb_GamePrintf_459B60, 0x459B60, GamePrintf_Log, GamePrintf_459B60_Calls); // TEMPORARY: game printf log
-		HookReferences(hb_GamePrintf_7954E0, 0x7954E0, GamePrintf_Log, GamePrintf_7954E0_Calls); // TEMPORARY: game printf log
+		hb_PVehicle_SetDriverStyle.fun = injector::ReadMemory<decltype(hb_PVehicle_SetDriverStyle.fun)>(ADDR(0x8E3B28), true);
+		injector::WriteMemory(ADDR(0x8E3B28), PVehicle_SetDriverStyle_Log, true); // TEMPORARY: drift driver style log
+		hb_INIS_Construct.fun = injector::MakeCALL(ADDR(0x70D61E), INIS_Construct_Log, true).get(); // TEMPORARY: NIS creation log
+		HookReferences(hb_cFEng_QueuePackageMessage, ADDR(0x5938E0), cFEng_QueuePackageMessage_LogHook, cFEng_QueuePackageMessage_Calls); // TEMPORARY: package message log
+		HookReferences(hb_GamePrintf_459B60, ADDR(0x459B60), GamePrintf_Log, GamePrintf_459B60_Calls); // TEMPORARY: game printf log
+		HookReferences(hb_GamePrintf_7954E0, ADDR(0x7954E0), GamePrintf_Log, GamePrintf_7954E0_Calls); // TEMPORARY: game printf log
 	}
 
 	// Pause the input during loading and scenes like PC (SimSystem::UpdateState)
 	if (PCInputPausing) SimSystem_InputPausing_Install();
 
 	// Shift to reverse when braking at a stop like PC (AIVehicleHuman::DoAutoReverse)
-	if (AutoReverse) HookReferences(hb_AIVehicleHuman_DoAutoReverse, 0x410E40, AIVehicleHuman_DoAutoReverse, AIVehicleHuman_DoAutoReverse_Calls);
+	if (AutoReverse) HookReferences(hb_AIVehicleHuman_DoAutoReverse, ADDR(0x410E40), AIVehicleHuman_DoAutoReverse, AIVehicleHuman_DoAutoReverse_Calls);
 
 	// Enable the speedbreaker like PC (DALVehicle::GetInt, 2033)
-	if (SpeedBreaker) injector::MakeJMP(0x4A2AB6, DALVehicle_GetInt_SpeedBreakerCodeCave, true);
+	if (SpeedBreaker) injector::MakeJMP(ADDR(0x4A2AB6), DALVehicle_GetInt_SpeedBreakerCodeCave, true);
 
 	// Stop the car after a reset like PC, GVR gives it 22.35 m/s (~80 km/h) to keep the cabinet moving (ResetCar, sub_6ADC10)
-	if (StopCarOnReset) injector::MakeNOP(0x6ADC60, 16, true);
+	if (StopCarOnReset) injector::MakeNOP(ADDR(0x6ADC60), 16, true);
 
 	// Show the PC post race results instead of the GVR results card, record Arcade Career completion
-	if (PCPostRaceResults || ArcadeCareerEnabled) HookReferences(hb_FE_ShowPostRaceScreen, 0x60F0C0, FE_ShowPostRaceScreen_Hook, FE_ShowPostRaceScreen_Calls);
+	if (PCPostRaceResults || ArcadeCareerEnabled) HookReferences(hb_FE_ShowPostRaceScreen, ADDR(0x60F0C0), FE_ShowPostRaceScreen_Hook, FE_ShowPostRaceScreen_Calls);
 
 	if (PCPostRaceResults)
 	{
 
 		// Always push the post race state manager on results requests, GVR only does it once for online races (FEManager::OnPauseRequest)
-		injector::MakeNOP(0x558075, 6, true);
-		injector::MakeNOP(0x558082, 6, true);
+		injector::MakeNOP(ADDR(0x558075), 6, true);
+		injector::MakeNOP(ADDR(0x558082), 6, true);
 
 		// Show PC's results screen (FePostRaceResults.fng) instead of GVR's card when the PC package is in the game files
-		HookReferences(hb_GetPostRaceResultsPackageName, 0x640690, GetPostRaceResultsPackageName_Hook, GetPostRaceResultsPackageName_Calls);
-		HookReferences(hb_FePostRaceResults_Setup, 0x586160, FePostRaceResults_Setup_Hook, FePostRaceResults_Setup_Calls);
+		HookReferences(hb_GetPostRaceResultsPackageName, ADDR(0x640690), GetPostRaceResultsPackageName_Hook, GetPostRaceResultsPackageName_Calls);
+		HookReferences(hb_FePostRaceResults_Setup, ADDR(0x586160), FePostRaceResults_Setup_Hook, FePostRaceResults_Setup_Calls);
 		hb_FePostRaceResults_NotificationMessage.fun = injector::ReadMemory<decltype(hb_FePostRaceResults_NotificationMessage.fun)>(FEPOSTRACERESULTS_VTABLE_NOTIFICATIONMESSAGE, true);
 		injector::WriteMemory(FEPOSTRACERESULTS_VTABLE_NOTIFICATIONMESSAGE, FePostRaceResults_NotificationMessage_Hook, true);
 
 		// Don't quit the game 7.5 seconds after the post race results screen shows up (PostRaceResultsScreen::NotificationMessage)
-		injector::MakeNOP(0x5899B9, 10, true);
-		injector::MakeNOP(0x5899D7, 10, true);
+		injector::MakeNOP(ADDR(0x5899B9), 10, true);
+		injector::MakeNOP(ADDR(0x5899D7), 10, true);
 	}
 
 	// Don't load GvrTuning\AIListCareer.ini and GvrTuning\presetcars.ini, so race opponents get the race's opponent car like PC instead of a random upgraded GVR AI preset car (GRacerInfo::CreateVehicle)
-	if (DisableAIPresetIni) injector::MakeJMP(0x5E2BD8, 0x5E2C6A, true);
+	if (DisableAIPresetIni) injector::MakeJMP(ADDR(0x5E2BD8), ADDR(0x5E2C6A), true);
 
 	// Don't load GvrTuning\AIAction*.ini (Boss, BossFT, BunnyRabbit, Multiplayer, StayNear), AI actions keep GVR's built-in values (AI action tuning constructor)
-	if (DisableAIActionIni) injector::MakeNOP(0x4350CF, 8, true); // push edx; mov ecx, esi; call LoadTuningIni
+	if (DisableAIActionIni) injector::MakeNOP(ADDR(0x4350CF), 8, true); // push edx; mov ecx, esi; call LoadTuningIni
 
 	// Don't load GvrTuning\steering.ini (force feedback, steering dampener and collision force values)
-	if (DisableSteeringIni) injector::MakeNOP(0x63CC36, 5, true);
+	if (DisableSteeringIni) injector::MakeNOP(ADDR(0x63CC36), 5, true);
 
 	// Don't load GvrTuning\caroverride*.ini or apply the car overrides, use the car's own handling like PC. GVR swaps every car's attributes for the DB9's (car_override) and raises the grip, which also kills drifting (PVehicle::Construct)
 	if (DisableCarOverrideIni == CAROVERRIDE_DISABLED)
 	{
-		injector::MakeJMP(0x6965FC, 0x69663E, true); // GvrLoadCarOverrides
-		injector::MakeJMP(0x696D85, 0x696DEB, true); // Apply overrides to attributes
+		injector::MakeJMP(ADDR(0x6965FC), ADDR(0x69663E), true); // GvrLoadCarOverrides
+		injector::MakeJMP(ADDR(0x696D85), ADDR(0x696DEB), true); // Apply overrides to attributes
 		GvrCarOverrides_Reset(); // The loader sets these defaults
 	}
 
 	// Don't load the CustomCars lookup inis (PVehicle::Construct and GVR's command line car customization)
-	if (DisableBodyLookupIni) { injector::MakeNOP(0x696645, 5, true); injector::MakeNOP(0x68B34E, 5, true); } // bodylookup.ini
-	if (DisablePaintLookupIni) { injector::MakeNOP(0x69664A, 5, true); injector::MakeNOP(0x68B353, 5, true); } // paintlookup.ini
-	if (DisableTireLookupIni) { injector::MakeNOP(0x69664F, 5, true); injector::MakeNOP(0x68B358, 5, true); } // tirelookup.ini
-	if (DisableVinylLookupIni) injector::WriteMemoryRaw(0x68B69B, (void*)"\x33\xC0\x90\x90\x90", 5, true); // vinyllookup%d.ini: xor eax, eax (not found)
+	if (DisableBodyLookupIni) { injector::MakeNOP(ADDR(0x696645), 5, true); injector::MakeNOP(ADDR(0x68B34E), 5, true); } // bodylookup.ini
+	if (DisablePaintLookupIni) { injector::MakeNOP(ADDR(0x69664A), 5, true); injector::MakeNOP(ADDR(0x68B353), 5, true); } // paintlookup.ini
+	if (DisableTireLookupIni) { injector::MakeNOP(ADDR(0x69664F), 5, true); injector::MakeNOP(ADDR(0x68B358), 5, true); } // tirelookup.ini
+	if (DisableVinylLookupIni) injector::WriteMemoryRaw(ADDR(0x68B69B), (void*)"\x33\xC0\x90\x90\x90", 5, true); // vinyllookup%d.ini: xor eax, eax (not found)
 
 	// Use the drift physics in drift mode like PC, GVR only runs them in its own drift events (DAL 3012 == 5) or with its allowdrift tweak (SuspensionRacer::DoDrifting)
-	if (PCDriftPhysics) injector::WriteMemory<BYTE>(0x6B2023, 0xEB, true); // jnz -> jmp
+	if (PCDriftPhysics) injector::WriteMemory<BYTE>(ADDR(0x6B2023), 0xEB, true); // jnz -> jmp
 	if (DriftOpponents) // AI drift scores, the drift leaderboard lists three AI drifters like PC
 	{
 		const BYTE AIOpponents[] = { 0x66, 0xC7, 0x46, 0x08, 0x01, 0x00 };
@@ -542,9 +557,9 @@ int Init()
 	// Set the PC default joystick bindings, GVR replaced the function with an empty one and removed it from the device init
 	if (PCJoystickDefaults)
 	{
-		injector::MakeJMP(0x63211C, GameDevice_InitJoystickCodeCave, true); // GameDevice::GameDevice joystick loop
-		injector::MakeCALL(0x4874DA, GameDevice_SetJoystickDefaultBindings, true); // Options reset
-		injector::MakeCALL(0x56E7A9, GameDevice_SetJoystickDefaultBindings, true); // Controller config: restore defaults
+		injector::MakeJMP(ADDR(0x63211C), GameDevice_InitJoystickCodeCave, true); // GameDevice::GameDevice joystick loop
+		injector::MakeCALL(ADDR(0x4874DA), GameDevice_SetJoystickDefaultBindings, true); // Options reset
+		injector::MakeCALL(ADDR(0x56E7A9), GameDevice_SetJoystickDefaultBindings, true); // Controller config: restore defaults
 	}
 
 	if (AssignControls) GameDevice_AssignControls_Install();
@@ -555,7 +570,7 @@ int Init()
 	// Show the profile name instead of the GVR cabinet name ("NEED CAB NUM")
 	if (PlayerName)
 	{
-		HookReferences(hb_GetPlayerName, 0x6405B0, GetPlayerName_Hook, GetPlayerName_Calls);
+		HookReferences(hb_GetPlayerName, ADDR(0x6405B0), GetPlayerName_Hook, GetPlayerName_Calls);
 		injector::MakeCALL(DRIFTSCORING_RESET_ADDPLAYER_CALL, DriftScoring_AddPlayer_Hook, true); // The drift leaderboard's player
 	}
 
@@ -622,7 +637,7 @@ int Init()
 		}
 	}
 	// Don't show the GVR time left counter (GVR_TIMELEFT) (HUD race timers update)
-	if (HideGVRTimer) GVRRaceLogicPatches.Record(0x57F917, 5, [] { injector::MakeJMP(0x57F917, 0x57FB19, true); }); // Shown in Arcade Career races with GVR's race logic
+	if (HideGVRTimer) GVRRaceLogicPatches.Record(ADDR(0x57F917), 5, [] { injector::MakeJMP(ADDR(0x57F917), ADDR(0x57FB19), true); }); // Shown in Arcade Career races with GVR's race logic
 
 	// PS3's boot sequence: loading_boot.fng while GLOBALB loads (InitializeEverything), PS3's boot flow states (PCBootFlowStateManager::AddPlatformStates)
 	if (UseConsoleBootSequence)
@@ -653,7 +668,11 @@ int Init()
 	}
 	// GVR's _wide loading screens and boot loading bar place: the cabinet's -width with FixHUD = 0, the widescreen option with FixHUD = 1 and 2 (a display option, -race too)
 	{
-		for (auto [Check, Wide, Narrow] : { std::tuple<DWORD, DWORD, DWORD>{ GVRLOADINGSCREEN_WIDE_CHECK, GVRLOADINGSCREEN_WIDE, GVRLOADINGSCREEN_NARROW }, { GVRLOADINGBAR_WIDE_CHECK, GVRLOADINGBAR_WIDE, GVRLOADINGBAR_NARROW } })
+		for (auto [Check, Wide, Narrow] : { std::tuple<DWORD, DWORD, DWORD>{ GVRLOADINGSCREEN_WIDE_CHECK, GVRLOADINGSCREEN_WIDE, GVRLOADINGSCREEN_NARROW },
+#ifndef CARBONRELEASE_JUNE // The June exe only has one place for the bar
+			{ GVRLOADINGBAR_WIDE_CHECK, GVRLOADINGBAR_WIDE, GVRLOADINGBAR_NARROW }
+#endif
+			})
 		{
 			// call IsLoadingScreenWide; test al, al; jz Narrow; jmp Wide
 			injector::MakeCALL(Check, IsLoadingScreenWide, true);
@@ -667,23 +686,23 @@ int Init()
 	if (FreeRoamLoadingFix)
 	{
 		// Count a destroyed loading screen as faded out, free roam pops it before it fades and the game waited for it forever (LoadingScreenBase::~LoadingScreenBase)
-		hb_LoadingScreenBase_Destructor.fun = injector::MakeCALL(0x58E073, LoadingScreenBase_Destructor_Hook, true).get();
-		injector::MakeCALL(0x58E2CE, LoadingScreenBase_Destructor_Hook, true);
-		injector::MakeCALL(0x58E45D, LoadingScreenBase_Destructor_Hook, true);
+		hb_LoadingScreenBase_Destructor.fun = injector::MakeCALL(ADDR(0x58E073), LoadingScreenBase_Destructor_Hook, true).get();
+		injector::MakeCALL(ADDR(0x58E2CE), LoadingScreenBase_Destructor_Hook, true);
+		injector::MakeCALL(ADDR(0x58E45D), LoadingScreenBase_Destructor_Hook, true);
 	}
 
 	// Wingman and wingman target icons above cars, drafting slipstream effect, BOSS icon over the game's bosses (DrawCar::OnService)
 	if (WingmanIcons != WINGMANICONS_GVR || BossIcon != BOSSICON_GVR)
 	{
-		hb_DrawCar_OnService.fun = injector::ReadMemory<decltype(hb_DrawCar_OnService.fun)>(0x8E5FCC, true);
-		injector::WriteMemory(0x8E5FCC, DrawCar_OnService_Hook, true);
-		injector::WriteMemory(0x8E60BC, DrawCar_OnService_Hook, true);
-		injector::MakeCALL(0x6BA3AC, DrawCar_OnService_Hook, true);
+		hb_DrawCar_OnService.fun = injector::ReadMemory<decltype(hb_DrawCar_OnService.fun)>(ADDR(0x8E5FCC), true);
+		injector::WriteMemory(ADDR(0x8E5FCC), DrawCar_OnService_Hook, true);
+		injector::WriteMemory(ADDR(0x8E60BC), DrawCar_OnService_Hook, true);
+		injector::MakeCALL(ADDR(0x6BA3AC), DrawCar_OnService_Hook, true);
 	}
 
 	// Restore the crew meter (activate crew button) and split time HUD features GVR removed (FEngHud::DetermineHudFeatures)
 	if (PCHUDHurryTimer) injector::MakeCALL(TIMEEXTENSION_UPDATE_RACETIME_CALL, TimeExtension_Update_GetRaceTime_Hook, true); // and the HURRY flasher in Arcade Career races (feature below)
-	if (CrewMeterAndSplitTimes || PCHUDHurryTimer || DebugLogEnabled) hb_FEngHud_DetermineHudFeatures.fun = injector::MakeCALL(0x58D8EB, FEngHud_DetermineHudFeatures_Hook, true).get();
+	if (CrewMeterAndSplitTimes || PCHUDHurryTimer || DebugLogEnabled) hb_FEngHud_DetermineHudFeatures.fun = injector::MakeCALL(ADDR(0x58D8EB), FEngHud_DetermineHudFeatures_Hook, true).get();
 	if (CrewMeterAndSplitTimes)
 	{
 		injector::WriteMemory<void*>(SPLITTIME_VTABLE_UPDATE, SplitTime_Update, true); // GVR emptied SplitTime::Update
@@ -710,14 +729,16 @@ int Init()
 	}
 	if (DebugLogEnabled) injector::WriteMemory<void*>(LUA_HUD_SHOWTIMEEXTENSION_PUSH + 1, HUD_ShowTimeExtension_Log, true); // TEMPORARY
 
+#ifndef CARBONRELEASE_JUNE // The June exe doesn't have it
 	// Don't show GVR's motion cabinet prompt (GVR_MOTIONDISABLED) when the seat motion is off (GVR HUD update: show it with false)
-	if (HideMotionPrompt) injector::WriteMemory<BYTE>(0x58864D, 0, true);
+	if (HideMotionPrompt) injector::WriteMemory<BYTE>(ADDR(0x58864D), 0, true);
+#endif
 
 	// "Use NOS" hint (GVR_NOS_READY): off, or only for cars with NOS (GVR HUD update, the racing check before the 40 second timer)
-	if (NOSHint != NOSHINT_ALWAYS) hb_HUD_IsRacing.fun = injector::MakeCALL(0x588A3E, HUD_NOSHint_IsRacing_Hook, true).get();
+	if (NOSHint != NOSHINT_ALWAYS) hb_HUD_IsRacing.fun = injector::MakeCALL(ADDR(0x588A3E), HUD_NOSHint_IsRacing_Hook, true).get();
 
 	// Don't fly in the race progress (%_COMPLETED) at 90% (Tachometer update: always take the "below 90%" branch)
-	if (HideProgressFlyIn) injector::WriteMemory<BYTE>(0x57EC52, 0xEB, true);
+	if (HideProgressFlyIn) injector::WriteMemory<BYTE>(ADDR(0x57EC52), 0xEB, true);
 
 	// --- Profile ---
 
@@ -725,7 +746,7 @@ int Init()
 	if (EnableMemcard) injector::WriteMemory<int>(_IsMemcardEnabled, 1, true);
 
 	// Save profiles to Documents\<SaveFolder> (NFS Carbon Arcade) instead of Documents\NFS Carbon, the save formats aren't compatible with PC (PCMemcardManager::OnBootupCheckDone)
-	if (EnableMemcard) injector::MakeCALL(0x6D01D6, GetSaveFolderName_Hook, true);
+	if (EnableMemcard) injector::MakeCALL(ADDR(0x6D01D6), GetSaveFolderName_Hook, true);
 
 	if (EnableMemcard && ProfileFixes)
 	{
@@ -755,10 +776,10 @@ int Init()
 	// Fix random crash/quit when loading a profile: give binary save blocks a stable key (their name hash) instead of uninitialized memory (MemcardManager::AddBinarySavable)
 	if (ProfileLoadCrashFix)
 	{
-		hb_MemcardManager_AddBinarySavable.fun = injector::MakeCALL(0x53F1B1, MemcardManager_AddBinarySavable_Hook, true).get();
-		injector::MakeCALL(0x53F20D, MemcardManager_AddBinarySavable_Hook, true); // FEPlayerCarDB
-		injector::MakeCALL(0x53F29D, MemcardManager_AddBinarySavable_Hook, true); // GameplayData
-		injector::MakeCALL(0x53F34D, MemcardManager_AddBinarySavable_Hook, true); // RaceData
+		hb_MemcardManager_AddBinarySavable.fun = injector::MakeCALL(ADDR(0x53F1B1), MemcardManager_AddBinarySavable_Hook, true).get();
+		injector::MakeCALL(ADDR(0x53F20D), MemcardManager_AddBinarySavable_Hook, true); // FEPlayerCarDB
+		injector::MakeCALL(ADDR(0x53F29D), MemcardManager_AddBinarySavable_Hook, true); // GameplayData
+		injector::MakeCALL(ADDR(0x53F34D), MemcardManager_AddBinarySavable_Hook, true); // RaceData
 	}
 
 	// Don't unlock everything by default like PC, GVR sets it so the career menu shows Resume Career before the career is started, among other things (UnlockAllThings)
@@ -771,7 +792,7 @@ int Init()
 	// Collector's Edition: bonus cars, challenge series events, vinyls and starting cash (with ForceCollectorsEdition, or if InGameC.bun is there)
 	if (ForceCollectorsEdition || (!HasRaceArgument && HasCollectorsEditionFile())) injector::WriteMemory<BYTE>(_IsCollectorsEdition, 1, true);
 
-	hb_GManager_RefreshRandomEncounterIcons.fun = injector::MakeCALL(0x63C710, GManager_RefreshRandomEncounterIcons_Hook, true).get(); // Temporary diagnostic, encounter finish lines
+	hb_GManager_RefreshRandomEncounterIcons.fun = injector::MakeCALL(ADDR(0x63C710), GManager_RefreshRandomEncounterIcons_Hook, true).get(); // Temporary diagnostic, encounter finish lines
 
 	// Debug car customize in the main menu, CAR(DEBUG) (FEDebugCarStateManager, UI_DebugCarCustomize.fng): the debug build's switch, everything else is still in the game
 	if (DebugCarCustomize)
@@ -779,17 +800,17 @@ int Init()
 		injector::WriteMemory<BYTE>(_EnableDebugCarCustomize, 1, true);
 		FEManager_OnPadButton_Original = injector::ReadMemory<decltype(FEManager_OnPadButton_Original)>(_FEManager_vtable + 0x8, true);
 		injector::WriteMemory<void*>(_FEManager_vtable + 0x8, FEManager_OnPadButton_Hook, true); // FEManager vtable, PAD_BUTTON0 toggles the help list
-		hb_FEString_GetLabelString.fun = injector::MakeCALL(0x53B26A, FEString_GetLabelString_Hook, true).get(); // FEString label text, the title keeps its FNG text
-		hb_FEString_GetUnlocalizedString.fun = injector::MakeCALL(0x53B2A5, FEString_GetUnlocalizedString_Hook, true).get();
+		hb_FEString_GetLabelString.fun = injector::MakeCALL(ADDR(0x53B26A), FEString_GetLabelString_Hook, true).get(); // FEString label text, the title keeps its FNG text
+		hb_FEString_GetUnlocalizedString.fun = injector::MakeCALL(ADDR(0x53B2A5), FEString_GetUnlocalizedString_Hook, true).get();
 	}
 
 	if (DefaultCarStable)
 	{
 		// Build the default car stable for new profiles like PC (UserProfile::Default doesn't call FEPlayerCarDB::Default)
-		hb_UserProfile_DefaultQuickRaceSettings.fun = injector::MakeCALL(0x4A2D73, UserProfile_DefaultQuickRaceSettings_Hook, true).get();
+		hb_UserProfile_DefaultQuickRaceSettings.fun = injector::MakeCALL(ADDR(0x4A2D73), UserProfile_DefaultQuickRaceSettings_Hook, true).get();
 
 		// Make sure the default car (DAL 7008) exists in the stable, it's used when starting the career prologue
-		HookReferences(hb_FEPlayerCarDB_GetDefaultCar, 0x4845C0, FEPlayerCarDB_GetDefaultCar_Hook, FEPlayerCarDB_GetDefaultCar_Calls);
+		HookReferences(hb_FEPlayerCarDB_GetDefaultCar, ADDR(0x4845C0), FEPlayerCarDB_GetDefaultCar_Hook, FEPlayerCarDB_GetDefaultCar_Calls);
 	}
 
 	// --- Video settings ---
@@ -797,8 +818,8 @@ int Init()
 	// Keep user files (saves, settings file) in a folder of the game folder (PCMemcardManager, SHGetFolderPathA)
 	if (!GetCustomUserFilesDirectory().empty())
 	{
-		hb_SHGetFolderPathA.fun = injector::ReadMemory<decltype(hb_SHGetFolderPathA.fun)>(0x8A83E8, true);
-		injector::WriteMemory<void*>(0x8A83E8, SHGetFolderPathA_Hook, true);
+		hb_SHGetFolderPathA.fun = injector::ReadMemory<decltype(hb_SHGetFolderPathA.fun)>(ADDR(0x8A83E8), true);
+		injector::WriteMemory<void*>(ADDR(0x8A83E8), SHGetFolderPathA_Hook, true);
 	}
 
 	// Camera shake (Camera::ApplyNoise), GVR removed it
@@ -817,7 +838,7 @@ int Init()
 	// Event ID of the selected event in the world map's top right corner: WorldMapMain.fng, EVENT_ID.
 	if (ShowEventID)
 	{
-		HookReferences(hb_WorldMap_SetInfoGroupData, 0x55F7C0, WorldMap_SetInfoGroupData_Hook, WorldMap_SetInfoGroupData_Calls);
+		HookReferences(hb_WorldMap_SetInfoGroupData, ADDR(0x55F7C0), WorldMap_SetInfoGroupData_Hook, WorldMap_SetInfoGroupData_Calls);
 		injector::MakeJMP(WORLDMAP_SETINFOGROUPDATA_TRACKMAP, WorldMap_SetInfoGroupData_EventIDCodeCave, true);
 	}
 
@@ -825,7 +846,7 @@ int Init()
 	if (ScreenshotLocation != SCREENSHOTLOCATION_GAME || ScreenshotFormat != SCREENSHOTFORMAT_JPG || ScreenshotDelay > 0) injector::MakeJMP(SAVESCREENSHOT, SaveScreenshot_Hook, true);
 
 	// Strings the language files lack (OPTION_VIDEO_*, GVR_*): the language file's string if it has the key, the built-in or game file text otherwise
-	if (BetterVideoOptions || ArcadeCareerEnabled) HookReferences(hb_GetLocalizedString, 0x5267B0, GetLocalizedString_Hook, GetLocalizedString_Calls);
+	if (BetterVideoOptions || ArcadeCareerEnabled) HookReferences(hb_GetLocalizedString, ADDR(0x5267B0), GetLocalizedString_Hook, GetLocalizedString_Calls);
 
 	// Car loads finish when their geometry pack was already loaded (stuck loading screen)
 	if (CarLoaderHangFix) injector::MakeCALL(CARLOADER_LOADSOLIDPACK_CALL, CarLoader_LoadSolidPack_Hook, true);
@@ -864,13 +885,13 @@ int Init()
 	// Arcade Career: GVR's career events (GvrTuning\CarbonCareer.txt) as a main menu mode in the Challenge Series screen
 	if (ArcadeCareerEnabled)
 	{
-		hb_MainMenu_AddOption.fun = injector::MakeCALL(0x59EA26, MainMenu_AddOption_Hook, true).get(); // FeMainMenu::AddOptions, after Career
-		hb_MainStateManager_HandleOptionSelected.fun = injector::ReadMemory<decltype(hb_MainStateManager_HandleOptionSelected.fun)>(0x8C5334, true);
-		injector::WriteMemory<void*>(0x8C5334, MainStateManager_HandleOptionSelected_Hook, true); // FEMainStateManager vtable
+		hb_MainMenu_AddOption.fun = injector::MakeCALL(ADDR(0x59EA26), MainMenu_AddOption_Hook, true).get(); // FeMainMenu::AddOptions, after Career
+		hb_MainStateManager_HandleOptionSelected.fun = injector::ReadMemory<decltype(hb_MainStateManager_HandleOptionSelected.fun)>(ADDR(0x8C5334), true);
+		injector::WriteMemory<void*>(ADDR(0x8C5334), MainStateManager_HandleOptionSelected_Hook, true); // FEMainStateManager vtable
 		injector::MakeCALL(MAINSTATEMANAGER_START_CHALLENGERETURN_ADDOPTION, MainStateManager_AddChallengeReturnOption_Hook, true);
-		hb_FeChallengeSeries_RefreshChallengeList.fun = injector::MakeCALL(0x5BF67B, FeChallengeSeries_RefreshChallengeList_Hook, true).get(); // FeChallengeSeries::Setup
-		hb_FeChallengeSeries_RefreshHeader.fun = injector::ReadMemory<decltype(hb_FeChallengeSeries_RefreshHeader.fun)>(0x8C7DFC, true);
-		injector::WriteMemory<void*>(0x8C7DFC, FeChallengeSeries_RefreshHeader_Hook, true); // FeChallengeSeries vtable: info panel (car type, stage, car, status), medal images, arrows, frame colors
+		hb_FeChallengeSeries_RefreshChallengeList.fun = injector::MakeCALL(ADDR(0x5BF67B), FeChallengeSeries_RefreshChallengeList_Hook, true).get(); // FeChallengeSeries::Setup
+		hb_FeChallengeSeries_RefreshHeader.fun = injector::ReadMemory<decltype(hb_FeChallengeSeries_RefreshHeader.fun)>(ADDR(0x8C7DFC), true);
+		injector::WriteMemory<void*>(ADDR(0x8C7DFC), FeChallengeSeries_RefreshHeader_Hook, true); // FeChallengeSeries vtable: info panel (car type, stage, car, status), medal images, arrows, frame colors
 		hb_ChallengeSlot_Update.fun = injector::ReadMemory<decltype(hb_ChallengeSlot_Update.fun)>(_ChallengeSlot_Update, true);
 		injector::WriteMemory<void*>(_ChallengeSlot_Update, ChallengeSlot_Update_Hook, true); // Completed tiles and stars without the tier colors
 		injector::MakeCALL(GVRSECTIONLIST_UPDATE_CALL, GvrSectionList_Update_Hook, true); // PreloadSections.bin only for the race it was preloaded for
@@ -891,23 +912,23 @@ int Init()
 		injector::WriteMemory<void*>(FECHALLENGESTATEMANAGER_HANDLEBUTTONPRESSED, ChallengeStateManager_HandleButtonPressed_Hook, true);
 		hb_ChallengeStateManager_HandleChildFlowDone.fun = injector::ReadMemory<decltype(hb_ChallengeStateManager_HandleChildFlowDone.fun)>(FECHALLENGESTATEMANAGER_HANDLECHILDFLOWDONE, true);
 		injector::WriteMemory<void*>(FECHALLENGESTATEMANAGER_HANDLECHILDFLOWDONE, ChallengeStateManager_HandleChildFlowDone_Hook, true);
-		hb_ChallengeStateManager_StartRace.fun = injector::MakeCALL(0x5A5CCD, ChallengeStateManager_StartRace_Hook, true).get(); // FEChallengeStateManager::HandleStateChange
-		hb_RaceStarter_SetPlayerCar.fun = injector::MakeCALL(0x707F42, RaceStarter_SetPlayerCar_Hook, true).get(); // Event cars
-		injector::MakeCALL(0x708114, RaceStarter_SetPlayerCar_Hook, true);
-		hb_GvrCheckpoints_SetupTrack.fun = injector::MakeCALL(0x5F3ACB, GvrCheckpoints_SetupTrack_Hook, true).get(); // No checkpoints: PC race logic
-		hb_RaceStarter_SetStartupRace.fun = injector::MakeCALL(0x747935, RaceStarter_SetStartupRace_Hook, true).get(); // RaceStarter::StartRace
+		hb_ChallengeStateManager_StartRace.fun = injector::MakeCALL(ADDR(0x5A5CCD), ChallengeStateManager_StartRace_Hook, true).get(); // FEChallengeStateManager::HandleStateChange
+		hb_RaceStarter_SetPlayerCar.fun = injector::MakeCALL(ADDR(0x707F42), RaceStarter_SetPlayerCar_Hook, true).get(); // Event cars
+		injector::MakeCALL(ADDR(0x708114), RaceStarter_SetPlayerCar_Hook, true);
+		hb_GvrCheckpoints_SetupTrack.fun = injector::MakeCALL(ADDR(0x5F3ACB), GvrCheckpoints_SetupTrack_Hook, true).get(); // No checkpoints: PC race logic
+		hb_RaceStarter_SetStartupRace.fun = injector::MakeCALL(ADDR(0x747935), RaceStarter_SetStartupRace_Hook, true).get(); // RaceStarter::StartRace
 		if (ACEventOpponents != ACEVENT_OFF) for (DWORD Call : GRaceParameters_GetOpponentChar_Calls) injector::MakeCALL(Call, GRaceParameters_GetOpponentChar_Hook, true); // More opponents than the race's list
-		hb_DALChallenge_GetInt.fun = injector::ReadMemory<decltype(hb_DALChallenge_GetInt.fun)>(0x8B16F4, true);
-		injector::WriteMemory<void*>(0x8B16F4, DALChallenge_GetInt_Hook, true); // DALChallenge vtable
-		hb_DALChallenge_GetFloat.fun = injector::ReadMemory<decltype(hb_DALChallenge_GetFloat.fun)>(0x8B16E4, true);
-		injector::WriteMemory<void*>(0x8B16E4, DALChallenge_GetFloat_Hook, true); // DALChallenge vtable
-		hb_DALChallenge_GetString.fun = injector::ReadMemory<decltype(hb_DALChallenge_GetString.fun)>(0x8B1704, true);
-		injector::WriteMemory<void*>(0x8B1704, DALChallenge_GetString_Hook, true); // DALChallenge vtable
-		hb_DALEvent_GetInt.fun = injector::ReadMemory<decltype(hb_DALEvent_GetInt.fun)>(0x8B0C8C, true);
-		injector::WriteMemory<void*>(0x8B0C8C, DALEvent_GetInt_Hook, true); // DALEvent vtable
-		hb_DALEvent_GetFloat.fun = injector::ReadMemory<decltype(hb_DALEvent_GetFloat.fun)>(0x8B0C7C, true);
-		injector::WriteMemory<void*>(0x8B0C7C, DALEvent_GetFloat_Hook, true); // DALEvent vtable
-		injector::MakeJMP(0x72CD19, SoundAI_WingmanNullCheckCodeCave, true); // Wingman with no voice in Arcade Career races
+		hb_DALChallenge_GetInt.fun = injector::ReadMemory<decltype(hb_DALChallenge_GetInt.fun)>(ADDR(0x8B16F4), true);
+		injector::WriteMemory<void*>(ADDR(0x8B16F4), DALChallenge_GetInt_Hook, true); // DALChallenge vtable
+		hb_DALChallenge_GetFloat.fun = injector::ReadMemory<decltype(hb_DALChallenge_GetFloat.fun)>(ADDR(0x8B16E4), true);
+		injector::WriteMemory<void*>(ADDR(0x8B16E4), DALChallenge_GetFloat_Hook, true); // DALChallenge vtable
+		hb_DALChallenge_GetString.fun = injector::ReadMemory<decltype(hb_DALChallenge_GetString.fun)>(ADDR(0x8B1704), true);
+		injector::WriteMemory<void*>(ADDR(0x8B1704), DALChallenge_GetString_Hook, true); // DALChallenge vtable
+		hb_DALEvent_GetInt.fun = injector::ReadMemory<decltype(hb_DALEvent_GetInt.fun)>(ADDR(0x8B0C8C), true);
+		injector::WriteMemory<void*>(ADDR(0x8B0C8C), DALEvent_GetInt_Hook, true); // DALEvent vtable
+		hb_DALEvent_GetFloat.fun = injector::ReadMemory<decltype(hb_DALEvent_GetFloat.fun)>(ADDR(0x8B0C7C), true);
+		injector::WriteMemory<void*>(ADDR(0x8B0C7C), DALEvent_GetFloat_Hook, true); // DALEvent vtable
+		injector::MakeJMP(ADDR(0x72CD19), SoundAI_WingmanNullCheckCodeCave, true); // Wingman with no voice in Arcade Career races
 	}
 
 	if (DebugLogEnabled) hb_EAXSound_Update.fun = injector::MakeCALL(EAXSOUND_UPDATE_CALL, EAXSound_Update_Hook, true).get(); // Vehicle NaN watch
@@ -934,15 +955,15 @@ int Init()
 		injector::MakeJMP(COLLISIONSWEEP_AI, CollisionSweep_AICodeCave, true);
 	}
 	if (PositionalAudioNaNFix) hb_EAXSound_PanAngle.fun = injector::MakeCALL(EAXSOUND_PANANGLE_CALL, EAXSound_PanAngle_Hook, true).get();
-	if (DoScreenPrintf || DebugLogEnabled) injector::MakeJMP(0x640040, Main_DisplayFrame_DisplayDebugScreenPrints, true); // Main_DisplayFrame tail, DisplayDebugScreenPrints
+	if (DoScreenPrintf || DebugLogEnabled) injector::MakeJMP(ADDR(0x640040), Main_DisplayFrame_DisplayDebugScreenPrints, true); // Main_DisplayFrame tail, DisplayDebugScreenPrints
 	if (DoScreenPrintf)
 	{
 		// ScreenPrintf from the PS3 debug build: debug text on ScreenPrintf.fng ([ScreenPrintf] section)
-		hb_InitializeEverything_UnloadFrontEndVault.fun = injector::MakeCALL(0x652B53, InitializeEverything_UnloadFrontEndVault_Hook, true).get(); // InitScreenPrintf
-		injector::WriteMemory<void*>(0x8BAF3C, cFEngGameInterface_EndPackageRendering_Hook, true); // cFEngGameInterface vtable, ResetScreenPrintf
-		hb_FEString_Render.fun = injector::MakeCALL(0x558C49, FEString_Render_Hook, true).get(); // cFEngRender::RenderObject, skips strings whose font texture is gone
-		if (ScreenPrintfMovies || ScreenPrintfMovieTime) HookReferences(hb_MoviePlayer_Play, 0x53EB20, MoviePlayer_Play_Hook, MoviePlayer_Play_Calls); // FMV name, movie timer
-		if (ScreenPrintfNIS) HookReferences(hb_CAnimScene_UpdateTime, 0x44BEC0, CAnimScene_UpdateTime_Hook, CAnimScene_UpdateTime_Calls); // NIS time, scene, camera track, description
+		hb_InitializeEverything_UnloadFrontEndVault.fun = injector::MakeCALL(ADDR(0x652B53), InitializeEverything_UnloadFrontEndVault_Hook, true).get(); // InitScreenPrintf
+		injector::WriteMemory<void*>(ADDR(0x8BAF3C), cFEngGameInterface_EndPackageRendering_Hook, true); // cFEngGameInterface vtable, ResetScreenPrintf
+		hb_FEString_Render.fun = injector::MakeCALL(ADDR(0x558C49), FEString_Render_Hook, true).get(); // cFEngRender::RenderObject, skips strings whose font texture is gone
+		if (ScreenPrintfMovies || ScreenPrintfMovieTime) HookReferences(hb_MoviePlayer_Play, ADDR(0x53EB20), MoviePlayer_Play_Hook, MoviePlayer_Play_Calls); // FMV name, movie timer
+		if (ScreenPrintfNIS) HookReferences(hb_CAnimScene_UpdateTime, ADDR(0x44BEC0), CAnimScene_UpdateTime_Hook, CAnimScene_UpdateTime_Calls); // NIS time, scene, camera track, description
 		if (ScreenPrintfVehicleSurface)
 		{
 			hb_LocalPlayer_OnCollision.fun = injector::ReadMemory<decltype(hb_LocalPlayer_OnCollision.fun)>(_LocalPlayer_CollisionListener_vtable, true);
@@ -952,8 +973,8 @@ int Init()
 		}
 		if (ScreenPrintfFESounds)
 		{
-			HookReferences(hb_EAXSound_PlayUISoundFX, 0x4CBDA0, EAXSound_PlayUISoundFX_Hook, EAXSound_PlayUISoundFX_Calls); // Menu sounds
-			HookReferences(hb_MenuScreen_BaseNotifySound, 0x530B80, MenuScreen_BaseNotifySound_Hook, MenuScreen_BaseNotifySound_Calls); // FE messages and their sounds
+			HookReferences(hb_EAXSound_PlayUISoundFX, ADDR(0x4CBDA0), EAXSound_PlayUISoundFX_Hook, EAXSound_PlayUISoundFX_Calls); // Menu sounds
+			HookReferences(hb_MenuScreen_BaseNotifySound, ADDR(0x530B80), MenuScreen_BaseNotifySound_Hook, MenuScreen_BaseNotifySound_Calls); // FE messages and their sounds
 		}
 		if (ScreenPrintfLoadingTime)
 		{
@@ -980,56 +1001,56 @@ int Init()
 	{
 		// Save the video settings to HKCU\Software\Electronic Arts\Need for Speed Carbon Arcade (or <user files>\Settings.ini) like PC, GVR removed it (DALOptions::SetInt, eInitEnginePlat)
 		DALOptions_InstallIntHooks();
-		hb_LoadDisplayConfig.fun = injector::MakeCALL(0x6DCDEA, LoadDisplayConfig_Hook, true).get();
-		hb_EngineInit_ClampVideoOptions.fun = injector::MakeCALL(0x6DD1FD, EngineInit_ClampVideoOptions_Hook, true).get(); // Saved video settings again once the device limits are known
-		hb_eRenderFrame_TextureLod.fun = injector::MakeCALL(0x6DD973, eRenderFrame_TextureLod_Hook, true).get(); // Texture quality from the world detail like PC
-		if (VideoOptionBrightness) hb_eRenderFrame_MouseUpdate.fun = injector::MakeCALL(0x6DDBF0, eRenderFrame_MouseUpdate_Hook, true).get(); // Brightness option like PC (exclusive full screen only)
+		hb_LoadDisplayConfig.fun = injector::MakeCALL(ADDR(0x6DCDEA), LoadDisplayConfig_Hook, true).get();
+		hb_EngineInit_ClampVideoOptions.fun = injector::MakeCALL(ADDR(0x6DD1FD), EngineInit_ClampVideoOptions_Hook, true).get(); // Saved video settings again once the device limits are known
+		hb_eRenderFrame_TextureLod.fun = injector::MakeCALL(ADDR(0x6DD973), eRenderFrame_TextureLod_Hook, true).get(); // Texture quality from the world detail like PC
+		if (VideoOptionBrightness) hb_eRenderFrame_MouseUpdate.fun = injector::MakeCALL(ADDR(0x6DDBF0), eRenderFrame_MouseUpdate_Hook, true).get(); // Brightness option like PC (exclusive full screen only)
 
 		// List every resolution the display supports instead of GVR's 7 fixed ones, and use the selected one instead of -width/-height or 800x600
-		HookReferences(hb_GetScreenSize, 0x6C7B80, GetScreenSize_Hook, GetScreenSize_Calls);
-		hb_GetScreenSize_ResetDevice.fun = injector::MakeCALL(0x6DD943, GetScreenSize_ResetDevice_Hook, true).get(); // eRenderFrame, resize the window on device reset
-		HookReferences(hb_IncScreenRes, 0x47D7E0, IncScreenRes_Hook, DALOptions_IncScreenRes_Calls);
-		HookReferences(hb_ScreenResOption_UpdateText, 0x5367B0, ScreenResOption_UpdateText_Hook, nullptr, 0, ScreenResOption_UpdateText_Pointers, _countof(ScreenResOption_UpdateText_Pointers)); // List option vtable
+		HookReferences(hb_GetScreenSize, ADDR(0x6C7B80), GetScreenSize_Hook, GetScreenSize_Calls);
+		hb_GetScreenSize_ResetDevice.fun = injector::MakeCALL(ADDR(0x6DD943), GetScreenSize_ResetDevice_Hook, true).get(); // eRenderFrame, resize the window on device reset
+		HookReferences(hb_IncScreenRes, ADDR(0x47D7E0), IncScreenRes_Hook, DALOptions_IncScreenRes_Calls);
+		HookReferences(hb_ScreenResOption_UpdateText, ADDR(0x5367B0), ScreenResOption_UpdateText_Hook, nullptr, 0, ScreenResOption_UpdateText_Pointers, _countof(ScreenResOption_UpdateText_Pointers)); // List option vtable
 
 		// Window mode option (full screen, borderless, border, resizable border, borderless full screen with kept or stretched aspect ratio), remember the window position
 		// Borderless full screen keeps the aspect ratio by presenting to a centered rectangle (IDirect3DDevice9::Present, hooked once the device exists)
-		hb_CreateWindowExA.fun = injector::MakeCALL(0x6DD03D, CreateWindowExA_Hook, true).get(); // eInitEnginePlat
-		injector::MakeNOP(0x6DD03D + 5, 1, true);
-		injector::MakeCALL(0x6DD182, ShowGameWindow_Hook, true); // eInitEnginePlat, GVR took the border off here
-		injector::MakeNOP(0x6DD182 + 5, 1, true);
-		hb_ResetDevice.fun = injector::MakeCALL(0x6DD968, ResetDevice_Hook, true).get(); // eRenderFrame
-		hb_SetupPCVideoBasic_AddResolution.fun = injector::MakeCALL(0x56CEDC, SetupPCVideoBasic_AddResolution_Hook, true).get(); // FEOptionsStateManager::SetupPCVideoBasic
-		injector::WriteMemory<int*>(0x6C6E27 + 3, ScreenModeAvailable, true); // ClampVideoOptions
-		injector::WriteMemory<int*>(0x6C6E35 + 3, ScreenModeAvailable, true); // ClampVideoOptions
-		injector::WriteMemory<int*>(0x6DCECD + 3, ScreenModeRefreshRates, true); // eInitEnginePlat
-		injector::WriteMemory<int*>(0x6DD94E + 3, ScreenModeRefreshRates, true); // eRenderFrame
+		hb_CreateWindowExA.fun = injector::MakeCALL(ADDR(0x6DD03D), CreateWindowExA_Hook, true).get(); // eInitEnginePlat
+		injector::MakeNOP(ADDR(0x6DD03D) + 5, 1, true);
+		injector::MakeCALL(ADDR(0x6DD182), ShowGameWindow_Hook, true); // eInitEnginePlat, GVR took the border off here
+		injector::MakeNOP(ADDR(0x6DD182) + 5, 1, true);
+		hb_ResetDevice.fun = injector::MakeCALL(ADDR(0x6DD968), ResetDevice_Hook, true).get(); // eRenderFrame
+		hb_SetupPCVideoBasic_AddResolution.fun = injector::MakeCALL(ADDR(0x56CEDC), SetupPCVideoBasic_AddResolution_Hook, true).get(); // FEOptionsStateManager::SetupPCVideoBasic
+		injector::WriteMemory<int*>(ADDR(0x6C6E27) + 3, ScreenModeAvailable, true); // ClampVideoOptions
+		injector::WriteMemory<int*>(ADDR(0x6C6E35) + 3, ScreenModeAvailable, true); // ClampVideoOptions
+		injector::WriteMemory<int*>(ADDR(0x6DCECD) + 3, ScreenModeRefreshRates, true); // eInitEnginePlat
+		injector::WriteMemory<int*>(ADDR(0x6DD94E) + 3, ScreenModeRefreshRates, true); // eRenderFrame
 
 		// Cursor: GVR hid the Windows cursor in full screen (window creation) and on every message (ProcessWindowMessages), hide it over the game window only instead (WM_SETCURSOR) so it shows outside a window
-		injector::WriteMemory<BYTE>(0x6DD055, 0xEB, true); // jnz -> jmp
-		injector::MakeNOP(0x6C7352, 7, true); // ShowCursor(FALSE)
-		if (CursorMode == CURSOR_OS) injector::MakeCALL(0x53AFA3, FEDrawMouseCursor_Hook, true); // No in-game cursor
+		injector::WriteMemory<BYTE>(ADDR(0x6DD055), 0xEB, true); // jnz -> jmp
+		injector::MakeNOP(ADDR(0x6C7352), 7, true); // ShowCursor(FALSE)
+		if (CursorMode == CURSOR_OS) injector::MakeCALL(ADDR(0x53AFA3), FEDrawMouseCursor_Hook, true); // No in-game cursor
 		else injector::WriteMemory<bool>(_FEMouseCursor_IsHidden, false, true); // GVR starts with the game's cursor hidden; the world map hides and shows it as on PC
 
 		// Add the console video options to the video options: screen scale and position, time of day, widescreen (FEOptionsStateManager::SetupPCVideoBasic)
-		hb_SetupPCVideoBasic_AddDalOption.fun = injector::MakeCALL(0x56CEE8, SetupPCVideoBasic_AddDalOption_Hook, true).get();
-		hb_AddDalOption_AddOption.fun = injector::MakeCALL(0x5687B1, AddDalOption_AddOption_Hook, true).get(); // Brightness greyed out outside exclusive full screen
+		hb_SetupPCVideoBasic_AddDalOption.fun = injector::MakeCALL(ADDR(0x56CEE8), SetupPCVideoBasic_AddDalOption_Hook, true).get();
+		hb_AddDalOption_AddOption.fun = injector::MakeCALL(ADDR(0x5687B1), AddDalOption_AddOption_Hook, true).get(); // Brightness greyed out outside exclusive full screen
 
 		// Move 0 to 1 sliders (volumes, time of day) by 1% instead of 10% (FeOptionsScreen::AddDalOption)
-		injector::WriteMemory<float>(0x56842D + 1, 0.01f, true);
-		injector::WriteMemory<float>(0x5684F2 + 1, 0.01f, true);
-		injector::WriteMemory<float>(0x568543 + 1, 0.01f, true);
-		injector::WriteMemory<float>(0x568584 + 1, 0.01f, true);
+		injector::WriteMemory<float>(ADDR(0x56842D) + 1, 0.01f, true);
+		injector::WriteMemory<float>(ADDR(0x5684F2) + 1, 0.01f, true);
+		injector::WriteMemory<float>(ADDR(0x568543) + 1, 0.01f, true);
+		injector::WriteMemory<float>(ADDR(0x568584) + 1, 0.01f, true);
 
 		// Make the time of day option work, it has no DAL value (DALOptions::GetFloat, SetFloat, GetDefaultFloat)
-		hb_DALOptions_GetFloat.fun = injector::ReadMemory<decltype(hb_DALOptions_GetFloat.fun)>(0x8B10D4, true);
-		injector::WriteMemory<void*>(0x8B10D4, DALOptions_GetFloat_Hook, true); // DALOptions vtable
-		hb_DALOptions_SetFloat.fun = injector::ReadMemory<decltype(hb_DALOptions_SetFloat.fun)>(0x8B10D8, true);
-		injector::WriteMemory<void*>(0x8B10D8, DALOptions_SetFloat_Hook, true); // DALOptions vtable
-		hb_DALOptions_GetDefaultFloat.fun = injector::ReadMemory<decltype(hb_DALOptions_GetDefaultFloat.fun)>(0x8B1100, true);
-		injector::WriteMemory<void*>(0x8B1100, DALOptions_GetDefaultFloat_Hook, true); // DALOptions vtable
+		hb_DALOptions_GetFloat.fun = injector::ReadMemory<decltype(hb_DALOptions_GetFloat.fun)>(ADDR(0x8B10D4), true);
+		injector::WriteMemory<void*>(ADDR(0x8B10D4), DALOptions_GetFloat_Hook, true); // DALOptions vtable
+		hb_DALOptions_SetFloat.fun = injector::ReadMemory<decltype(hb_DALOptions_SetFloat.fun)>(ADDR(0x8B10D8), true);
+		injector::WriteMemory<void*>(ADDR(0x8B10D8), DALOptions_SetFloat_Hook, true); // DALOptions vtable
+		hb_DALOptions_GetDefaultFloat.fun = injector::ReadMemory<decltype(hb_DALOptions_GetDefaultFloat.fun)>(ADDR(0x8B1100), true);
+		injector::WriteMemory<void*>(ADDR(0x8B1100), DALOptions_GetDefaultFloat_Hook, true); // DALOptions vtable
 
 		// Show the slider percent from the minimum, not from 0 (screen position)
-		HookReferences(hb_Slider_GetPercent, 0x5222C0, Slider_GetPercent_Hook, Slider_GetPercent_Calls);
+		HookReferences(hb_Slider_GetPercent, ADDR(0x5222C0), Slider_GetPercent_Hook, Slider_GetPercent_Calls);
 
 	}
 
@@ -1039,20 +1060,20 @@ int Init()
 		// the HUD (FEngHud::SetWideScreenMode, DetermineHudFeatures), HUD popups, the autosave overlay, the loading and splash screens (CURRENT_GEN_WIDESCREEN,
 		// XENON_WS_SPLASH_SCREEN), the movies (WS_MOVIE, EA_Bumper_WS) and two more FE screens (0x5531A0, 0x5534D0). PS3's other eIsWidescreen uses
 		// are its FE polygon scale (the FE layout here), its PIP polygon (arcade draws PIP_MASK in the HUD) and the projection.
-		HookReferences(hb_DALOptions_GetWidescreen, 0x47D060, DALOptions_GetWidescreen_Hook, DALOptions_GetWidescreen_Calls);
+		HookReferences(hb_DALOptions_GetWidescreen, ADDR(0x47D060), DALOptions_GetWidescreen_Hook, DALOptions_GetWidescreen_Calls);
 
 		// Widescreen on by default with the HUD fix for new profiles (UserProfile::Default, OptionsSettings::Default)
-		hb_UserProfile_DefaultOptionsSettings.fun = injector::MakeCALL(0x4A2D7E, UserProfile_DefaultOptionsSettings_Hook, true).get();
+		hb_UserProfile_DefaultOptionsSettings.fun = injector::MakeCALL(ADDR(0x4A2D7E), UserProfile_DefaultOptionsSettings_Hook, true).get();
 
 		// Keep the FE and the HUD 4:3 with FixHUD, apply screen scale and position to them (draw FE polygon), and map the mouse through it
-		hb_DrawFEPoly.fun = injector::MakeCALL(0x52FE41, DrawFEPoly_Hook, true).get(); // FE mouse cursor
-		injector::MakeCALL(0x6C525F, DrawFEPoly_Hook, true);
-		injector::MakeCALL(0x6D235A, DrawFEPoly_Hook, true); // With a mask texture
+		hb_DrawFEPoly.fun = injector::MakeCALL(ADDR(0x52FE41), DrawFEPoly_Hook, true).get(); // FE mouse cursor
+		injector::MakeCALL(ADDR(0x6C525F), DrawFEPoly_Hook, true);
+		injector::MakeCALL(ADDR(0x6D235A), DrawFEPoly_Hook, true); // With a mask texture
 		injector::MakeCALL(AUTOSCULPTRENDER_RENDEREDGELISTS_DRAWFEPOLY, AutoSculptRender_DrawFEPolyNoMask_Hook, true); // Autosculpt glow: screen space
-		HookReferences(hb_Mouse_UpdatePosition, 0x6DDC00, Mouse_UpdatePosition_Hook, Mouse_UpdatePosition_Calls);
-		hb_GVRLoadingScreen_PerspectiveFov.fun = injector::MakeCALL(0x6CCD0B, GVRLoadingScreen_PerspectiveFov_Hook, true).get(); // GVR loading screen
-		injector::WriteMemory<DWORD>(0x6CCB88 + 1, 0xFF000000, true); // Clear it to black instead of yellow, the image covered it before
-		injector::MakeCALL(0x6CD00B, GVRLoadingScreen_PerspectiveFov_Hook, true); // GVR loading bar
+		HookReferences(hb_Mouse_UpdatePosition, ADDR(0x6DDC00), Mouse_UpdatePosition_Hook, Mouse_UpdatePosition_Calls);
+		hb_GVRLoadingScreen_PerspectiveFov.fun = injector::MakeCALL(ADDR(0x6CCD0B), GVRLoadingScreen_PerspectiveFov_Hook, true).get(); // GVR loading screen
+		injector::WriteMemory<DWORD>(ADDR(0x6CCB88) + 1, 0xFF000000, true); // Clear it to black instead of yellow, the image covered it before
+		injector::MakeCALL(ADDR(0x6CD00B), GVRLoadingScreen_PerspectiveFov_Hook, true); // GVR loading bar
 	}
 
 	// Rear view mirror and PiP: create their render textures like PC (GVR removed it, so they drew their masks empty), place them like the HUD
@@ -1075,45 +1096,45 @@ int Init()
 	// Headlight beams on the road: PC's eUpdateHeadlightViews, the arcade build's only moves the headlight views out of the world
 	if (HeadlightViews != HEADLIGHTVIEWS_OFF)
 	{
-		injector::MakeCALL(0x6DD98B, eUpdateHeadlightViews, true); // eRenderFrame
-		hb_eEffect_SetHeadlightParams.fun = injector::MakeCALL(0x6DD9DA, eEffect_SetHeadlightParams_Hook, true).get(); // eRenderFrame, and the headlight colours like PS3
+		injector::MakeCALL(ADDR(0x6DD98B), eUpdateHeadlightViews, true); // eRenderFrame
+		hb_eEffect_SetHeadlightParams.fun = injector::MakeCALL(ADDR(0x6DD9DA), eEffect_SetHeadlightParams_Hook, true).get(); // eRenderFrame, and the headlight colours like PS3
 	}
 
 	// Hor+ FOV and FOV scaling (eViewPlatInfo::Update), off by default: the game's own projection is used
 	if (FixFOV || FOVScaling != FOVSCALING_ORIGINAL || RearViewMirrorAndPIP || (HDReflections && (HDR.AlignmentFix || HDR.RealFrontEndReflections))) // Also gives the PiP its quad's aspect ratio
 	{
-		hb_eViewPlatInfo_Update.fun = injector::MakeCALL(0x6DD9AA, eViewPlatInfo_Update_Hook, true).get(); // eRenderFrame
-		hb_UpdateProjMatrix.fun = injector::MakeCALL(0x6CC174, UpdateProjMatrix_Hook, true).get();
-		injector::MakeCALL(0x6CC1AA, UpdateProjMatrix_Hook, true);
+		hb_eViewPlatInfo_Update.fun = injector::MakeCALL(ADDR(0x6DD9AA), eViewPlatInfo_Update_Hook, true).get(); // eRenderFrame
+		hb_UpdateProjMatrix.fun = injector::MakeCALL(ADDR(0x6CC174), UpdateProjMatrix_Hook, true).get();
+		injector::MakeCALL(ADDR(0x6CC1AA), UpdateProjMatrix_Hook, true);
 	}
 
 	// Console widescreen HUD (FixHUD), off: GVR's HUD stretched to the screen with its own 16:9 changes
 	if (FixHUD != FIXHUD_OFF)
 	{
 		// Scale the widescreen HUD scripts' position delta keys for the aspect ratio (FEngHud::SetWideScreenMode)
-		HookReferences(hb_FEngHud_SetWideScreenMode, 0x579DA0, FEngHud_SetWideScreenMode_Hook, FEngHud_SetWideScreenMode_Calls); // Also scales the minimap move
-		hb_HudPopup_QueuePackageMessage.fun = injector::MakeCALL(0x55E4FE, HudPopup_QueuePackageMessage_Hook, true).get(); // HUD popup sends the widescreen message again
-		injector::MakeCALL(0x55E54A, HudPopup_QueuePackageMessage_Hook, true);
+		HookReferences(hb_FEngHud_SetWideScreenMode, ADDR(0x579DA0), FEngHud_SetWideScreenMode_Hook, FEngHud_SetWideScreenMode_Calls); // Also scales the minimap move
+		hb_HudPopup_QueuePackageMessage.fun = injector::MakeCALL(ADDR(0x55E4FE), HudPopup_QueuePackageMessage_Hook, true).get(); // HUD popup sends the widescreen message again
+		injector::MakeCALL(ADDR(0x55E54A), HudPopup_QueuePackageMessage_Hook, true);
 
 		// GVR minimap route: follow the minimap group when it moves, and the FE layout (sub_576E80)
-		hb_GVRMinimapRoute_Render.fun = injector::MakeCALL(0x558BAA, GVRMinimapRoute_Render_Hook, true).get();
-		hb_GVRMinimapRoute_SetRect.fun = injector::MakeCALL(0x5772FB, GVRMinimapRoute_SetRect_Hook, true).get();
-		hb_GVRMinimapRoute_SetMatrix.fun = injector::MakeCALL(0x5773FE, GVRMinimapRoute_SetMatrix_Hook, true).get();
+		hb_GVRMinimapRoute_Render.fun = injector::MakeCALL(ADDR(0x558BAA), GVRMinimapRoute_Render_Hook, true).get();
+		hb_GVRMinimapRoute_SetRect.fun = injector::MakeCALL(ADDR(0x5772FB), GVRMinimapRoute_SetRect_Hook, true).get();
+		hb_GVRMinimapRoute_SetMatrix.fun = injector::MakeCALL(ADDR(0x5773FE), GVRMinimapRoute_SetMatrix_Hook, true).get();
 
 		// Turn off GVR's 16:9 HUD (cFEngRender::RenderObject): it made some HUD groups and result screens 75% wide and moved them once, for a stretched 16:9 screen.
 		// Take its 800x600 cabinet path instead (GVRIsLowResCabinet), which only reads the minimap position, the widescreen option does the rest like consoles.
-		injector::WriteMemory<DWORD>(0x5585A5, 0x909001B0, true); // call GVRIsLowResCabinet -> mov al, 1
-		injector::WriteMemory<BYTE>(0x5585A5 + 4, 0x90, true);
-		injector::WriteMemory<DWORD>(0x558AE6, 0x909001B0, true); // DNF_ART
-		injector::WriteMemory<BYTE>(0x558AE6 + 4, 0x90, true);
-		injector::WriteMemory<DWORD>(0x558B5F, 0x909001B0, true); // GVR_RACERESULTSBACK
-		injector::WriteMemory<BYTE>(0x558B5F + 4, 0x90, true);
+		injector::WriteMemory<DWORD>(ADDR(0x5585A5), 0x909001B0, true); // call GVRIsLowResCabinet -> mov al, 1
+		injector::WriteMemory<BYTE>(ADDR(0x5585A5) + 4, 0x90, true);
+		injector::WriteMemory<DWORD>(ADDR(0x558AE6), 0x909001B0, true); // DNF_ART
+		injector::WriteMemory<BYTE>(ADDR(0x558AE6) + 4, 0x90, true);
+		injector::WriteMemory<DWORD>(ADDR(0x558B5F), 0x909001B0, true); // GVR_RACERESULTSBACK
+		injector::WriteMemory<BYTE>(ADDR(0x558B5F) + 4, 0x90, true);
 
 		// Keep the on-screen raindrops 4:3 like the HUD (eDoRainDrop), they're stretched to the screen like it
-		injector::MakeCALL(0x6D284F, RainDrop_SetVector_Hook, true); // call [ecx+88h], 6 bytes
-		injector::MakeNOP(0x6D284F + 5, 1, true);
-		injector::MakeCALL(0x6D2922, RainDrop_DrawPrimitiveUP_Hook, true); // call [ecx+14Ch], 6 bytes
-		injector::MakeNOP(0x6D2922 + 5, 1, true);
+		injector::MakeCALL(ADDR(0x6D284F), RainDrop_SetVector_Hook, true); // call [ecx+88h], 6 bytes
+		injector::MakeNOP(ADDR(0x6D284F) + 5, 1, true);
+		injector::MakeCALL(ADDR(0x6D2922), RainDrop_DrawPrimitiveUP_Hook, true); // call [ecx+14Ch], 6 bytes
+		injector::MakeNOP(ADDR(0x6D2922) + 5, 1, true);
 	}
 
 	// HUD shake like PC: FEngHud::UpdateShake, cut by GVR (after the SetWideScreenMode and Minimap::Update hooks above, so they're chained)
@@ -1125,36 +1146,40 @@ int Init()
 
 	// --- Performance ---
 
+#ifndef CARBONRELEASE_JUNE // The June exe doesn't read it
 	// Read motionUI.txt once instead of for every FE object drawn, the world map was very slow (cFEngRender::RenderObject)
 	if (FrontEndStutterFix)
 	{
 		float MotionUIX, MotionUIY;
 		ReadMotionUISettings(&MotionUIX, &MotionUIY);
-		injector::WriteMemory<float>(0x558500 + 4, MotionUIX, true);
-		injector::WriteMemory<float>(0x558508 + 4, MotionUIY, true);
-		injector::WriteMemory<WORD>(0x558510, 0xC031, true); // call ds:fopen -> xor eax, eax (no file)
-		injector::MakeNOP(0x558512, 4, true);
+		injector::WriteMemory<float>(ADDR(0x558500) + 4, MotionUIX, true);
+		injector::WriteMemory<float>(ADDR(0x558508) + 4, MotionUIY, true);
+		injector::WriteMemory<WORD>(ADDR(0x558510), 0xC031, true); // call ds:fopen -> xor eax, eax (no file)
+		injector::MakeNOP(ADDR(0x558512), 4, true);
 	}
+#endif
 
 	// --- Shutdown ---
 
+#ifndef CARBONRELEASE_JUNE // The June exe leaves with _exit in CloseEverything, before the front end shutdown, and never reboots the PC
 	if (ExitCrashFix)
 	{
 		// Fix crash when quitting with a profile loaded: main menu state manager writes to the already freed user profile (CloseEverything)
-		hb_FEShutdown.fun = injector::MakeCALL(0x657649, FEShutdown_Hook, true).get(); // CloseEverything
-		hb_MainMenuStateManager_SetTimeInMenu.fun = injector::MakeCALL(0x5A469F, MainMenuStateManager_SetTimeInMenu_Hook, true).get(); // Main menu state manager destructor
-		hb_MainMenuStateManager_IsOnline.fun = injector::MakeCALL(0x5A46A4, MainMenuStateManager_IsOnline_Hook, true).get(); // Main menu state manager destructor
+		hb_FEShutdown.fun = injector::MakeCALL(ADDR(0x657649), FEShutdown_Hook, true).get(); // CloseEverything
+		hb_MainMenuStateManager_SetTimeInMenu.fun = injector::MakeCALL(ADDR(0x5A469F), MainMenuStateManager_SetTimeInMenu_Hook, true).get(); // Main menu state manager destructor
+		hb_MainMenuStateManager_IsOnline.fun = injector::MakeCALL(ADDR(0x5A46A4), MainMenuStateManager_IsOnline_Hook, true).get(); // Main menu state manager destructor
 
 		// Fix crash at exit: static destructors free world models and lists whose slot pools CloseEverything already deleted. Exit after CloseEverything like GVR's dongle error bail out (main)
-		hb_CloseEverything.fun = injector::MakeCALL(0x657A9D, CloseEverything_Hook, true).get();
+		hb_CloseEverything.fun = injector::MakeCALL(ADDR(0x657A9D), CloseEverything_Hook, true).get();
 	}
 
 	// Never reboot the PC on slow shutdown or D3D device failure (system("c:\\shell\\Bin\\shutdown.exe -r ..."))
 	if (NeverReboot)
 	{
-		injector::MakeNOP(0x6577F1, 6, true); // CloseEverything
-		injector::MakeNOP(0x6C6104, 6, true); // D3D device creation
+		injector::MakeNOP(ADDR(0x6577F1), 6, true); // CloseEverything
+		injector::MakeNOP(ADDR(0x6C6104), 6, true); // D3D device creation
 	}
+#endif
 
 	return 0;
 }

@@ -20,7 +20,7 @@ struct ChallengeSlot
 };
 static_assert(offsetof(ChallengeSlot, m_pCell) == 0x28);
 
-#define _ChallengeSlot_Update 0x8C6E78 // ChallengeSlot vtable: CELL_1_n gets the COMPLETE script (tier color), CHECK_MARK_n the checked one (bronze/silver/gold star)
+#define _ChallengeSlot_Update ADDR(0x8C6E78) // ChallengeSlot vtable: CELL_1_n gets the COMPLETE script (tier color), CHECK_MARK_n the checked one (bronze/silver/gold star)
 
 inline injector::hook_back<void(__thiscall*)(ChallengeSlot*, ArrayDatum*, bool, FEObject*)> hb_ChallengeSlot_Update;
 void __fastcall ChallengeSlot_Update_Hook(ChallengeSlot* Slot, void*, ArrayDatum* Datum, bool IsSelected, FEObject* Cursor);

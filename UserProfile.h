@@ -27,7 +27,7 @@ static_assert(offsetof(UserProfile, mOnlineXPLevel) == USERPROFILE_ONLINEXPLEVEL
 static_assert(offsetof(UserProfile, mOptionsSettings.TheVideoSettings.FEScale) == 154344);
 static_assert(offsetof(UserProfile, mOptionsSettings.TheVideoSettings.WideScreen) == 154356);
 
-inline void(__thiscall* UserProfile_DefaultQuickRaceSettings)(UserProfile* Profile) = (void(__thiscall*)(UserProfile*))0x483A10;
+inline void(__thiscall* UserProfile_DefaultQuickRaceSettings)(UserProfile* Profile) = (void(__thiscall*)(UserProfile*))ADDR(0x483A10);
 
 inline UserProfile* GetUserProfile(int Index)
 {

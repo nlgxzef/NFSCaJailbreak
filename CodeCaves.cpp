@@ -5,6 +5,7 @@
 #include "DebugLog.h"
 #include "DALManager.h"
 
+enum : DWORD { ASM_A78C88 = ADDR(0xA78C88), ASM_6C5BA7 = ADDR(0x6C5BA7), ASM_6C5C6A = ADDR(0x6C5C6A) };
 // 0x6C5B9A (FE environment map face loaded callback)
 // Arcade build never creates the FE environment cube texture, so don't copy the faces into it.
 void __declspec(naked) FEEnvMapFaceLoadedCodeCave()
@@ -12,15 +13,15 @@ void __declspec(naked) FEEnvMapFaceLoadedCodeCave()
 	_asm
 	{
 		cmp al, 6
-		mov byte ptr ds : [0xA78C88], al
+		mov byte ptr ds : [ASM_A78C88], al
 		jb caveexit
 		cmp dword ptr ds : [_FEEnvMapCubeTexture], 0
 		je caveexit
-		push 0x6C5BA7
+		push ASM_6C5BA7
 		retn
 
 		caveexit :
-			push 0x6C5C6A
+			push ASM_6C5C6A
 			retn
 	}
 }
@@ -71,7 +72,7 @@ void D3DReset_ReleaseResources_Hook()
 // and skips EA's goal list (checkpoints, finish line, laps, race finish). Jump over it so EA's code runs, like PC.
 const DWORD GvrRaceScriptTriggerBlock[8] =
 {
-	0x007D0197, // LE 0 0.0 RacerIndex
+	ADDR(0x007D0197), // LE 0 0.0 RacerIndex
 	0x00800154, // JMP +6
 	0x07000185, // GETGLOBAL Game
 	0x0703C586, // GETTABLE NotifyCheckpointReached
@@ -150,6 +151,7 @@ static void __cdecl CollisionSweep_LogEndOfList()
 	if (Logged++ < 20) DebugLog("CollisionSweepNaNFix: a body's end point wasn't found (a NaN position), the rest of its pairs skipped");
 }
 
+enum : DWORD { ASM_6BEE55 = ADDR(0x6BEE55), ASM_6BEEEA = ADDR(0x6BEEEA) };
 // 0x6BEE50
 void __declspec(naked) CollisionSweep_RigidBodyCodeCave()
 {
@@ -159,17 +161,18 @@ void __declspec(naked) CollisionSweep_RigidBodyCodeCave()
 		jz EndOfList
 		mov eax, dword ptr ds : [esi + 0x10]
 		cmp esi, eax
-		push 0x6BEE55 // push and retn keep the flags for the jnz there
+		push ASM_6BEE55 // push and retn keep the flags for the jnz there
 		retn
 	EndOfList:
 		pushad
 		call CollisionSweep_LogEndOfList
 		popad
-		push 0x6BEEEA // Next body
+		push ASM_6BEEEA // Next body
 		retn
 	}
 }
 
+enum : DWORD { ASM_428515 = ADDR(0x428515), ASM_4285AA = ADDR(0x4285AA) };
 // 0x428510
 void __declspec(naked) CollisionSweep_AICodeCave()
 {
@@ -179,13 +182,13 @@ void __declspec(naked) CollisionSweep_AICodeCave()
 		jz EndOfList
 		mov eax, dword ptr ds : [esi + 0x10]
 		cmp esi, eax
-		push 0x428515 // push and retn keep the flags for the jnz there
+		push ASM_428515 // push and retn keep the flags for the jnz there
 		retn
 	EndOfList:
 		pushad
 		call CollisionSweep_LogEndOfList
 		popad
-		push 0x4285AA // Next body
+		push ASM_4285AA // Next body
 		retn
 	}
 }

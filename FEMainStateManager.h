@@ -2,8 +2,8 @@
 
 #include "FEStateManager.h"
 
-#define FEMAINSTATEMANAGER_HANDLEEASTEREGG 0x8C52F8 // vtable
-#define FEMAINSTATEMANAGER_HANDLEENTERCOMPLETE 0x8C52FC // vtable
+#define FEMAINSTATEMANAGER_HANDLEEASTEREGG ADDR(0x8C52F8) // vtable
+#define FEMAINSTATEMANAGER_HANDLEENTERCOMPLETE ADDR(0x8C52FC) // vtable
 #define FEMAINSTATEMANAGER_STATE_EASTEREGG 25 // OK dialog with EasterEggs::UnlockMessage
 
 inline injector::hook_back<void(__thiscall*)(FEStateManager* StateManager, int Item)> hb_FEMainStateManager_HandleEasterEgg;

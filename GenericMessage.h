@@ -22,9 +22,9 @@ struct GenericMessage
 };
 static_assert(offsetof(GenericMessage, Primary) == 84);
 static_assert(offsetof(GenericMessage, Secondary) == 332);
-#define GENERICMESSAGE_VTABLE_UPDATE (0x8C3620 + 4)
+#define GENERICMESSAGE_VTABLE_UPDATE (ADDR(0x8C3620) + 4)
 #define GENERICMESSAGE_INTERFACE 0x28 // IGenericMessage (vtable 0x8C3630)
-#define GENERICMESSAGE_VTABLE_REQUEST (0x8C3630 + 4) // RequestGenericMessage 0x585C30
+#define GENERICMESSAGE_VTABLE_REQUEST (ADDR(0x8C3630) + 4) // RequestGenericMessage 0x585C30
 #define GENERICMESSAGE_SCRIPT_HIDE 0x16A259 // The script GVR's stop (0x57D9E0) runs on a message's group
 
 inline injector::hook_back<bool(__thiscall*)(void* Interface, const char* Text, Hash Icon, Hash Script, int Mode, int Placement, int Priority)> hb_GenericMessage_Request;

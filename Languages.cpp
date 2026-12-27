@@ -626,7 +626,11 @@ static void LanguageTextures_Install()
 	for (DWORD Call : LanguageTextures_Load_Calls) hb_LanguageTextures_Load.fun = injector::MakeCALL(Call, LanguageTextures_Load_Hook, true).get();
 	for (DWORD Call : LanguageTextures_Unload_Calls) hb_LanguageTextures_Unload.fun = injector::MakeCALL(Call, LanguageTextures_Unload_Hook, true).get();
 	hb_LanguageTextures_Wait.fun = injector::MakeCALL(LOADLANGUAGERESOURCES_WAITFORTEXTURES, LanguageTextures_Wait_Hook, true).get();
+#ifndef CARBONRELEASE_JUNE
 	hb_LanguageTextures_UnloadPack.fun = injector::MakeCALL(CLOSELOCALIZATION_UNLOADTEXTURES, LanguageTextures_UnloadPack_Hook, true).get();
+#else // The June exe has no CloseLocalization
+	hb_LanguageTextures_UnloadPack.fun = eUnloadStreamingTexturePack;
+#endif
 	injector::MakeCALL(INITLOCALIZATION_WAITFORTEXTURES, InitLocalization_WaitForTextures_Hook, true);
 	hb_LoaderFEngFont = injector::ReadMemory<decltype(hb_LoaderFEngFont)>(CHUNKLOADER_FENGFONT, true);
 	injector::WriteMemory<void*>(CHUNKLOADER_FENGFONT, LoaderFEngFont_Hook, true);

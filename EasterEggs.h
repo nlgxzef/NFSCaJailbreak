@@ -65,5 +65,5 @@ static_assert(offsetof(EasterEggs, NumberOfEasterEggs) == 20);
 static_assert(offsetof(EasterEggs, NumberOfKeys) == 56);
 static_assert(offsetof(EasterEggs, Activated) == 64);
 
-#define _gEasterEggs 0x9CB420 // EasterEggs
+#define _gEasterEggs ADDR(0x9CB420) // EasterEggs
 #define EASTEREGG_KEYBUFFER_SIZE 32 // Longest code that can match

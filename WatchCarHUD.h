@@ -15,9 +15,9 @@
 // (countdown, race over message, pursuit, menu zones, pause input) keep the player's.
 
 // HudElement vtables, slot 1: Update(IPlayer*). The tachometer's, leaderboard's and race information's are in PCFNGs.h
-#define HEATMETER_VTABLE_UPDATE 0x8C33C8 // 0x575D10
-#define NITROUS_VTABLE_UPDATE 0x8C3678   // 0x57E200
-#define WRONGWINDI_VTABLE_UPDATE 0x8C38DC // 0x57EFF0
+#define HEATMETER_VTABLE_UPDATE ADDR(0x8C33C8) // 0x575D10
+#define NITROUS_VTABLE_UPDATE ADDR(0x8C3678)   // 0x57E200
+#define WRONGWINDI_VTABLE_UPDATE ADDR(0x8C38DC) // 0x57EFF0
 
 extern ISimable* HUDSimable;
 extern void(__thiscall* Tachometer_Update_Original)(Tachometer* Element, IPlayer* Player);

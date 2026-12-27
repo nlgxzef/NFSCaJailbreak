@@ -60,16 +60,16 @@ static void ChangeLanguage(void* DALOptions, int Language)
 void DALOptions_InstallIntHooks()
 {
 	if (hb_DALOptions_GetInt.fun) return;
-	hb_DALOptions_GetInt.fun = injector::ReadMemory<decltype(hb_DALOptions_GetInt.fun)>(0x8B10E4, true);
-	injector::WriteMemory<void*>(0x8B10E4, DALOptions_GetInt_Hook, true); // DALOptions vtable
-	hb_DALOptions_SetInt.fun = injector::ReadMemory<decltype(hb_DALOptions_SetInt.fun)>(0x8B10E8, true);
-	injector::WriteMemory<void*>(0x8B10E8, DALOptions_SetInt_Hook, true);
-	hb_DALOptions_IncrementInt.fun = injector::ReadMemory<decltype(hb_DALOptions_IncrementInt.fun)>(0x8B10EC, true);
-	injector::WriteMemory<void*>(0x8B10EC, DALOptions_IncrementInt_Hook, true);
-	hb_DALOptions_GetDefaultInt.fun = injector::ReadMemory<decltype(hb_DALOptions_GetDefaultInt.fun)>(0x8B10FC, true);
-	injector::WriteMemory<void*>(0x8B10FC, DALOptions_GetDefaultInt_Hook, true);
-	hb_FEListOption_UpdateText.fun = injector::ReadMemory<decltype(hb_FEListOption_UpdateText.fun)>(0x8BCBE0, true);
-	injector::WriteMemory<void*>(0x8BCBE0, FEListOption_UpdateText_Hook, true); // List option vtable, the values' names
+	hb_DALOptions_GetInt.fun = injector::ReadMemory<decltype(hb_DALOptions_GetInt.fun)>(ADDR(0x8B10E4), true);
+	injector::WriteMemory<void*>(ADDR(0x8B10E4), DALOptions_GetInt_Hook, true); // DALOptions vtable
+	hb_DALOptions_SetInt.fun = injector::ReadMemory<decltype(hb_DALOptions_SetInt.fun)>(ADDR(0x8B10E8), true);
+	injector::WriteMemory<void*>(ADDR(0x8B10E8), DALOptions_SetInt_Hook, true);
+	hb_DALOptions_IncrementInt.fun = injector::ReadMemory<decltype(hb_DALOptions_IncrementInt.fun)>(ADDR(0x8B10EC), true);
+	injector::WriteMemory<void*>(ADDR(0x8B10EC), DALOptions_IncrementInt_Hook, true);
+	hb_DALOptions_GetDefaultInt.fun = injector::ReadMemory<decltype(hb_DALOptions_GetDefaultInt.fun)>(ADDR(0x8B10FC), true);
+	injector::WriteMemory<void*>(ADDR(0x8B10FC), DALOptions_GetDefaultInt_Hook, true);
+	hb_FEListOption_UpdateText.fun = injector::ReadMemory<decltype(hb_FEListOption_UpdateText.fun)>(ADDR(0x8BCBE0), true);
+	injector::WriteMemory<void*>(ADDR(0x8BCBE0), FEListOption_UpdateText_Hook, true); // List option vtable, the values' names
 }
 
 // 0x47D7E0 (DALOptions::IncScreenRes)

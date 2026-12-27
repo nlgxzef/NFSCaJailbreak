@@ -58,11 +58,11 @@ struct WRoadNav
 
 int WRoadNav_GetSideRouteShortcutNumber(WRoadNav* Nav); // PC 0x7ED2A0 (GVR removed it): the side route's segment fIndex, -1 if not on one
 
-inline void(__thiscall* WRoadNav_WRoadNav)(void* RoadNav) = (void(__thiscall*)(void*))0x7860F0;
-inline void(__thiscall* WRoadNav_dtWRoadNav)(void* RoadNav) = (void(__thiscall*)(void*))0x77A9D0;
-inline void(__thiscall* WRoadNav_SetPathType)(void* RoadNav, int PathType) = (void(__thiscall*)(void*, int))0x773FA0;
-inline void(__thiscall* WRoadNav_InitAtPoint)(void* RoadNav, float* Position, float* Direction, int ForceCenterLane, float DirectionWeight) = (void(__thiscall*)(void*, float*, float*, int, float))0x78E2A0;
-inline void(__thiscall* WRoadNav_IncNavPosition)(void* RoadNav, float Distance, float* To, int Unknown1, int Unknown2) = (void(__thiscall*)(void*, float, float*, int, int))0x78BC10;
+inline void(__thiscall* WRoadNav_WRoadNav)(void* RoadNav) = (void(__thiscall*)(void*))ADDR(0x7860F0);
+inline void(__thiscall* WRoadNav_dtWRoadNav)(void* RoadNav) = (void(__thiscall*)(void*))ADDR(0x77A9D0);
+inline void(__thiscall* WRoadNav_SetPathType)(void* RoadNav, int PathType) = (void(__thiscall*)(void*, int))ADDR(0x773FA0);
+inline void(__thiscall* WRoadNav_InitAtPoint)(void* RoadNav, float* Position, float* Direction, int ForceCenterLane, float DirectionWeight) = (void(__thiscall*)(void*, float*, float*, int, float))ADDR(0x78E2A0);
+inline void(__thiscall* WRoadNav_IncNavPosition)(void* RoadNav, float Distance, float* To, int Unknown1, int Unknown2) = (void(__thiscall*)(void*, float, float*, int, int))ADDR(0x78BC10);
 static_assert(offsetof(WRoadNav, fValid) == 0x58);
 static_assert(offsetof(WRoadNav, fNavType) == 0x74);
 static_assert(offsetof(WRoadNav, fSegmentInd) == 0x8A);

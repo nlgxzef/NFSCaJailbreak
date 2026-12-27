@@ -33,7 +33,7 @@ void ApplyFELayoutToPoint(float* X, float* Y, FELayout& Layout);
 #define FEPOLY_BACKGROUND_MIN_SIZE 128.0f // ... and its smallest width and height in FE units (thin bars and small boxes stay as they are)
 inline injector::hook_back<decltype(DrawFEPoly)> hb_DrawFEPoly;
 int __cdecl DrawFEPoly_Hook(float* Poly, void* Texture, int Flags);
-#define AUTOSCULPTRENDER_RENDEREDGELISTS_DRAWFEPOLY 0x7639D4 // AutoSculptRender::RenderEdgeLists: DrawFEPolyNoMask (0x6C5250, __stdcall) for the highlight glow
+#define AUTOSCULPTRENDER_RENDEREDGELISTS_DRAWFEPOLY ADDR(0x7639D4) // AutoSculptRender::RenderEdgeLists: DrawFEPolyNoMask (0x6C5250, __stdcall) for the highlight glow
 int __stdcall AutoSculptRender_DrawFEPolyNoMask_Hook(float* Poly, void* Texture, int Flags);
 // GVR's mouse (0xAE7B50), no symbols. Positions in FE units.
 struct Mouse

@@ -59,12 +59,12 @@ static_assert(sizeof(ActionQueue) == 0x29C);
 
 #define ACTIONQUEUE_CONFIG_FRONTEND 0x82D21520 // The controller attributes of the menus' queues (WorldMapMain, FeGarageMain)
 
-inline ActionQueue*(__thiscall* ActionQueue_ActionQueue)(ActionQueue* Queue, int Port, Hash Config, const char* Name, bool Required) = (ActionQueue*(__thiscall*)(ActionQueue*, int, Hash, const char*, bool))0x63E9E0;
-inline void(__thiscall* ActionQueue_dtActionQueue)(ActionQueue* Queue) = (void(__thiscall*)(ActionQueue*))0x63D8B0;
-inline bool(__thiscall* ActionQueue_IsEnabled)(ActionQueue* Queue) = (bool(__thiscall*)(ActionQueue*))0x62AA50;
-inline void(__thiscall* ActionQueue_Enable)(ActionQueue* Queue, bool Enable) = (void(__thiscall*)(ActionQueue*, bool))0x63C9C0;
-inline ActionData**(__thiscall* ActionQueue_GetAction)(ActionQueue* Queue, ActionData** Action) = (ActionData**(__thiscall*)(ActionQueue*, ActionData**))0x631C30; // NULL when empty
-inline void(__thiscall* ActionQueue_PopAction)(ActionQueue* Queue) = (void(__thiscall*)(ActionQueue*))0x631C00;
+inline ActionQueue*(__thiscall* ActionQueue_ActionQueue)(ActionQueue* Queue, int Port, Hash Config, const char* Name, bool Required) = (ActionQueue*(__thiscall*)(ActionQueue*, int, Hash, const char*, bool))ADDR(0x63E9E0);
+inline void(__thiscall* ActionQueue_dtActionQueue)(ActionQueue* Queue) = (void(__thiscall*)(ActionQueue*))ADDR(0x63D8B0);
+inline bool(__thiscall* ActionQueue_IsEnabled)(ActionQueue* Queue) = (bool(__thiscall*)(ActionQueue*))ADDR(0x62AA50);
+inline void(__thiscall* ActionQueue_Enable)(ActionQueue* Queue, bool Enable) = (void(__thiscall*)(ActionQueue*, bool))ADDR(0x63C9C0);
+inline ActionData**(__thiscall* ActionQueue_GetAction)(ActionQueue* Queue, ActionData** Action) = (ActionData**(__thiscall*)(ActionQueue*, ActionData**))ADDR(0x631C30); // NULL when empty
+inline void(__thiscall* ActionQueue_PopAction)(ActionQueue* Queue) = (void(__thiscall*)(ActionQueue*))ADDR(0x631C00);
 
-#define _ActionQueue_List 0xA1FEC4      // ActionQueue**, UTL::Collections::Listable<ActionQueue, 20>
-#define _ActionQueue_ListCount 0xA1FECC // unsigned int
+#define _ActionQueue_List ADDR(0xA1FEC4)      // ActionQueue**, UTL::Collections::Listable<ActionQueue, 20>
+#define _ActionQueue_ListCount ADDR(0xA1FECC) // unsigned int

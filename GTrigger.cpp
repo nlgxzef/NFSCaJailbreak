@@ -17,6 +17,7 @@ void __stdcall GTrigger_SendEnterMessage(GTrigger* Trigger, ISimable* Simable)
 	Hermes_Message_Enqueue(Message, 0x20D60DBF, 0);
 }
 
+enum : DWORD { ASM_5FFEB5 = ADDR(0x5FFEB5) };
 void __declspec(naked) GTrigger_SendEnterMessageCodeCave()
 {
 	_asm
@@ -26,7 +27,7 @@ void __declspec(naked) GTrigger_SendEnterMessageCodeCave()
 		push esi // GTrigger
 		call GTrigger_SendEnterMessage
 		popad
-		push 0x5FFEB5 // Inside trigger message
+		push ASM_5FFEB5 // Inside trigger message
 		retn
 	}
 }
@@ -109,6 +110,7 @@ bool __stdcall GTrigger_SetupTemplate(GTrigger* Trigger)
 	return true;
 }
 
+enum : DWORD { ASM_5ED51D = ADDR(0x5ED51D), ASM_5ED5A1 = ADDR(0x5ED5A1) };
 __declspec(naked) void GTrigger_SetupTemplateCodeCave()
 {
 	_asm
@@ -117,10 +119,10 @@ __declspec(naked) void GTrigger_SetupTemplateCodeCave()
 		call GTrigger_SetupTemplate
 		test al, al
 		jz Done
-		push 0x5ED51D
+		push ASM_5ED51D
 		retn
 	Done:
-		push 0x5ED5A1
+		push ASM_5ED5A1
 		retn
 	}
 }

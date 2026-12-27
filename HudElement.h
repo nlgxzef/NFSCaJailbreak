@@ -17,10 +17,10 @@ static_assert(offsetof(HudElement, Objects) == 0x8);
 static_assert(offsetof(HudElement, pPackageName) == 0x10);
 static_assert(sizeof(HudElement) == 0x28);
 
-inline void(__thiscall* HudElement_Toggle)(HudElement* Element, unsigned __int64 Features) = (void(__thiscall*)(HudElement*, unsigned __int64))0x57C7A0;
+inline void(__thiscall* HudElement_Toggle)(HudElement* Element, unsigned __int64 Features) = (void(__thiscall*)(HudElement*, unsigned __int64))ADDR(0x57C7A0);
 
-inline void(__thiscall* HudElement_AddObject)(void* Objects, FEObject* Object) = (void(__thiscall*)(void*, FEObject*))0x584DA0; // Shown and hidden with the element
+inline void(__thiscall* HudElement_AddObject)(void* Objects, FEObject* Object) = (void(__thiscall*)(void*, FEObject*))ADDR(0x584DA0); // Shown and hidden with the element
 
-inline void(__thiscall* HudElement_RegisterObject)(void* ObjectList, FEObject* Object) = (void(__thiscall*)(void*, FEObject*))0x584DA0; // HudElement::Objects
+inline void(__thiscall* HudElement_RegisterObject)(void* ObjectList, FEObject* Object) = (void(__thiscall*)(void*, FEObject*))ADDR(0x584DA0); // HudElement::Objects
 
 #define HUDELEMENT_PACKAGENAME 0x10 // const char*, as GVR's Tachometer::Update reads it

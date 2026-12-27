@@ -62,8 +62,8 @@ static_assert(offsetof(PVehicleLayout, frontend.mCollectionKey) == 20);
 static_assert(offsetof(PVehicleLayout, MODEL) == 32);
 static_assert(offsetof(PVehicleLayout, CollectionName) == 36);
 
-inline FECarRecord*(__thiscall* FEPlayerCarDB_CreateNewCarRecord)(FEPlayerCarDB* CarDB) = (FECarRecord*(__thiscall*)(FEPlayerCarDB*))0x490B30;
-inline FECarRecord*(__thiscall* FEPlayerCarDB_CreateNewPresetCar)(FEPlayerCarDB* CarDB, Hash PresetHash) = (FECarRecord*(__thiscall*)(FEPlayerCarDB*, Hash))0x4A7B50;
+inline FECarRecord*(__thiscall* FEPlayerCarDB_CreateNewCarRecord)(FEPlayerCarDB* CarDB) = (FECarRecord*(__thiscall*)(FEPlayerCarDB*))ADDR(0x490B30);
+inline FECarRecord*(__thiscall* FEPlayerCarDB_CreateNewPresetCar)(FEPlayerCarDB* CarDB, Hash PresetHash) = (FECarRecord*(__thiscall*)(FEPlayerCarDB*, Hash))ADDR(0x4A7B50);
 
 FECarRecord* FEPlayerCarDB_CreateCarRecord(FEPlayerCarDB* CarDB, Hash FrontendKey, Hash PVehicleKey);
 void FEPlayerCarDB_Default(FEPlayerCarDB* CarDB);
@@ -72,18 +72,18 @@ inline injector::hook_back<DWORD(__thiscall*)(FEPlayerCarDB* CarDB)> hb_FEPlayer
 DWORD __fastcall FEPlayerCarDB_GetDefaultCar_Hook(FEPlayerCarDB* CarDB);
 
 // FEPlayerCarDB (PC: 0x49C020 GetCarRecordByHandle, 0x4BA580 BuildRideForPlayer)
-#define _FEPlayerCarDB_GetCarRecordByHandle 0x475C80
-#define FEPLAYERCARDB_BUILDRIDEFORPLAYER_CALLS { 0x49A3E8, 0x5BFA79, 0x5C142A, 0x5C28BF, 0x5C291D, 0x5C505C }
-inline void(__thiscall* FEPlayerCarDB_BuildRideForPlayer)(FEPlayerCarDB* CarDB, unsigned int Handle, int Player, void* Ride) = (void(__thiscall*)(FEPlayerCarDB*, unsigned int, int, void*))0x490D70;
+#define _FEPlayerCarDB_GetCarRecordByHandle ADDR(0x475C80)
+#define FEPLAYERCARDB_BUILDRIDEFORPLAYER_CALLS { ADDR(0x49A3E8), ADDR(0x5BFA79), ADDR(0x5C142A), ADDR(0x5C28BF), ADDR(0x5C291D), ADDR(0x5C505C) }
+inline void(__thiscall* FEPlayerCarDB_BuildRideForPlayer)(FEPlayerCarDB* CarDB, unsigned int Handle, int Player, void* Ride) = (void(__thiscall*)(FEPlayerCarDB*, unsigned int, int, void*))ADDR(0x490D70);
 
 // Customization records
-#define _FEPlayerCarDB_GetCustomizationRecordByHandle 0x476130
+#define _FEPlayerCarDB_GetCustomizationRecordByHandle ADDR(0x476130)
 
-#define FEPLAYERCARDB_WRITERECORDINTOPHYSICS_CALL 0x5BFC4D // 0x4850D0: car select stats
+#define FEPLAYERCARDB_WRITERECORDINTOPHYSICS_CALL ADDR(0x5BFC4D) // 0x4850D0: car select stats
 
-inline bool(__thiscall* FEPlayerCarDB_WriteRecordIntoPhysics)(FEPlayerCarDB* CarDB, unsigned int Handle, void* PVehicle) = (bool(__thiscall*)(FEPlayerCarDB*, unsigned int, void*))0x4850D0;
+inline bool(__thiscall* FEPlayerCarDB_WriteRecordIntoPhysics)(FEPlayerCarDB* CarDB, unsigned int Handle, void* PVehicle) = (bool(__thiscall*)(FEPlayerCarDB*, unsigned int, void*))ADDR(0x4850D0);
 
-inline FECarRecord*(__thiscall* FEPlayerCarDB_GetCarRecordByHandle)(FEPlayerCarDB* CarDB, unsigned int Handle) = (FECarRecord*(__thiscall*)(FEPlayerCarDB*, unsigned int))0x475C80; // Hooked with ArcadePresets
+inline FECarRecord*(__thiscall* FEPlayerCarDB_GetCarRecordByHandle)(FEPlayerCarDB* CarDB, unsigned int Handle) = (FECarRecord*(__thiscall*)(FEPlayerCarDB*, unsigned int))ADDR(0x475C80); // Hooked with ArcadePresets
 
 FECarRecord* __fastcall FEPlayerCarDB_GetCarRecordByHandle_Hook(FEPlayerCarDB* CarDB, void*, unsigned int Handle);
 void __fastcall FEPlayerCarDB_BuildRideForPlayer_Hook(FEPlayerCarDB* CarDB, void*, unsigned int Handle, int Player, void* Ride);
@@ -93,7 +93,7 @@ FECustomizationRecord* __fastcall FEPlayerCarDB_GetCustomizationRecordByHandle_H
 bool __fastcall FEPlayerCarDB_WriteRecordIntoPhysics_Hook(FEPlayerCarDB* CarDB, void*, unsigned int Handle, void* PVehicle);
 
 // 0x4845C0 (4 references)
-inline const DWORD FEPlayerCarDB_GetDefaultCar_Calls[] =
+inline const GameAddress FEPlayerCarDB_GetDefaultCar_Calls[] =
 {
 	0x48A443, 0x49A3D6, 0x4A82C2, 0x5B56A0,
 };

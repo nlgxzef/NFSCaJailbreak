@@ -51,30 +51,30 @@ static_assert(offsetof(ResourceFile, Size) == 64);
 #define RESOURCEFILE_FLAGS_GLOBAL 1 // GlobalB without the compressed flag (8): these are .BUN files
 #define RESOURCEFILE_FLAGS_INGAME 0 // InGameA.bun
 
-inline ResourceFile*(__cdecl* CreateResourceFile)(const char* FileName, int Type, int Flags, int Arg3, int MaxSize) = (ResourceFile*(__cdecl*)(const char*, int, int, int, int))0x64ECF0; // PC: 0x6B5A60
-inline void(__thiscall* ResourceFile_BeginLoading)(ResourceFile* File, void(*Callback)(void*), void* Param) = (void(__thiscall*)(ResourceFile*, void(*)(void*), void*))0x650EB0; // PC: 0x6B5910
-inline void(__thiscall* ResourceFile_Destruct)(ResourceFile* File) = (void(__thiscall*)(ResourceFile*))0x648200; // Unloads its chunks, frees its memory
-inline int(__cdecl* ServiceResourceLoading)() = (int(__cdecl*)())0x651AB0;
-inline void(__cdecl* bFreeToSlotPool)(void* SlotPool, void* Slot) = (void(__cdecl*)(void*, void*))0x455BB0;
-inline int(__cdecl* bFileSize)(const char* FileName) = (int(__cdecl*)(const char*))0x64E440;
-#define _ResourceFileSlotPool 0xA2214C // void*
+inline ResourceFile*(__cdecl* CreateResourceFile)(const char* FileName, int Type, int Flags, int Arg3, int MaxSize) = (ResourceFile*(__cdecl*)(const char*, int, int, int, int))ADDR(0x64ECF0); // PC: 0x6B5A60
+inline void(__thiscall* ResourceFile_BeginLoading)(ResourceFile* File, void(*Callback)(void*), void* Param) = (void(__thiscall*)(ResourceFile*, void(*)(void*), void*))ADDR(0x650EB0); // PC: 0x6B5910
+inline void(__thiscall* ResourceFile_Destruct)(ResourceFile* File) = (void(__thiscall*)(ResourceFile*))ADDR(0x648200); // Unloads its chunks, frees its memory
+inline int(__cdecl* ServiceResourceLoading)() = (int(__cdecl*)())ADDR(0x651AB0);
+inline void(__cdecl* bFreeToSlotPool)(void* SlotPool, void* Slot) = (void(__cdecl*)(void*, void*))ADDR(0x455BB0);
+inline int(__cdecl* bFileSize)(const char* FileName) = (int(__cdecl*)(const char*))ADDR(0x64E440);
+#define _ResourceFileSlotPool ADDR(0xA2214C) // void*
 
-#define LOADGLOBALCHUNKS_GLOBALB_BEGINLOADING 0x652186 // LoadGlobalChunks: ResourceFile::BeginLoading for GLOBAL\GLOBALB.LZC
-#define FRONTEND_FRONTB2_BEGINLOADING 0x6536F9 // GameFlowLoadingFrontEndPart1: ResourceFile::BeginLoading for FRONTEND\FRONTB2.BUN (its callback goes on with the load)
-#define FRONTEND_UNLOAD 0x6570C7 // BeginGameFlowUnloadingFrontEnd: ~ResourceFile for every front end file, newest first
-#define SERVICERESOURCELOADING_LOAD 0x651B78 // ServiceResourceLoading: ResourceFile::LoadResourceIfFileTransferFinished (0x64B010), loads the chunks
-#define CHUNKLOADER_ANIMDIRECTORY 0x9D5F50 // bChunkLoader table: AnimDirectory (0x80037050) loader, 0x442B90
-#define CHUNKUNLOADER_ANIMDIRECTORY 0x9D5FB0 // and unloader, 0x442C30
-#define CHUNKLOADER_PRESETCARS 0x9D5F74 // LoaderFEPresetCars (bChunk 0x30220), 0x74E3B0
-#define CHUNKUNLOADER_PRESETCARS 0x9D5FD4 // UnloaderFEPresetCars, 0x74E430: empties the whole list
-#define _AnimSceneLoadData 0x9F785C // AnimDirectory sub chunk 0x37060
-#define _AnimCandidates 0x9F7844 // AnimDirectory sub chunk 0x37070
-#define TEXTUREPACKLOADER_LOADHEADER 0x5183AF // LoaderTexturePack: TexturePackHeader* InternalLoadTexturePackHeaderChunks(bChunk*) (0x5181B0)
-#define TEXTUREPACKUNLOADER_UNLOADHEADER 0x518619 // UnloaderTexturePack: unloads the header chunks and deletes the TexturePack (0x518520)
+#define LOADGLOBALCHUNKS_GLOBALB_BEGINLOADING ADDR(0x652186) // LoadGlobalChunks: ResourceFile::BeginLoading for GLOBAL\GLOBALB.LZC
+#define FRONTEND_FRONTB2_BEGINLOADING ADDR(0x6536F9) // GameFlowLoadingFrontEndPart1: ResourceFile::BeginLoading for FRONTEND\FRONTB2.BUN (its callback goes on with the load)
+#define FRONTEND_UNLOAD ADDR(0x6570C7) // BeginGameFlowUnloadingFrontEnd: ~ResourceFile for every front end file, newest first
+#define SERVICERESOURCELOADING_LOAD ADDR(0x651B78) // ServiceResourceLoading: ResourceFile::LoadResourceIfFileTransferFinished (0x64B010), loads the chunks
+#define CHUNKLOADER_ANIMDIRECTORY ADDR(0x9D5F50) // bChunkLoader table: AnimDirectory (0x80037050) loader, 0x442B90
+#define CHUNKUNLOADER_ANIMDIRECTORY ADDR(0x9D5FB0) // and unloader, 0x442C30
+#define CHUNKLOADER_PRESETCARS ADDR(0x9D5F74) // LoaderFEPresetCars (bChunk 0x30220), 0x74E3B0
+#define CHUNKUNLOADER_PRESETCARS ADDR(0x9D5FD4) // UnloaderFEPresetCars, 0x74E430: empties the whole list
+#define _AnimSceneLoadData ADDR(0x9F785C) // AnimDirectory sub chunk 0x37060
+#define _AnimCandidates ADDR(0x9F7844) // AnimDirectory sub chunk 0x37070
+#define TEXTUREPACKLOADER_LOADHEADER ADDR(0x5183AF) // LoaderTexturePack: TexturePackHeader* InternalLoadTexturePackHeaderChunks(bChunk*) (0x5181B0)
+#define TEXTUREPACKUNLOADER_UNLOADHEADER ADDR(0x518619) // UnloaderTexturePack: unloads the header chunks and deletes the TexturePack (0x518520)
 #define TEXTUREPACKHEADER_PACK 112 // TexturePack*
 #define TEXTUREPACKHEADER_INDEX 116 // TextureIndexEntry[] (hash, TextureInfo*), count in TexturePack +0x18
 #define TEXTUREPACK_NUMTEXTURES 0x18
-inline void*(__thiscall* TexturePack_GetTextureInfo)(void* Pack, unsigned int TextureHash) = (void*(__thiscall*)(void*, unsigned int))0x514BC0; // Only a loaded texture
+inline void*(__thiscall* TexturePack_GetTextureInfo)(void* Pack, unsigned int TextureHash) = (void*(__thiscall*)(void*, unsigned int))ADDR(0x514BC0); // Only a loaded texture
 
 // eTexture_CreatePlatInfo (0x6D4F40): the D3D side of a texture
 struct TextureInfoPlatInfo
@@ -142,12 +142,12 @@ int __cdecl UnloaderFEPresetCars_Hook(BYTE* Chunk);
 #define LANGUAGECHUNK_NAME_JAILBREAK "Jailbreak"
 #define LANGUAGEFILE_SUFFIX_JAILBREAK "_JAILBREAK.BIN" // In place of _GLOBAL.BIN
 #define BCHUNK_LANGUAGE 0x39000
-#define CHUNKLOADER_LANGUAGE 0x9D5F5C // bChunkLoader table: language chunk loader, 0x526830
-#define CHUNKUNLOADER_LANGUAGE 0x9D5FBC // and unloader, 0x5268D0
-#define _LanguageInfos 0x9D1050 // LanguageInfo[], up to _CurrentLanguage. Languages_Install replaces it, use GetLanguageInfo
-#define _CurrentLanguage 0x9D11BC // int
-#define _LoadLanguageFile 0x526200 // ResourceFile* (edi = FileName, char Wait): in the language memory pool if it fits
-#define _SearchStringTableFunction 0x526550 // const char* (edx = Hash, ecx = Count, ebx = Table), keeps edx
+#define CHUNKLOADER_LANGUAGE ADDR(0x9D5F5C) // bChunkLoader table: language chunk loader, 0x526830
+#define CHUNKUNLOADER_LANGUAGE ADDR(0x9D5FBC) // and unloader, 0x5268D0
+#define _LanguageInfos ADDR(0x9D1050) // LanguageInfo[], up to _CurrentLanguage. Languages_Install replaces it, use GetLanguageInfo
+#define _CurrentLanguage ADDR(0x9D11BC) // int
+enum : DWORD { _LoadLanguageFile = ADDR(0x526200) }; // ResourceFile* (edi = FileName, char Wait): in the language memory pool if it fits
+#define _SearchStringTableFunction ADDR(0x526550) // const char* (edx = Hash, ecx = Count, ebx = Table), keeps edx
 
 struct LanguageNumberFormat // For bPrintf's %$
 {
@@ -186,8 +186,8 @@ struct StringTableEntry
 	const char* String;
 };
 
-inline int(__cdecl* UnloadLanguageFile)(ResourceFile* File) = (int(__cdecl*)(ResourceFile*))0x6531A0; // Waits for it to load, unloads, frees
-inline int(__cdecl* bFileExists)(const char* FileName) = (int(__cdecl*)(const char*))0x64E4A0;
+inline int(__cdecl* UnloadLanguageFile)(ResourceFile* File) = (int(__cdecl*)(ResourceFile*))ADDR(0x6531A0); // Waits for it to load, unloads, frees
+inline int(__cdecl* bFileExists)(const char* FileName) = (int(__cdecl*)(const char*))ADDR(0x64E4A0);
 
 inline injector::hook_back<void*(__cdecl*)(char Global, char FrontEnd, char InGame, char Wait)> hb_LoadLanguageResources;
 void* __cdecl LoadLanguageResources_Hook(char Global, char FrontEnd, char InGame, char Wait);
@@ -203,11 +203,11 @@ void StringTable_Install(); // For the Jailbreak strings and FallbackToEnglishSu
 
 // --- Language select at boot (LS_LangSelect.fng, in FrontB2). FEBootFlowStateManager adds it when BuildRegion::ShowLanguageSelect is true,
 // and the screen lists the languages BuildRegion::IsLanguageAvailable allows (English and Mexican). Picking one calls SetLanguage.
-#define BOOTFLOW_SHOWLANGUAGESELECT 0x5333A5 // FEBootFlowStateManager::InitStateList: BuildRegion::ShowLanguageSelect (0x5A42A0, returns false)
+#define BOOTFLOW_SHOWLANGUAGESELECT ADDR(0x5333A5) // FEBootFlowStateManager::InitStateList: BuildRegion::ShowLanguageSelect (0x5A42A0, returns false)
 struct MenuScreen;
-#define BOOTFLOW_LANGUAGESELECT_TIMEOUT (0x527A3D + 2) // FEBootFlowStateManager::GetScreenTimeoutValue: fld 10.0, the seconds until the boot flow (0x5446A0) goes on without a choice
-inline LanguageInfo*(__cdecl* GetLanguageInfo)(int Language) = (LanguageInfo*(__cdecl*)(int))0x526080; // nullptr if the table doesn't have it
-inline const char*(__cdecl* GetLanguageName)(int Language) = (const char*(__cdecl*)(int))0x5260C0;
+#define BOOTFLOW_LANGUAGESELECT_TIMEOUT (ADDR(0x527A3D) + 2) // FEBootFlowStateManager::GetScreenTimeoutValue: fld 10.0, the seconds until the boot flow (0x5446A0) goes on without a choice
+inline LanguageInfo*(__cdecl* GetLanguageInfo)(int Language) = (LanguageInfo*(__cdecl*)(int))ADDR(0x526080); // nullptr if the table doesn't have it
+inline const char*(__cdecl* GetLanguageName)(int Language) = (const char*(__cdecl*)(int))ADDR(0x5260C0);
 void LanguageSelect_Install();
 
 inline injector::hook_back<BYTE*(__cdecl*)(BYTE* Chunk)> hb_TexturePack_LoadHeader;

@@ -8,13 +8,13 @@
 
 #define WORLDMAP_PACKAGE "WorldMapMain.fng"
 #define FEOBJECT_EVENT_ID 0x39F35F28 // EVENT_ID (WorldMapMain.fng)
-#define WORLDMAP_SETINFOGROUPDATA_TRACKMAP 0x560401 // WorldMap::SetInfoGroupData: push eax (event ID from DALWorldMap::GetString); push "TRACK_MAP_%s" (PC 0x5B8AA2)
-#define WORLDMAP_SETINFOGROUPDATA_TRACKMAP_EXIT 0x560407
-#define _aTrackMapS 0x8C0DE8 // "TRACK_MAP_%s"
+#define WORLDMAP_SETINFOGROUPDATA_TRACKMAP ADDR(0x560401) // WorldMap::SetInfoGroupData: push eax (event ID from DALWorldMap::GetString); push "TRACK_MAP_%s" (PC 0x5B8AA2)
+enum : DWORD { WORLDMAP_SETINFOGROUPDATA_TRACKMAP_EXIT = ADDR(0x560407) };
+enum : DWORD { _aTrackMapS = ADDR(0x8C0DE8) }; // "TRACK_MAP_%s"
 
-inline void(__thiscall* WorldMap_SetInfoGroupData)(void* WorldMap) = (void(__thiscall*)(void*))0x55F7C0; // (0x5B7E40)
+inline void(__thiscall* WorldMap_SetInfoGroupData)(void* WorldMap) = (void(__thiscall*)(void*))ADDR(0x55F7C0); // (0x5B7E40)
 inline injector::hook_back<decltype(WorldMap_SetInfoGroupData)> hb_WorldMap_SetInfoGroupData;
-inline const DWORD WorldMap_SetInfoGroupData_Calls[] =
+inline const GameAddress WorldMap_SetInfoGroupData_Calls[] =
 {
 	0x56077C, // WorldMap::FilterEventTypes
 	0x5608A2,

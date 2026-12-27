@@ -6,15 +6,15 @@
 struct AttribCollection;
 struct AttribInstance;
 
-inline DWORD*(__thiscall* Attrib_Database_GetClass)(void* Database, Hash ClassKey) = (DWORD*(__thiscall*)(void*, Hash))0x44F2C0;
-inline Hash(__thiscall* Attrib_Class_GetFirstCollection)(DWORD* Class) = (Hash(__thiscall*)(DWORD*))0x44F130;
-inline Hash(__thiscall* Attrib_Class_GetNextCollection)(DWORD* Class, Hash CollectionKey) = (Hash(__thiscall*)(DWORD*, Hash))0x44F150;
-inline AttribCollection*(*Attrib_FindCollection)(Hash ClassKey, Hash CollectionKey) = (AttribCollection*(*)(Hash, Hash))0x44F620;
-inline void*(__thiscall* Attrib_Instance_Instance)(AttribInstance* Instance, const AttribCollection* Collection, void* MsgPort) = (void*(__thiscall*)(AttribInstance*, const AttribCollection*, void*))0x44D5E0;
-inline void(__thiscall* Attrib_Instance_dtInstance)(AttribInstance* Instance) = (void(__thiscall*)(AttribInstance*))0x4525A0;
-inline void*(__thiscall* Attrib_Instance_GetAttributePointer)(AttribInstance* Instance, Hash AttribKey, int Index) = (void*(__thiscall*)(AttribInstance*, Hash, int))0x44E570;
-inline void*(*Attrib_DefaultDataArea)(int Size) = (void*(*)(int))0x62A6C0;
-inline Hash(__thiscall* Attrib_Instance_GetCollectionKey)(AttribInstance* Instance) = (Hash(__thiscall*)(AttribInstance*))0x44D680;
+inline DWORD*(__thiscall* Attrib_Database_GetClass)(void* Database, Hash ClassKey) = (DWORD*(__thiscall*)(void*, Hash))ADDR(0x44F2C0);
+inline Hash(__thiscall* Attrib_Class_GetFirstCollection)(DWORD* Class) = (Hash(__thiscall*)(DWORD*))ADDR(0x44F130);
+inline Hash(__thiscall* Attrib_Class_GetNextCollection)(DWORD* Class, Hash CollectionKey) = (Hash(__thiscall*)(DWORD*, Hash))ADDR(0x44F150);
+inline AttribCollection*(*Attrib_FindCollection)(Hash ClassKey, Hash CollectionKey) = (AttribCollection*(*)(Hash, Hash))ADDR(0x44F620);
+inline void*(__thiscall* Attrib_Instance_Instance)(AttribInstance* Instance, const AttribCollection* Collection, void* MsgPort) = (void*(__thiscall*)(AttribInstance*, const AttribCollection*, void*))ADDR(0x44D5E0);
+inline void(__thiscall* Attrib_Instance_dtInstance)(AttribInstance* Instance) = (void(__thiscall*)(AttribInstance*))ADDR(0x4525A0);
+inline void*(__thiscall* Attrib_Instance_GetAttributePointer)(AttribInstance* Instance, Hash AttribKey, int Index) = (void*(__thiscall*)(AttribInstance*, Hash, int))ADDR(0x44E570);
+inline void*(*Attrib_DefaultDataArea)(int Size) = (void*(*)(int))ADDR(0x62A6C0);
+inline Hash(__thiscall* Attrib_Instance_GetCollectionKey)(AttribInstance* Instance) = (Hash(__thiscall*)(AttribInstance*))ADDR(0x44D680);
 
 // PS3 symbols, same layout on PC and Arcade
 struct AttribCollection // Attrib::Collection
@@ -96,11 +96,11 @@ struct AttribInstance
 
 #define ATTRIB_TARGETACTIVITY 0x277566F3 // TargetActivity
 
-inline Hash(*Attrib_StringHash32)(const char* String) = (Hash(*)(const char*))0x44E4E0;
+inline Hash(*Attrib_StringHash32)(const char* String) = (Hash(*)(const char*))ADDR(0x44E4E0);
 
 #define ATTRIB_ICON_CAREER_BIN 0x6CE23062 // GTrigger::GTrigger shows the icon when it's > 0 and DAL_CAREER_BIN <= it (0x5ED51D)
 
 #define ATTRIB_PREMISES_TRIGGER 0xD5DFD829 // GCareerPremises: its trigger's collection key (PC 0x62F840)
 
 // Attrib
-#define _Attrib_Database 0x9F8224     // Attrib::Database* (Attrib::Database::sThis)
+#define _Attrib_Database ADDR(0x9F8224)     // Attrib::Database* (Attrib::Database::sThis)

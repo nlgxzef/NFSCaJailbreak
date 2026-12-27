@@ -58,38 +58,38 @@ enum eTimeOfDayLightingSet
 	NUM_TODLIGHTING_SETS
 };
 
-#define SETFOG 0x6E84C0 // void __thiscall (Fog*, eEffect*): cfFogEnable, cvFogValue, cvFogColour, FogColor from the zone fog (sub_6E8400)
-#define SETFOG_CALL 0x6DB7BB // render setup
+#define SETFOG ADDR(0x6E84C0) // void __thiscall (Fog*, eEffect*): cfFogEnable, cvFogValue, cvFogColour, FogColor from the zone fog (sub_6E8400)
+#define SETFOG_CALL ADDR(0x6DB7BB) // render setup
 
-#define _FogCurrentBrightness 0x9D9248 // float: cvVertexPowerBrightness.y while a view renders (PC: 0xA650E0)
-#define _MainViewBrightness 0x9D7E74 // float 2.0: FogCurrentBrightness for the player view's sky (PC: 0xA63D20)
-#define _CarEnvMapBrightness 0x9D7E70 // float 0.6: for the car reflection views (PC: 0xA63D1C)
-#define _RoadReflectionBrightness 0x9D7E6C // float 2.0: for the road reflection view (PC: 0xA63D18)
-#define _gIngameContastBrightness 0x9E0304 // float[4] cvVertexPowerBrightness in game (x 2.0, y = FogCurrentBrightness, w 0.4) (PC: 0xA6C204)
-#define _CarSHBrightness 0x9499DC // float 0.889: the car lighting's spherical harmonics constant term (PC: 0x9EA968)
-#define _CarEnvMapSceneryBrightness 0x9D7E64 // float 1.25: FogCurrentBrightness for the car reflection views' scenery (sub_6DAFC0)
+#define _FogCurrentBrightness ADDR(0x9D9248) // float: cvVertexPowerBrightness.y while a view renders (PC: 0xA650E0)
+#define _MainViewBrightness ADDR(0x9D7E74) // float 2.0: FogCurrentBrightness for the player view's sky (PC: 0xA63D20)
+#define _CarEnvMapBrightness ADDR(0x9D7E70) // float 0.6: for the car reflection views (PC: 0xA63D1C)
+#define _RoadReflectionBrightness ADDR(0x9D7E6C) // float 2.0: for the road reflection view (PC: 0xA63D18)
+#define _gIngameContastBrightness ADDR(0x9E0304) // float[4] cvVertexPowerBrightness in game (x 2.0, y = FogCurrentBrightness, w 0.4) (PC: 0xA6C204)
+#define _CarSHBrightness ADDR(0x9499DC) // float 0.889: the car lighting's spherical harmonics constant term (PC: 0x9EA968)
+#define _CarEnvMapSceneryBrightness ADDR(0x9D7E64) // float 1.25: FogCurrentBrightness for the car reflection views' scenery (sub_6DAFC0)
 
 // The view brightness above only lights the sky (sub_6DABE0 sets it around the sky's render). The scenery after it gets a fixed
 // "mov FogCurrentBrightness, 1.0": the world shaders' vertex colour is pow(colour, cvVertexPowerBrightness.x) * .y, so these are
 // the world's brightness. Their float immediates (instruction + 6):
 inline const DWORD WorldBrightnessImmediates[] =
 {
-	0x6DB138 + 6, // ePostCullRenderFrame: the player view
-	0x6DAEEC + 6, // sub_6DAEB0: the rear view mirror (EVIEW_PLAYER1_RVM)
-	0x6DB0E2 + 6, // sub_6DAFC0: after the car reflection views
+	ADDR(0x6DB138) + 6, // ePostCullRenderFrame: the player view
+	ADDR(0x6DAEEC) + 6, // sub_6DAEB0: the rear view mirror (EVIEW_PLAYER1_RVM)
+	ADDR(0x6DB0E2) + 6, // sub_6DAFC0: after the car reflection views
 };
 
-#define SETUPTIMEOFDAY 0x5F6770 // void __thiscall GRaceParameters::SetupTimeOfDay(): the race's TimeOfDay (0x9DFF3C3D) when it's 0 or more (PC: 0x63F540)
-#define SETUPTIMEOFDAY_CALL_STARTUPRACE 0x5FB6BC // GRaceDatabase::SetStartupRace
-#define SETUPTIMEOFDAY_CALL_2 0x5FFBB8
-#define SETCURRENTTIMEOFDAY 0x777730 // void __cdecl SetCurrentTimeOfDay(float) (PC: 0x7F13D0)
-#define SETCURRENTTIMEOFDAY_CALL_SETUP 0x5F67CC // GRaceParameters::SetupTimeOfDay
-#define SETCURRENTTIMEOFDAY_CALL_LUA 0x601C4A // Game_SetTimeOfDay (Lua Game.SetCurrentTimeOfDay): the activity's race time, when it has one
-#define SETCURRENTTIMEOFDAY_CALL_CARLOT 0x6016E8 // Game_JumpToCarLot: 0
-#define SETCURRENTTIMEOFDAY_CALL_SAFEHOUSE 0x6019B2 // Game_DoSafeHouseIntro: 0
-#define LUA_GAME_SETTIMEOFDAY_PUSH 0x61B907 // LuaBindery::BindCustomMethods: push offset Game_SetTimeOfDay
+#define SETUPTIMEOFDAY ADDR(0x5F6770) // void __thiscall GRaceParameters::SetupTimeOfDay(): the race's TimeOfDay (0x9DFF3C3D) when it's 0 or more (PC: 0x63F540)
+#define SETUPTIMEOFDAY_CALL_STARTUPRACE ADDR(0x5FB6BC) // GRaceDatabase::SetStartupRace
+#define SETUPTIMEOFDAY_CALL_2 ADDR(0x5FFBB8)
+#define SETCURRENTTIMEOFDAY ADDR(0x777730) // void __cdecl SetCurrentTimeOfDay(float) (PC: 0x7F13D0)
+#define SETCURRENTTIMEOFDAY_CALL_SETUP ADDR(0x5F67CC) // GRaceParameters::SetupTimeOfDay
+#define SETCURRENTTIMEOFDAY_CALL_LUA ADDR(0x601C4A) // Game_SetTimeOfDay (Lua Game.SetCurrentTimeOfDay): the activity's race time, when it has one
+#define SETCURRENTTIMEOFDAY_CALL_CARLOT ADDR(0x6016E8) // Game_JumpToCarLot: 0
+#define SETCURRENTTIMEOFDAY_CALL_SAFEHOUSE ADDR(0x6019B2) // Game_DoSafeHouseIntro: 0
+#define LUA_GAME_SETTIMEOFDAY_PUSH ADDR(0x61B907) // LuaBindery::BindCustomMethods: push offset Game_SetTimeOfDay
 
-inline bool(__cdecl* DALPauseStates_ShouldPause)() = (bool(__cdecl*)())0x47E850; // The game is paused (FEManager::Update blurs the scene then)
+inline bool(__cdecl* DALPauseStates_ShouldPause)() = (bool(__cdecl*)())ADDR(0x47E850); // The game is paused (FEManager::Update blurs the scene then)
 
 // [Display] TimeOfDayLighting, RandomTimeOfDay, StopTimeOfDayWhenPaused, TimeOfDayPreview
 void InstallTimeOfDay();

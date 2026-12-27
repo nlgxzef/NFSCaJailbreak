@@ -25,8 +25,8 @@ struct PCControllerSettings : IMemcardSavable {};
 #define NUM_SAVED_KEYBOARD_ACTIONS 20
 
 // int __stdcall (eInputDeviceType DeviceType, int Joystick): FeControllerConfigScreenHelper's action count. Joystick -1 = any
-#define _GetNumListedActions 0x63A4A0 // PC: 0x6924F0
-inline const DWORD GetNumListedActions_Calls[] = // Every call but the ones that save and load (0x477820, 0x4874F0)
+#define _GetNumListedActions ADDR(0x63A4A0) // PC: 0x6924F0
+inline const GameAddress GetNumListedActions_Calls[] = // Every call but the ones that save and load (0x477820, 0x4874F0)
 {
 	0x529584, 0x529594, 0x5295BF, 0x52962F, 0x529658, 0x5296D6, // The options menu's copy, to see what changed
 	0x529755, 0x5297D4, 0x5297FC, 0x529886,
@@ -35,8 +35,8 @@ inline const DWORD GetNumListedActions_Calls[] = // Every call but the ones that
 inline injector::hook_back<int(__stdcall*)(int DeviceType, int Joystick)> hb_GetNumListedActions;
 int __stdcall GetNumListedActions_Hook(int DeviceType, int Joystick);
 
-#define PCCONTROLLERSETTINGS_VTABLE_SAVEDATA 0x8B1A90 // 0x477820
-#define PCCONTROLLERSETTINGS_VTABLE_LOADDATA 0x8B1A94 // 0x4874F0
+#define PCCONTROLLERSETTINGS_VTABLE_SAVEDATA ADDR(0x8B1A90) // 0x477820
+#define PCCONTROLLERSETTINGS_VTABLE_LOADDATA ADDR(0x8B1A94) // 0x4874F0
 
 inline char* (__thiscall* hb_PCControllerSettings_SaveData)(PCControllerSettings* Settings, char* Buffer, char* EndOfBuffer) = nullptr;
 char* __fastcall PCControllerSettings_SaveData_Hook(PCControllerSettings* Settings, void*, char* Buffer, char* EndOfBuffer);
@@ -66,13 +66,13 @@ static_assert(offsetof(ControlSlot, KeyText) == 24);
 
 #define CONTROLS_LOCKED_GRAY 110 // r, g and b of a grayed out row's texts
 
-inline Hash(__cdecl* GetActionNameHash)(int Action) = (Hash(__cdecl*)(int))0x62AF00;
+inline Hash(__cdecl* GetActionNameHash)(int Action) = (Hash(__cdecl*)(int))ADDR(0x62AF00);
 
-#define CONTROLSLOT_VTABLE_UPDATE 0x8BD0E4 // 0x546250
+#define CONTROLSLOT_VTABLE_UPDATE ADDR(0x8BD0E4) // 0x546250
 inline void(__thiscall* hb_ControlSlot_Update)(ControlSlot* Slot, ControlDatum* Datum, bool IsSelected, FEObject* Cursor) = nullptr;
 void __fastcall ControlSlot_Update_Hook(ControlSlot* Slot, void*, ControlDatum* Datum, bool IsSelected, FEObject* Cursor);
 
-#define GETBINDINGTEXT_CALL 0x62B536
+#define GETBINDINGTEXT_CALL ADDR(0x62B536)
 inline injector::hook_back<void(__cdecl*)(char* Text, size_t Size, int DeviceType, const int* Binding)> hb_GetBindingText; // 0x62B2E0
 void __cdecl GetBindingText_Hook(char* Text, size_t Size, int DeviceType, const int* Binding);
 

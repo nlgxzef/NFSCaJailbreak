@@ -55,11 +55,11 @@ static_assert(offsetof(FERewardCardManager, mOnlineRewardCards) == 772);
 static_assert(offsetof(FERewardCardManager, mOnlineRewards) == 856);
 static_assert(sizeof(FERewardCardManager) == 0x408);
 
-#define _FERewardCardManager 0x9FE61C // FERewardCardManager*
-#define FEREWARDCARDMANAGER_PROCESSREWARDS_CHYRON 0x492B4D // FeChyron::Summon("You have unlocked ...")
+#define _FERewardCardManager ADDR(0x9FE61C) // FERewardCardManager*
+#define FEREWARDCARDMANAGER_PROCESSREWARDS_CHYRON ADDR(0x492B4D) // FeChyron::Summon("You have unlocked ...")
 #define LANGHASH_ONLINE_EXCLUSIVE_REWARDS 0xC216FAC3 // "Online Exclusive Rewards"
 
-inline void(__thiscall* FERewardCardManager_ProcessRewards)(FERewardCardManager* Manager, bool IsBufferOp) = (void(__thiscall*)(FERewardCardManager*, bool))0x492870; // Gives the rewards whose cards are all unlocked
+inline void(__thiscall* FERewardCardManager_ProcessRewards)(FERewardCardManager* Manager, bool IsBufferOp) = (void(__thiscall*)(FERewardCardManager*, bool))ADDR(0x492870); // Gives the rewards whose cards are all unlocked
 
 // OnlineXPUnlocks::ProcessOnlineXPLevel gives the rewards of every online level up to the player's (attribute class 0x2D90E13A, levels 1 - 50)
 #define ONLINEXP_MAX_LEVEL 50

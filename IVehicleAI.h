@@ -17,4 +17,4 @@ struct IVehicleAI : UTLCOMIUnknown
 	float GetPercentRaceComplete() { return VCall<float>(this, 68); } // 0 - 100 (arcade 0x406CA0: GRacerInfo, PC DriftScoring::UpdateScore vtable+0x110)
 };
 
-#define IVehicleAI_IHandle 0x401BC0        // PC: IVehicleAI::IHandle
+#define IVehicleAI_IHandle ADDR(0x401BC0)        // PC: IVehicleAI::IHandle
